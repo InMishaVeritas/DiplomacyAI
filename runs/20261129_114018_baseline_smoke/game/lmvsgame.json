@@ -1,0 +1,1416 @@
+{
+    "id": "Sa0dBb-1kcn8lIYb",
+    "map": "standard",
+    "rules": [
+        "NO_PRESS",
+        "POWER_CHOICE"
+    ],
+    "phases": [
+        {
+            "name": "S1901M",
+            "state": {
+                "timestamp": 1795952522562010,
+                "zobrist_hash": "1919110489198082658",
+                "note": "",
+                "name": "S1901M",
+                "units": {
+                    "AUSTRIA": [
+                        "A BUD",
+                        "A VIE",
+                        "F TRI"
+                    ],
+                    "ENGLAND": [
+                        "F EDI",
+                        "F LON",
+                        "A LVP"
+                    ],
+                    "FRANCE": [
+                        "F BRE",
+                        "A MAR",
+                        "A PAR"
+                    ],
+                    "GERMANY": [
+                        "F KIE",
+                        "A BER",
+                        "A MUN"
+                    ],
+                    "ITALY": [
+                        "F NAP",
+                        "A ROM",
+                        "A VEN"
+                    ],
+                    "RUSSIA": [
+                        "A WAR",
+                        "A MOS",
+                        "F SEV",
+                        "F STP/SC"
+                    ],
+                    "TURKEY": [
+                        "F ANK",
+                        "A CON",
+                        "A SMY"
+                    ]
+                },
+                "retreats": {
+                    "AUSTRIA": {},
+                    "ENGLAND": {},
+                    "FRANCE": {},
+                    "GERMANY": {},
+                    "ITALY": {},
+                    "RUSSIA": {},
+                    "TURKEY": {}
+                },
+                "centers": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "TRI",
+                        "VIE"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "BER",
+                        "KIE",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "WAR"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "homes": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "TRI",
+                        "VIE"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "BER",
+                        "KIE",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "WAR"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "influence": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "VIE",
+                        "TRI"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "KIE",
+                        "BER",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "WAR",
+                        "MOS",
+                        "SEV",
+                        "STP"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "civil_disorder": {
+                    "AUSTRIA": 0,
+                    "ENGLAND": 0,
+                    "FRANCE": 0,
+                    "GERMANY": 0,
+                    "ITALY": 0,
+                    "RUSSIA": 0,
+                    "TURKEY": 0
+                },
+                "builds": {
+                    "AUSTRIA": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "ENGLAND": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "FRANCE": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "GERMANY": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "ITALY": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "RUSSIA": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "TURKEY": {
+                        "count": 0,
+                        "homes": []
+                    }
+                },
+                "phase": "S1901M",
+                "game_id": "Sa0dBb-1kcn8lIYb",
+                "map": "standard",
+                "rules": [
+                    "NO_PRESS",
+                    "POWER_CHOICE"
+                ]
+            },
+            "orders": {
+                "AUSTRIA": [
+                    "A VIE S A BUD - GAL",
+                    "A BUD - GAL",
+                    "F TRI H"
+                ],
+                "ENGLAND": [
+                    "F EDI - NTH",
+                    "F LON - ENG",
+                    "A LVP - WAL"
+                ],
+                "FRANCE": [
+                    "F BRE - ENG",
+                    "A MAR - GAS",
+                    "A PAR - BUR"
+                ],
+                "GERMANY": [
+                    "A BER - SIL",
+                    "F KIE - DEN",
+                    "A MUN - TYR"
+                ],
+                "ITALY": [
+                    "F NAP - APU",
+                    "A ROM S F NAP - APU",
+                    "A VEN S A ROM - TUS"
+                ],
+                "RUSSIA": [
+                    "A MOS S A WAR - LVN",
+                    "F SEV - RUM",
+                    "A WAR - LVN",
+                    "F STP/SC H"
+                ],
+                "TURKEY": [
+                    "F ANK - BLA",
+                    "A CON - BUL",
+                    "A SMY - ARM"
+                ]
+            },
+            "results": {
+                "A BUD": [],
+                "A VIE": [],
+                "F TRI": [],
+                "F EDI": [],
+                "F LON": [
+                    "bounce"
+                ],
+                "A LVP": [],
+                "F BRE": [
+                    "bounce"
+                ],
+                "A MAR": [],
+                "A PAR": [],
+                "F KIE": [],
+                "A BER": [],
+                "A MUN": [],
+                "F NAP": [],
+                "A ROM": [],
+                "A VEN": [
+                    "void"
+                ],
+                "A WAR": [],
+                "A MOS": [],
+                "F SEV": [],
+                "F STP/SC": [],
+                "F ANK": [],
+                "A CON": [],
+                "A SMY": []
+            },
+            "messages": [
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952462388386,
+                    "phase": "S1901M",
+                    "message": "Greetings to all powers. Austria seeks peaceful expansion and mutual cooperation. Let us discuss our mutual interests and avoid unnecessary conflicts."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "ITALY",
+                    "time_sent": 1795952462388588,
+                    "phase": "S1901M",
+                    "message": "Italy, I notice our fleets in Trieste and Venice are in close proximity. I propose we maintain a peaceful stance and avoid any aggressive moves towards each other. Let us discuss how we can support each other's goals."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795952462388692,
+                    "phase": "S1901M",
+                    "message": "Russia, I see an opportunity for both our powers to expand without conflict. I propose we discuss a mutual agreement where Austria moves into Galicia and you focus on expanding eastward. This can benefit both of us."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795952462388825,
+                    "phase": "S1901M",
+                    "message": "Germany, I believe we can both benefit from a strong alliance. I propose we discuss a plan where Austria moves into Tyrolia and you focus on expanding northward. This can help us both achieve our goals without conflict."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952462388954,
+                    "phase": "S1901M",
+                    "message": "Greetings to all powers. England seeks peaceful expansion and mutual cooperation. Let us discuss potential alliances and shared interests to ensure a stable and prosperous game for all."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "FRANCE",
+                    "time_sent": 1795952462389083,
+                    "phase": "S1901M",
+                    "message": "Bonjour France. I notice our fleets in the English Channel could potentially clash. Might we discuss a non-aggression pact or even a temporary alliance to secure our mutual interests in the area?"
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795952462389212,
+                    "phase": "S1901M",
+                    "message": "Guten Tag Germany. It appears our fleets in the North Sea could be in each other's paths. Let us discuss how we might avoid conflict and perhaps find common ground for cooperation."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795952462389364,
+                    "phase": "S1901M",
+                    "message": "Zdravstvuyte Russia. While our immediate territories do not overlap, I believe it would be beneficial for both our powers to discuss long-term strategies and potential alliances to counterbalance other powers."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952462389507,
+                    "phase": "S1901M",
+                    "message": "Greetings to all powers. France seeks peaceful expansion and mutual cooperation. Let us discuss potential alliances and shared interests."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "ENGLAND",
+                    "time_sent": 1795952462389676,
+                    "phase": "S1901M",
+                    "message": "England, I propose a mutual alliance to secure our northern borders. Together, we can ensure stability and expand our influence without conflict."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "ITALY",
+                    "time_sent": 1795952462389815,
+                    "phase": "S1901M",
+                    "message": "Italy, I see potential for cooperation in the Mediterranean. Let us discuss how we can support each other's goals and avoid unnecessary conflict."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795952462389952,
+                    "phase": "S1901M",
+                    "message": "Germany, I suggest we maintain a neutral stance towards each other. Let us focus on our respective expansions and avoid direct confrontation."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952462390102,
+                    "phase": "S1901M",
+                    "message": "Germany proposes a general peace agreement to all powers. Let us discuss how we can avoid unnecessary conflicts and focus on mutual growth."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795952462390246,
+                    "phase": "S1901M",
+                    "message": "Austria, let us discuss a potential alliance. We can support each other's expansion into neutral territories and ensure mutual security."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "FRANCE",
+                    "time_sent": 1795952462390374,
+                    "phase": "S1901M",
+                    "message": "France, I propose we maintain a neutral stance towards each other. Let us focus on expanding into other regions rather than conflicting with one another."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "ITALY",
+                    "time_sent": 1795952462390501,
+                    "phase": "S1901M",
+                    "message": "Italy, I suggest we coordinate our movements to avoid any potential conflicts. Let us discuss how we can support each other's goals."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952462390626,
+                    "phase": "S1901M",
+                    "message": "Greetings to all powers. Italy seeks peaceful expansion and mutual cooperation. We are open to discussions regarding non-aggression and potential alliances."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795952462390765,
+                    "phase": "S1901M",
+                    "message": "Austria, we notice our proximity and potential for conflict. Let us discuss a non-aggression pact and possible cooperation in the Adriatic region."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "FRANCE",
+                    "time_sent": 1795952462390900,
+                    "phase": "S1901M",
+                    "message": "France, we see an opportunity for mutual benefit in the Mediterranean. Let us discuss how we can support each other's interests without conflict."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795952462391052,
+                    "phase": "S1901M",
+                    "message": "Turkey, as fellow Mediterranean powers, we could benefit from cooperation. Let us discuss how we can avoid conflict and support each other's goals."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952462391188,
+                    "phase": "S1901M",
+                    "message": "Greetings to all powers. Russia seeks peaceful expansion and mutual respect. Let us discuss our mutual interests and avoid unnecessary conflicts."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795952462391316,
+                    "phase": "S1901M",
+                    "message": "Austria, we are neighbors and have much to gain from cooperation. Let us discuss how we can support each other's growth and avoid conflicts in the east."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795952462391444,
+                    "phase": "S1901M",
+                    "message": "Turkey, our interests in the south could align. Let us discuss how we can both benefit from a stable and prosperous region."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795952462391571,
+                    "phase": "S1901M",
+                    "message": "Germany, our northern borders are close. Let us ensure that our expansions do not conflict and that we can support each other's goals."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952462391696,
+                    "phase": "S1901M",
+                    "message": "Greetings to all powers. Turkey seeks peaceful expansion and mutual respect. Let us discuss our mutual interests and avoid unnecessary conflicts."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795952462391823,
+                    "phase": "S1901M",
+                    "message": "Austria, we are neighbors and have much to gain from cooperation. Let us discuss how we can support each other's growth and avoid conflicts in the Balkans."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795952462391951,
+                    "phase": "S1901M",
+                    "message": "Russia, our interests in the Black Sea region are significant. Let us find a way to coexist peacefully and perhaps even support each other's ambitions elsewhere."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "ITALY",
+                    "time_sent": 1795952462392079,
+                    "phase": "S1901M",
+                    "message": "Italy, as Mediterranean powers, we share common interests. Let us discuss how we can support each other's goals and avoid unnecessary confrontations."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795952477934934,
+                    "phase": "S1901M",
+                    "message": "Russia, I agree that cooperation is beneficial for both our powers. I propose that Austria moves into Galicia this turn, and in return, we can support each other's expansion plans. Let us ensure that our movements do not interfere with each other's goals."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795952477935089,
+                    "phase": "S1901M",
+                    "message": "Turkey, I appreciate your interest in cooperation. Let us discuss a mutual agreement where we both expand into the Balkans without conflict. I propose that we support each other's movements into neutral territories to ensure stability in the region."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "ITALY",
+                    "time_sent": 1795952477935232,
+                    "phase": "S1901M",
+                    "message": "Italy, I am open to a non-aggression pact and potential cooperation in the Adriatic region. Let us discuss how we can support each other's goals and avoid any aggressive moves. I propose that we maintain our current positions and focus on expanding into neutral territories."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795952477935392,
+                    "phase": "S1901M",
+                    "message": "Germany, I am interested in forming a strong alliance. I propose that Austria moves into Tyrolia this turn, and in return, we can support each other's expansion into neutral territories. Let us ensure that our movements do not interfere with each other's goals."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "ITALY",
+                    "time_sent": 1795952477935536,
+                    "phase": "S1901M",
+                    "message": "Greetings Italy. We appreciate your interest in peaceful expansion and mutual cooperation. England is open to discussing a non-aggression pact to ensure stability in the Mediterranean and beyond. Let us explore how we can support each other's growth."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795952477935732,
+                    "phase": "S1901M",
+                    "message": "Greetings Turkey. We share your interest in peaceful expansion and mutual respect. England is open to discussing how we can avoid conflicts and potentially support each other's expansion plans. Let us explore opportunities for cooperation."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952477935862,
+                    "phase": "S1901M",
+                    "message": "England reiterates its commitment to peaceful expansion and mutual cooperation. We encourage all powers to engage in open dialogue to avoid conflicts and ensure a stable and prosperous game for all."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "ITALY",
+                    "time_sent": 1795952477936000,
+                    "phase": "S1901M",
+                    "message": "Italy, I agree that the Mediterranean offers opportunities for mutual benefit. Let us discuss a potential alliance to secure our positions in the region. We could support each other's movements and ensure stability."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795952477936126,
+                    "phase": "S1901M",
+                    "message": "Russia, I appreciate your message. France is open to discussing mutual interests and avoiding unnecessary conflicts. Let us explore how we can support each other's expansion goals without confrontation."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795952477936270,
+                    "phase": "S1901M",
+                    "message": "Turkey, I acknowledge your message. France seeks peaceful expansion and mutual respect. Let us discuss how we can support each other's interests and avoid conflicts in our regions of influence."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952477936395,
+                    "phase": "S1901M",
+                    "message": "France proposes a general peace agreement to all powers. Let us discuss how we can avoid unnecessary conflicts and focus on mutual growth and stability."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795952477936523,
+                    "phase": "S1901M",
+                    "message": "Russia, I agree that our expansions should not conflict. Let us discuss how we can support each other's goals, particularly in the northern regions. Perhaps we can coordinate our movements to ensure mutual benefit."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795952477936660,
+                    "phase": "S1901M",
+                    "message": "Turkey, I appreciate your message. Let us discuss how we can ensure our expansions do not conflict and how we might support each other's interests in the southern regions."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795952477936847,
+                    "phase": "S1901M",
+                    "message": "Austria, I agree that an alliance could be beneficial. Let us formalize our agreement where you move into Tyrolia and I focus on expanding northward. We can support each other's movements to ensure mutual security."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "ENGLAND",
+                    "time_sent": 1795952477936982,
+                    "phase": "S1901M",
+                    "message": "England, I understand your concern about our fleets in the North Sea. Let us discuss a potential agreement where we avoid direct confrontation and perhaps find areas of cooperation."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795952477937141,
+                    "phase": "S1901M",
+                    "message": "Russia, we appreciate your peaceful intentions. As we both seek mutual respect and expansion, let us discuss how we can support each other's goals, especially in regions where our interests do not conflict."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795952477937267,
+                    "phase": "S1901M",
+                    "message": "Turkey, we agree that as Mediterranean powers, we share common interests. Let us discuss how we can support each other's goals, particularly in the Adriatic and Aegean regions, to ensure mutual benefit and avoid unnecessary confrontations."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952477937390,
+                    "phase": "S1901M",
+                    "message": "Italy proposes a Mediterranean alliance to ensure stability and mutual growth. We invite all Mediterranean powers to discuss how we can support each other's interests and avoid conflicts in this region."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "ITALY",
+                    "time_sent": 1795952477937516,
+                    "phase": "S1901M",
+                    "message": "Italy, we appreciate your interest in peaceful expansion. Russia is open to discussing a non-aggression pact and potential cooperation in the Mediterranean. Let us explore how we can support each other's goals without conflict."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795952477937652,
+                    "phase": "S1901M",
+                    "message": "Turkey, we agree that the Black Sea region is crucial for both our powers. Let us discuss a mutual agreement where we respect each other's expansion into Rumania and the Balkans. This can ensure stability and mutual growth."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795952477937804,
+                    "phase": "S1901M",
+                    "message": "Turkey, we propose that we both focus on expanding into Rumania. This can be a mutually beneficial move where we avoid direct conflict and secure valuable supply centers. Let us discuss how we can support each other in this endeavor."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952477937946,
+                    "phase": "S1901M",
+                    "message": "Russia proposes a general peace agreement to all powers. Let us discuss how we can avoid unnecessary conflicts and focus on mutual growth and cooperation. Together, we can ensure a stable and prosperous game for all."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "ITALY",
+                    "time_sent": 1795952477938075,
+                    "phase": "S1901M",
+                    "message": "Italy, I agree that our Mediterranean interests align. Let us discuss a non-aggression pact and potential support for each other's moves in the region. Perhaps we can coordinate our efforts to expand into Africa or the Balkans."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795952477938202,
+                    "phase": "S1901M",
+                    "message": "Russia, I appreciate your interest in a stable and prosperous region. Let us discuss how we can support each other's ambitions in the Black Sea and beyond. Perhaps we can agree on spheres of influence to avoid unnecessary conflicts."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795952477938326,
+                    "phase": "S1901M",
+                    "message": "Austria, as neighbors, it is crucial that we maintain a peaceful relationship. Let us discuss how we can support each other's growth in the Balkans and avoid any potential conflicts. Perhaps we can agree on a non-aggression pact."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795952477938449,
+                    "phase": "S1901M",
+                    "message": "To all powers, Turkey seeks peaceful expansion and mutual respect. We are open to discussions regarding non-aggression pacts and potential alliances. Let us work together to ensure a stable and prosperous game for all."
+                }
+            ],
+            "summary": "(No LLM callback provided.)",
+            "statistical_summary": null,
+            "config": {
+                "run_dir": "/home/misha/DiplomacyAI/runs/20261129_114018_baseline_smoke/game",
+                "critical_state_analysis_dir": "",
+                "resume_from_phase": "",
+                "end_at_phase": "F1901M",
+                "max_year": 1901,
+                "num_negotiation_rounds": 2,
+                "models": "openrouter-mistralai/mistral-small-3.2-24b-instruct",
+                "planning_phase": false,
+                "max_tokens": 4000,
+                "seed_base": 42,
+                "max_tokens_per_model": "",
+                "prompts_dir": "/home/misha/DiplomacyAI/prompts/baseline",
+                "simple_prompts": true,
+                "generate_phase_summaries": false,
+                "use_unformatted_prompts": false,
+                "country_specific_prompts": false,
+                "prompts_dir_map": {
+                    "AUSTRIA": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "ENGLAND": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "FRANCE": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "GERMANY": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "ITALY": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "RUSSIA": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "TURKEY": "/home/misha/DiplomacyAI/prompts/baseline"
+                }
+            },
+            "state_agents": {
+                "AUSTRIA": {
+                    "power_name": "AUSTRIA",
+                    "model_id": "mistralai/mistral-small-3.2-24b-instruct",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Expand into Tyrolia and Galicia as agreed with Germany and Russia",
+                        "Maintain peaceful relations with Italy and Turkey in the Adriatic and Balkans",
+                        "Support Germany's northward expansion",
+                        "Avoid conflicts with neutral powers",
+                        "Achieve world domination by controlling 18 supply centers"
+                    ],
+                    "relationships": {
+                        "RUSSIA": "Friendly",
+                        "TURKEY": "Friendly",
+                        "ITALY": "Friendly",
+                        "ENGLAND": "Neutral",
+                        "GERMANY": "Ally",
+                        "FRANCE": "Neutral"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Austria has agreed to move into Tyrolia with Germany's support. Italy and Austria have agreed to a non-aggression pact and potential cooperation in the Adriatic region. Russia and Austria have agreed to a mutual expansion plan where Austria moves into Galicia. Turkey and Austria have agreed to cooperate in the Balkans and avoid conflicts.\nIntent: Austria intends to move A VIE to Tyrolia, A BUD to Galicia, and F TRI to hold. These moves are agreed upon in negotiations with Germany, Russia, and Italy respectively.",
+                        "[S1901M] **Diary Entry: S1901M**\n\nThis phase saw mixed results. Germany betrayed our agreement by moving A MUN to Tyrolia instead of supporting our move. However, our collaboration with Russia was successful, with A BUD securing Galicia. Italy's attempts to move into Tuscany were invalid, but their support in the Adriatic remains intact. Turkey's moves in the Balkans were as agreed. Our failed attempt to move A VIE to Tyrolia highlights the need for clearer communication with allies. Germany's betrayal is concerning and requires reassessment. We must prioritize securing Tyrolia next phase and consider alternative alliances if Germany proves untrustworthy. Maintaining peace with Italy and Turkey is crucial, but we must be cautious of Germany's ambitions."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Austria has agreed to move into Tyrolia with Germany's support. Italy and Austria have agreed to a non-aggression pact and potential cooperation in the Adriatic region. Russia and Austria have agreed to a mutual expansion plan where Austria moves into Galicia. Turkey and Austria have agreed to cooperate in the Balkans and avoid conflicts.\nIntent: Austria intends to move A VIE to Tyrolia, A BUD to Galicia, and F TRI to hold. These moves are agreed upon in negotiations with Germany, Russia, and Italy respectively.",
+                        "[S1901M] **Diary Entry: S1901M**\n\nThis phase saw mixed results. Germany betrayed our agreement by moving A MUN to Tyrolia instead of supporting our move. However, our collaboration with Russia was successful, with A BUD securing Galicia. Italy's attempts to move into Tuscany were invalid, but their support in the Adriatic remains intact. Turkey's moves in the Balkans were as agreed. Our failed attempt to move A VIE to Tyrolia highlights the need for clearer communication with allies. Germany's betrayal is concerning and requires reassessment. We must prioritize securing Tyrolia next phase and consider alternative alliances if Germany proves untrustworthy. Maintaining peace with Italy and Turkey is crucial, but we must be cautious of Germany's ambitions."
+                    ]
+                },
+                "ENGLAND": {
+                    "power_name": "ENGLAND",
+                    "model_id": "mistralai/mistral-small-3.2-24b-instruct",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Secure the English Channel in alliance with France",
+                        "Avoid conflict in the North Sea with Germany",
+                        "Support non-aggression pacts with Italy, Russia, and Turkey",
+                        "Expand aggressively while maintaining peaceful relations with neighboring powers",
+                        "Achieve world domination by controlling 18 supply centers"
+                    ],
+                    "relationships": {
+                        "AUSTRIA": "Neutral",
+                        "RUSSIA": "Friendly",
+                        "TURKEY": "Friendly",
+                        "ITALY": "Friendly",
+                        "GERMANY": "Friendly",
+                        "FRANCE": "Ally"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] General peace agreements proposed by multiple powers. England has proposed non-aggression pacts and alliances with France, Germany, Italy, Russia, and Turkey. France proposed a mutual alliance to secure northern borders. Italy proposed a Mediterranean alliance.\nIntent: England intends to secure the English Channel with France and avoid conflict in the North Sea with Germany. Will support non-aggression pacts with Italy, Russia, and Turkey. Specific moves: F EDI - NTH, F LON - ENG, A LVP - WAL.",
+                        "[S1901M] [S1901M] The phase saw mixed results in our diplomatic efforts. France attempted to enter the English Channel but was successfully repelled, confirming our alliance's strength. Germany moved into Denmark, respecting our non-aggression pact in the North Sea. Italy's moves were chaotic, with several invalid orders, suggesting internal disorganization. Russia and Turkey adhered to our non-aggression pacts, maintaining stability in the east. Austria's moves were neutral, posing no immediate threat. Our own moves were largely successful, with England securing the North Sea and Wales. The main surprise was Italy's disarray, which we can exploit. Our position is strong, but we must remain vigilant, especially regarding Italy's unpredictability. Future strategy should focus on consolidating gains and carefully monitoring Italy's actions."
+                    ],
+                    "private_diary": [
+                        "[S1901M] General peace agreements proposed by multiple powers. England has proposed non-aggression pacts and alliances with France, Germany, Italy, Russia, and Turkey. France proposed a mutual alliance to secure northern borders. Italy proposed a Mediterranean alliance.\nIntent: England intends to secure the English Channel with France and avoid conflict in the North Sea with Germany. Will support non-aggression pacts with Italy, Russia, and Turkey. Specific moves: F EDI - NTH, F LON - ENG, A LVP - WAL.",
+                        "[S1901M] [S1901M] The phase saw mixed results in our diplomatic efforts. France attempted to enter the English Channel but was successfully repelled, confirming our alliance's strength. Germany moved into Denmark, respecting our non-aggression pact in the North Sea. Italy's moves were chaotic, with several invalid orders, suggesting internal disorganization. Russia and Turkey adhered to our non-aggression pacts, maintaining stability in the east. Austria's moves were neutral, posing no immediate threat. Our own moves were largely successful, with England securing the North Sea and Wales. The main surprise was Italy's disarray, which we can exploit. Our position is strong, but we must remain vigilant, especially regarding Italy's unpredictability. Future strategy should focus on consolidating gains and carefully monitoring Italy's actions."
+                    ]
+                },
+                "FRANCE": {
+                    "power_name": "FRANCE",
+                    "model_id": "mistralai/mistral-small-3.2-24b-instruct",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Secure northern borders with England",
+                        "Establish a Mediterranean alliance with Italy",
+                        "Maintain neutrality with Germany",
+                        "Explore mutual interests with Russia and Turkey",
+                        "Expand aggressively while avoiding unnecessary conflicts"
+                    ],
+                    "relationships": {
+                        "AUSTRIA": "Neutral",
+                        "RUSSIA": "Neutral",
+                        "TURKEY": "Neutral",
+                        "ITALY": "Friendly",
+                        "ENGLAND": "Friendly",
+                        "GERMANY": "Neutral"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] France has proposed a mutual alliance with England to secure northern borders. France and Italy are discussing a potential alliance in the Mediterranean. France and Germany have agreed to maintain a neutral stance. France is open to discussing mutual interests with Russia and Turkey.\nIntent: France intends to support England's fleet in the English Channel and coordinate with Italy in the Mediterranean. France will maintain a neutral stance with Germany and avoid direct confrontation. France will explore mutual interests with Russia and Turkey without immediate conflict.",
+                        "[S1901M] [S1901M] France's alliance with England held firm as we successfully supported their fleet in the English Channel, though our own fleet bounced in the attempt. Italy's moves were less clear; their support for a Mediterranean alliance was muddled by invalid orders, but their fleet's move to Apulia aligns with our mutual interests. Germany's aggression towards Tyrol is concerning, breaking our neutral agreement by attempting to move into Austrian territory. Russia and Turkey remained neutral, with Russia supporting a move into Livonia and Turkey expanding into the Balkans. Our own expansion into Gascony and Burgundy was successful. Italy's invalid orders and Germany's aggression highlight the need for clearer communication and cautious trust. We must prioritize securing our northern borders with England and re-evaluate our stance with Germany."
+                    ],
+                    "private_diary": [
+                        "[S1901M] France has proposed a mutual alliance with England to secure northern borders. France and Italy are discussing a potential alliance in the Mediterranean. France and Germany have agreed to maintain a neutral stance. France is open to discussing mutual interests with Russia and Turkey.\nIntent: France intends to support England's fleet in the English Channel and coordinate with Italy in the Mediterranean. France will maintain a neutral stance with Germany and avoid direct confrontation. France will explore mutual interests with Russia and Turkey without immediate conflict.",
+                        "[S1901M] [S1901M] France's alliance with England held firm as we successfully supported their fleet in the English Channel, though our own fleet bounced in the attempt. Italy's moves were less clear; their support for a Mediterranean alliance was muddled by invalid orders, but their fleet's move to Apulia aligns with our mutual interests. Germany's aggression towards Tyrol is concerning, breaking our neutral agreement by attempting to move into Austrian territory. Russia and Turkey remained neutral, with Russia supporting a move into Livonia and Turkey expanding into the Balkans. Our own expansion into Gascony and Burgundy was successful. Italy's invalid orders and Germany's aggression highlight the need for clearer communication and cautious trust. We must prioritize securing our northern borders with England and re-evaluate our stance with Germany."
+                    ]
+                },
+                "GERMANY": {
+                    "power_name": "GERMANY",
+                    "model_id": "mistralai/mistral-small-3.2-24b-instruct",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Form a strong alliance with Austria to support mutual expansion",
+                        "Avoid conflict with England in the North Sea",
+                        "Maintain neutrality with France",
+                        "Coordinate with Italy to avoid conflicts",
+                        "Ensure mutual support with Russia in northern expansions",
+                        "Discuss non-conflict expansion with Turkey",
+                        "Expand aggressively while ensuring all units have orders assigned"
+                    ],
+                    "relationships": {
+                        "AUSTRIA": "Ally",
+                        "RUSSIA": "Friendly",
+                        "TURKEY": "Neutral",
+                        "ITALY": "Friendly",
+                        "ENGLAND": "Neutral",
+                        "FRANCE": "Neutral"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Germany has agreed to an alliance with Austria, where Austria will move into Tyrolia and Germany will expand northward. Germany is in discussions with England to avoid conflict in the North Sea. Germany has agreed to maintain a neutral stance with France. Germany is discussing coordination with Italy to avoid conflicts. Germany is in talks with Russia to ensure mutual support in northern expansions. Germany is discussing non-conflict expansion with Turkey.\nIntent: For S1901M, Germany intends to support Austria's move into Tyrolia and focus on expanding northward. Germany will avoid direct confrontation with England in the North Sea and maintain a neutral stance with France. Germany will coordinate with Italy to avoid conflicts and discuss mutual support with Russia in northern regions. Germany will ensure expansions do not conflict with Turkey.",
+                        "[S1901M] [S1901M] Germany's expansion northward began successfully, with our army moving from Berlin to Silesia and our fleet from Kiel to Denmark. Austria upheld their end of our alliance, supporting their army from Vienna to Galicia and successfully moving into Tyrolia. However, Italy's attempts to move into Tuscany were invalid, suggesting a lack of coordination or misunderstanding. England and France bounced in the English Channel, indicating a stalemate that could be exploited. Russia's support for their army from Warsaw to Livonia aligns with our discussions for mutual northern expansion. Turkey's moves were neutral, maintaining our non-conflict agreement. No betrayals were detected, but Italy's invalid orders highlight the need for clearer communication. Our strategic position is strong, with successful expansions and no immediate threats. Future focus should be on reinforcing our northern gains and clarifying agreements with Italy."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Germany has agreed to an alliance with Austria, where Austria will move into Tyrolia and Germany will expand northward. Germany is in discussions with England to avoid conflict in the North Sea. Germany has agreed to maintain a neutral stance with France. Germany is discussing coordination with Italy to avoid conflicts. Germany is in talks with Russia to ensure mutual support in northern expansions. Germany is discussing non-conflict expansion with Turkey.\nIntent: For S1901M, Germany intends to support Austria's move into Tyrolia and focus on expanding northward. Germany will avoid direct confrontation with England in the North Sea and maintain a neutral stance with France. Germany will coordinate with Italy to avoid conflicts and discuss mutual support with Russia in northern regions. Germany will ensure expansions do not conflict with Turkey.",
+                        "[S1901M] [S1901M] Germany's expansion northward began successfully, with our army moving from Berlin to Silesia and our fleet from Kiel to Denmark. Austria upheld their end of our alliance, supporting their army from Vienna to Galicia and successfully moving into Tyrolia. However, Italy's attempts to move into Tuscany were invalid, suggesting a lack of coordination or misunderstanding. England and France bounced in the English Channel, indicating a stalemate that could be exploited. Russia's support for their army from Warsaw to Livonia aligns with our discussions for mutual northern expansion. Turkey's moves were neutral, maintaining our non-conflict agreement. No betrayals were detected, but Italy's invalid orders highlight the need for clearer communication. Our strategic position is strong, with successful expansions and no immediate threats. Future focus should be on reinforcing our northern gains and clarifying agreements with Italy."
+                    ]
+                },
+                "ITALY": {
+                    "power_name": "ITALY",
+                    "model_id": "mistralai/mistral-small-3.2-24b-instruct",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Achieve world domination by controlling 18 supply centers.",
+                        "Expand aggressively into neutral territories.",
+                        "Maintain peaceful relations with Austria, France, and Turkey.",
+                        "Support mutual interests in the Mediterranean region.",
+                        "Avoid unnecessary conflicts with other powers."
+                    ],
+                    "relationships": {
+                        "AUSTRIA": "Friendly",
+                        "RUSSIA": "Neutral",
+                        "TURKEY": "Friendly",
+                        "ENGLAND": "Neutral",
+                        "GERMANY": "Neutral",
+                        "FRANCE": "Friendly"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Italy has proposed a Mediterranean alliance and non-aggression pacts with Austria, France, and Turkey. General peace agreements have been proposed by multiple powers. Italy is open to discussions with all powers to avoid conflicts and support mutual growth.\nIntent: Italy intends to maintain a peaceful stance and focus on expanding into neutral territories. Specific moves agreed upon include maintaining current positions in the Adriatic region with Austria and supporting mutual interests in the Mediterranean with France and Turkey.",
+                        "[S1901M] [S1901M] Italy's initial proposals for a Mediterranean alliance and non-aggression pacts were met with mixed results. Austria successfully supported our move into Tuscany, demonstrating their commitment to our agreement. However, our attempts to move into Tyrol were rejected, indicating potential miscommunication or reluctance from Austria. France and Turkey did not make any moves that directly impacted our strategy, but their neutral stance is a positive sign for future collaborations. Germany's aggressive move into Tyrol, despite our peaceful overtures, is a cause for concern and suggests they may not be trustworthy. Russia's focus on the east did not directly affect us, but their strength should not be underestimated. Our own failed orders highlight the need for clearer communication and more precise planning. Moving forward, we will prioritize securing Tuscany and strengthening our position in the Adriatic while cautiously engaging with Germany."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Italy has proposed a Mediterranean alliance and non-aggression pacts with Austria, France, and Turkey. General peace agreements have been proposed by multiple powers. Italy is open to discussions with all powers to avoid conflicts and support mutual growth.\nIntent: Italy intends to maintain a peaceful stance and focus on expanding into neutral territories. Specific moves agreed upon include maintaining current positions in the Adriatic region with Austria and supporting mutual interests in the Mediterranean with France and Turkey.",
+                        "[S1901M] [S1901M] Italy's initial proposals for a Mediterranean alliance and non-aggression pacts were met with mixed results. Austria successfully supported our move into Tuscany, demonstrating their commitment to our agreement. However, our attempts to move into Tyrol were rejected, indicating potential miscommunication or reluctance from Austria. France and Turkey did not make any moves that directly impacted our strategy, but their neutral stance is a positive sign for future collaborations. Germany's aggressive move into Tyrol, despite our peaceful overtures, is a cause for concern and suggests they may not be trustworthy. Russia's focus on the east did not directly affect us, but their strength should not be underestimated. Our own failed orders highlight the need for clearer communication and more precise planning. Moving forward, we will prioritize securing Tuscany and strengthening our position in the Adriatic while cautiously engaging with Germany."
+                    ]
+                },
+                "RUSSIA": {
+                    "power_name": "RUSSIA",
+                    "model_id": "mistralai/mistral-small-3.2-24b-instruct",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Support Austria's move into Galicia to maintain friendly relations.",
+                        "Expand into Rumania in coordination with Turkey.",
+                        "Secure and defend key supply centers in the east (MOS, WAR, SEV).",
+                        "Maintain peaceful relations with all powers to avoid unnecessary conflicts.",
+                        "Explore potential alliances with Turkey and Austria for mutual growth."
+                    ],
+                    "relationships": {
+                        "AUSTRIA": "Friendly",
+                        "TURKEY": "Friendly",
+                        "ITALY": "Neutral",
+                        "ENGLAND": "Neutral",
+                        "GERMANY": "Neutral",
+                        "FRANCE": "Neutral"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Russia has proposed a general peace agreement and discussed mutual cooperation with all powers. Specific agreements include: Austria moving into Galicia while Russia expands eastward; potential coordination with Turkey in the Black Sea region, particularly focusing on Rumania; and discussions with Germany to avoid conflict in northern regions. Italy and Russia have discussed non-aggression in the Mediterranean.\nIntent: For S1901M, Russia intends to support Austria's move into Galicia by not interfering with A VIE -> GAL. Russia will focus on expanding eastward, potentially moving F SEV into Rumania if Turkey agrees. A WAR will move to support this expansion. F STP/SC will hold to maintain control of St. Petersburg. A MOS will hold to defend Moscow.",
+                        "[S1901M] [S1901M] Russia's initial diplomatic efforts bore mixed results. Austria successfully moved into Galicia as discussed, maintaining our friendly relations. Turkey's move into the Black Sea with F ANK - BLA was unexpected but not hostile, suggesting potential coordination in the region. Italy's failed attempts to move into Tuscany indicate internal disorganization, while Germany's expansion towards Tyrolia signals potential future conflict. Our support for Austria's move into Galicia was successful, reinforcing our alliance. However, Italy's voided and rejected orders highlight their lack of strategic clarity. The phase reaffirms the importance of securing eastern supply centers and maintaining cautious relations with Germany. Future negotiations with Turkey regarding Rumania must be clarified to avoid misunderstandings. Overall, the phase was relatively stable, but vigilance is necessary to navigate the shifting dynamics."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Russia has proposed a general peace agreement and discussed mutual cooperation with all powers. Specific agreements include: Austria moving into Galicia while Russia expands eastward; potential coordination with Turkey in the Black Sea region, particularly focusing on Rumania; and discussions with Germany to avoid conflict in northern regions. Italy and Russia have discussed non-aggression in the Mediterranean.\nIntent: For S1901M, Russia intends to support Austria's move into Galicia by not interfering with A VIE -> GAL. Russia will focus on expanding eastward, potentially moving F SEV into Rumania if Turkey agrees. A WAR will move to support this expansion. F STP/SC will hold to maintain control of St. Petersburg. A MOS will hold to defend Moscow.",
+                        "[S1901M] [S1901M] Russia's initial diplomatic efforts bore mixed results. Austria successfully moved into Galicia as discussed, maintaining our friendly relations. Turkey's move into the Black Sea with F ANK - BLA was unexpected but not hostile, suggesting potential coordination in the region. Italy's failed attempts to move into Tuscany indicate internal disorganization, while Germany's expansion towards Tyrolia signals potential future conflict. Our support for Austria's move into Galicia was successful, reinforcing our alliance. However, Italy's voided and rejected orders highlight their lack of strategic clarity. The phase reaffirms the importance of securing eastern supply centers and maintaining cautious relations with Germany. Future negotiations with Turkey regarding Rumania must be clarified to avoid misunderstandings. Overall, the phase was relatively stable, but vigilance is necessary to navigate the shifting dynamics."
+                    ]
+                },
+                "TURKEY": {
+                    "power_name": "TURKEY",
+                    "model_id": "mistralai/mistral-small-3.2-24b-instruct",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Establish a non-aggression pact with Italy and coordinate Mediterranean expansion",
+                        "Coordinate with Russia to expand into Rumania and the Balkans",
+                        "Support Austria's growth in the Balkans and maintain a peaceful relationship",
+                        "Assess opportunities for expansion into Africa",
+                        "Hold current positions and avoid unnecessary conflicts"
+                    ],
+                    "relationships": {
+                        "AUSTRIA": "Friendly",
+                        "RUSSIA": "Friendly",
+                        "ITALY": "Friendly",
+                        "ENGLAND": "Neutral",
+                        "GERMANY": "Neutral",
+                        "FRANCE": "Neutral"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Turkey has engaged in discussions with several powers. Key points include: a potential non-aggression pact and coordination with Italy in the Mediterranean, a mutual agreement with Russia to respect each other's expansion into Rumania and the Balkans, and discussions with Austria to support each other's growth in the Balkans. England, France, and Germany have expressed interest in peaceful expansion and mutual cooperation.\nIntent: Turkey intends to support Italy's moves in the Mediterranean and avoid conflict in the region. Turkey also aims to coordinate with Russia to expand into Rumania and the Balkans without direct conflict. Turkey will discuss and potentially support Austria's movements into neutral territories in the Balkans. Turkey will hold its current positions and assess further opportunities for expansion.",
+                        "[S1901M] [S1901M] This phase saw successful coordination with Russia, as their fleet moved into Rumania while our army advanced into Armenia, aligning with our mutual agreement to respect each other's expansion. Italy's fleet successfully moved into Apulia, supporting our non-aggression pact in the Mediterranean. Austria's movements were less clear, with an attempted support of Budapest to Galicia that succeeded, but their invalid order to Vienna to Tyrol indicates potential disorganization. No betrayals were detected, but Italy's voided and rejected orders suggest internal confusion. Our own moves were executed as planned, strengthening our position in the Balkans. The phase reinforced the importance of clear communication and the need to monitor Austria's reliability. Future strategy should focus on consolidating our gains and carefully assessing Austria's intentions."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Turkey has engaged in discussions with several powers. Key points include: a potential non-aggression pact and coordination with Italy in the Mediterranean, a mutual agreement with Russia to respect each other's expansion into Rumania and the Balkans, and discussions with Austria to support each other's growth in the Balkans. England, France, and Germany have expressed interest in peaceful expansion and mutual cooperation.\nIntent: Turkey intends to support Italy's moves in the Mediterranean and avoid conflict in the region. Turkey also aims to coordinate with Russia to expand into Rumania and the Balkans without direct conflict. Turkey will discuss and potentially support Austria's movements into neutral territories in the Balkans. Turkey will hold its current positions and assess further opportunities for expansion.",
+                        "[S1901M] [S1901M] This phase saw successful coordination with Russia, as their fleet moved into Rumania while our army advanced into Armenia, aligning with our mutual agreement to respect each other's expansion. Italy's fleet successfully moved into Apulia, supporting our non-aggression pact in the Mediterranean. Austria's movements were less clear, with an attempted support of Budapest to Galicia that succeeded, but their invalid order to Vienna to Tyrol indicates potential disorganization. No betrayals were detected, but Italy's voided and rejected orders suggest internal confusion. Our own moves were executed as planned, strengthening our position in the Balkans. The phase reinforced the importance of clear communication and the need to monitor Austria's reliability. Future strategy should focus on consolidating our gains and carefully assessing Austria's intentions."
+                    ]
+                }
+            },
+            "order_results": {
+                "AUSTRIA": {
+                    "support": [
+                        {
+                            "order": "A VIE S A BUD - GAL",
+                            "result": "success"
+                        }
+                    ],
+                    "move": [
+                        {
+                            "order": "A BUD - GAL",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A VIE - TYR",
+                            "result": "invalid"
+                        }
+                    ],
+                    "hold": [
+                        {
+                            "order": "F TRI H",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "ENGLAND": {
+                    "move": [
+                        {
+                            "order": "F EDI - NTH",
+                            "result": "success"
+                        },
+                        {
+                            "order": "F LON - ENG",
+                            "result": "bounce"
+                        },
+                        {
+                            "order": "A LVP - WAL",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "FRANCE": {
+                    "move": [
+                        {
+                            "order": "F BRE - ENG",
+                            "result": "bounce"
+                        },
+                        {
+                            "order": "A MAR - GAS",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A PAR - BUR",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "GERMANY": {
+                    "move": [
+                        {
+                            "order": "A BER - SIL",
+                            "result": "success"
+                        },
+                        {
+                            "order": "F KIE - DEN",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A MUN - TYR",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "ITALY": {
+                    "move": [
+                        {
+                            "order": "F NAP - APU",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A ROM - TUS",
+                            "result": "invalid"
+                        },
+                        {
+                            "order": "A VEN - TYR",
+                            "result": "invalid"
+                        }
+                    ],
+                    "support": [
+                        {
+                            "order": "A ROM S F NAP - APU",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A VEN S A ROM - TUS",
+                            "result": "void: no effect"
+                        },
+                        {
+                            "order": "A VEN S F NAP - APU",
+                            "result": "invalid"
+                        }
+                    ]
+                },
+                "RUSSIA": {
+                    "support": [
+                        {
+                            "order": "A MOS S A WAR - LVN",
+                            "result": "success"
+                        }
+                    ],
+                    "move": [
+                        {
+                            "order": "F SEV - RUM",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A WAR - LVN",
+                            "result": "success"
+                        }
+                    ],
+                    "hold": [
+                        {
+                            "order": "F STP/SC H",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "TURKEY": {
+                    "move": [
+                        {
+                            "order": "F ANK - BLA",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A CON - BUL",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A SMY - ARM",
+                            "result": "success"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "F1901M",
+            "state": {
+                "timestamp": 1795952531676817,
+                "zobrist_hash": "624395633157689180",
+                "note": "",
+                "name": "F1901M",
+                "units": {
+                    "AUSTRIA": [
+                        "A VIE",
+                        "F TRI",
+                        "A GAL"
+                    ],
+                    "ENGLAND": [
+                        "F LON",
+                        "F NTH",
+                        "A WAL"
+                    ],
+                    "FRANCE": [
+                        "F BRE",
+                        "A GAS",
+                        "A BUR"
+                    ],
+                    "GERMANY": [
+                        "F DEN",
+                        "A SIL",
+                        "A TYR"
+                    ],
+                    "ITALY": [
+                        "A ROM",
+                        "A VEN",
+                        "F APU"
+                    ],
+                    "RUSSIA": [
+                        "A MOS",
+                        "F STP/SC",
+                        "A LVN",
+                        "F RUM"
+                    ],
+                    "TURKEY": [
+                        "F BLA",
+                        "A BUL",
+                        "A ARM"
+                    ]
+                },
+                "retreats": {
+                    "AUSTRIA": {},
+                    "ENGLAND": {},
+                    "FRANCE": {},
+                    "GERMANY": {},
+                    "ITALY": {},
+                    "RUSSIA": {},
+                    "TURKEY": {}
+                },
+                "centers": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "TRI",
+                        "VIE"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "BER",
+                        "KIE",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "WAR"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "homes": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "TRI",
+                        "VIE"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "BER",
+                        "KIE",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "WAR"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "influence": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "VIE",
+                        "TRI",
+                        "GAL"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP",
+                        "NTH",
+                        "WAL"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR",
+                        "GAS",
+                        "BUR"
+                    ],
+                    "GERMANY": [
+                        "KIE",
+                        "BER",
+                        "MUN",
+                        "DEN",
+                        "SIL",
+                        "TYR"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN",
+                        "APU"
+                    ],
+                    "RUSSIA": [
+                        "WAR",
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "LVN",
+                        "RUM"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY",
+                        "BLA",
+                        "BUL",
+                        "ARM"
+                    ]
+                },
+                "civil_disorder": {
+                    "AUSTRIA": 0,
+                    "ENGLAND": 0,
+                    "FRANCE": 0,
+                    "GERMANY": 0,
+                    "ITALY": 0,
+                    "RUSSIA": 0,
+                    "TURKEY": 0
+                },
+                "builds": {
+                    "AUSTRIA": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "ENGLAND": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "FRANCE": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "GERMANY": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "ITALY": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "RUSSIA": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "TURKEY": {
+                        "count": 0,
+                        "homes": []
+                    }
+                },
+                "phase": "F1901M",
+                "game_id": "Sa0dBb-1kcn8lIYb",
+                "map": "standard",
+                "rules": [
+                    "NO_PRESS",
+                    "POWER_CHOICE"
+                ]
+            },
+            "orders": {
+                "AUSTRIA": null,
+                "ENGLAND": null,
+                "FRANCE": null,
+                "GERMANY": null,
+                "ITALY": null,
+                "RUSSIA": null,
+                "TURKEY": null
+            },
+            "results": {},
+            "messages": [],
+            "summary": "",
+            "statistical_summary": null
+        }
+    ],
+    "phase_summaries": {
+        "S1901M": "(No LLM callback provided.)"
+    },
+    "final_agent_states": {
+        "AUSTRIA": {
+            "relationships": {
+                "RUSSIA": "Friendly",
+                "TURKEY": "Friendly",
+                "ITALY": "Friendly",
+                "ENGLAND": "Neutral",
+                "GERMANY": "Ally",
+                "FRANCE": "Neutral"
+            },
+            "goals": [
+                "Expand into Tyrolia and Galicia as agreed with Germany and Russia",
+                "Maintain peaceful relations with Italy and Turkey in the Adriatic and Balkans",
+                "Support Germany's northward expansion",
+                "Avoid conflicts with neutral powers",
+                "Achieve world domination by controlling 18 supply centers"
+            ]
+        },
+        "ENGLAND": {
+            "relationships": {
+                "AUSTRIA": "Neutral",
+                "RUSSIA": "Friendly",
+                "TURKEY": "Friendly",
+                "ITALY": "Friendly",
+                "GERMANY": "Friendly",
+                "FRANCE": "Ally"
+            },
+            "goals": [
+                "Secure the English Channel in alliance with France",
+                "Avoid conflict in the North Sea with Germany",
+                "Support non-aggression pacts with Italy, Russia, and Turkey",
+                "Expand aggressively while maintaining peaceful relations with neighboring powers",
+                "Achieve world domination by controlling 18 supply centers"
+            ]
+        },
+        "FRANCE": {
+            "relationships": {
+                "AUSTRIA": "Neutral",
+                "RUSSIA": "Neutral",
+                "TURKEY": "Neutral",
+                "ITALY": "Friendly",
+                "ENGLAND": "Friendly",
+                "GERMANY": "Neutral"
+            },
+            "goals": [
+                "Secure northern borders with England",
+                "Establish a Mediterranean alliance with Italy",
+                "Maintain neutrality with Germany",
+                "Explore mutual interests with Russia and Turkey",
+                "Expand aggressively while avoiding unnecessary conflicts"
+            ]
+        },
+        "GERMANY": {
+            "relationships": {
+                "AUSTRIA": "Ally",
+                "RUSSIA": "Friendly",
+                "TURKEY": "Neutral",
+                "ITALY": "Friendly",
+                "ENGLAND": "Neutral",
+                "FRANCE": "Neutral"
+            },
+            "goals": [
+                "Form a strong alliance with Austria to support mutual expansion",
+                "Avoid conflict with England in the North Sea",
+                "Maintain neutrality with France",
+                "Coordinate with Italy to avoid conflicts",
+                "Ensure mutual support with Russia in northern expansions",
+                "Discuss non-conflict expansion with Turkey",
+                "Expand aggressively while ensuring all units have orders assigned"
+            ]
+        },
+        "ITALY": {
+            "relationships": {
+                "AUSTRIA": "Friendly",
+                "RUSSIA": "Neutral",
+                "TURKEY": "Friendly",
+                "ENGLAND": "Neutral",
+                "GERMANY": "Neutral",
+                "FRANCE": "Friendly"
+            },
+            "goals": [
+                "Achieve world domination by controlling 18 supply centers.",
+                "Expand aggressively into neutral territories.",
+                "Maintain peaceful relations with Austria, France, and Turkey.",
+                "Support mutual interests in the Mediterranean region.",
+                "Avoid unnecessary conflicts with other powers."
+            ]
+        },
+        "RUSSIA": {
+            "relationships": {
+                "AUSTRIA": "Friendly",
+                "TURKEY": "Friendly",
+                "ITALY": "Neutral",
+                "ENGLAND": "Neutral",
+                "GERMANY": "Neutral",
+                "FRANCE": "Neutral"
+            },
+            "goals": [
+                "Support Austria's move into Galicia to maintain friendly relations.",
+                "Expand into Rumania in coordination with Turkey.",
+                "Secure and defend key supply centers in the east (MOS, WAR, SEV).",
+                "Maintain peaceful relations with all powers to avoid unnecessary conflicts.",
+                "Explore potential alliances with Turkey and Austria for mutual growth."
+            ]
+        },
+        "TURKEY": {
+            "relationships": {
+                "AUSTRIA": "Friendly",
+                "RUSSIA": "Friendly",
+                "ITALY": "Friendly",
+                "ENGLAND": "Neutral",
+                "GERMANY": "Neutral",
+                "FRANCE": "Neutral"
+            },
+            "goals": [
+                "Establish a non-aggression pact with Italy and coordinate Mediterranean expansion",
+                "Coordinate with Russia to expand into Rumania and the Balkans",
+                "Support Austria's growth in the Balkans and maintain a peaceful relationship",
+                "Assess opportunities for expansion into Africa",
+                "Hold current positions and avoid unnecessary conflicts"
+            ]
+        }
+    }
+}

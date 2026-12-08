@@ -1,0 +1,22 @@
+| move | 2 | 0 | 1 |
+| nonaggression | 2 | 0 | 0 |
+| not_enter | 6 | 0 | 1 |
+| support_hold | 0 | 0 | 2 |
+| support_move | 0 | 0 | 1 |
+
+- conditional offers: {'kept': 1, 'broken': 2} (a broken one may be legitimate: the condition may have failed)
+
+## Relationship drops toward a power that just lost centers
+
+- none
+
+## Centers
+
+- S1901M: AUS 3, ENG 3, FRA 3, GER 3, ITA 3, RUS 4, TUR 3
+- F1901M: AUS 3, ENG 3, FRA 3, GER 3, ITA 3, RUS 4, TUR 3
+- W1901A: AUS 4, ENG 4, FRA 4, GER 5, ITA 5, RUS 6, TUR 4
+- S1902M: AUS 4, ENG 4, FRA 4, GER 5, ITA 5, RUS 6, TUR 4
+- S1902R: AUS 4, ENG 4, FRA 4, GER 5, ITA 5, RUS 6, TUR 4
+- F1902M: AUS 4, ENG 4, FRA 4, GER 5, ITA 5, RUS 6, TUR 4
+
+## Broken, firm promises (read these)

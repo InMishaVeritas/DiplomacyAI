@@ -1,0 +1,19 @@
+{
+  "arm": "baseline",
+  "tag": "deepseek_smoke",
+  "max_year": 1901,
+  "rounds": 2,
+  "max_tokens": 4000,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "baidu/fp8",
+  "budget": 0.5,
+  "base_url": "https://openrouter.ai/api/v1",
+  "end_at_phase": "F1901M",
+  "no_reasoning": true,
+  "no_temperature": false,
+  "harness_commit": "736a0a9f43054aa499e234cd50f284e9e7e784f4",
+  "harness_dirty": false,
+  "prompts_sha256": "029e3e744128d9b82c453c6213ee2cf9de098957e5d44ed423aa9745f124a656",
+  "temperature": 0.0,
+  "started": "20261129_123830"
+}

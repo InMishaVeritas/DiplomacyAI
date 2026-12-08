@@ -1,0 +1,720 @@
+2026-11-29 11:40:19 - INFO - lm_game - [main:298] - General game logs will be appended to: /home/misha/DiplomacyAI/runs/20261129_114018_baseline_smoke/game/general_game.log
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:345] - Initializing Diplomacy Agents for each power...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:352] - [AUSTRIA] Using prompts_dir from map: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1464] - [load_model_client] Loading client for model_id='openrouter-mistralai/mistral-small-3.2-24b-instruct', parsed spec: prefix=None, model=openrouter-mistralai/mistral-small-3.2-24b-instruct, reasoning_effort=None
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1514] - [load_model_client] Heuristic path: checking model='openrouter-mistralai/mistral-small-3.2-24b-instruct', lower_id='openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1532] - [load_model_client] Selected OpenRouterClient for 'openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [__init__:55] - [mistralai/mistral-small-3.2-24b-instruct] BaseModelClient initialized with prompts_dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:88] - [AUSTRIA] Attempting to load power-specific prompt from: /home/misha/DiplomacyAI/prompts/baseline/austria_system_prompt.txt
+2026-11-29 11:40:19 - INFO - client - [set_system_prompt:63] - [mistralai/mistral-small-3.2-24b-instruct] System prompt updated.
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:100] - Initialized DiplomacyAgent for AUSTRIA with goals: []
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:366] - Preparing initialization task for AUSTRIA with model openrouter-mistralai/mistral-small-3.2-24b-instruct
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:352] - [ENGLAND] Using prompts_dir from map: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1464] - [load_model_client] Loading client for model_id='openrouter-mistralai/mistral-small-3.2-24b-instruct', parsed spec: prefix=None, model=openrouter-mistralai/mistral-small-3.2-24b-instruct, reasoning_effort=None
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1514] - [load_model_client] Heuristic path: checking model='openrouter-mistralai/mistral-small-3.2-24b-instruct', lower_id='openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1532] - [load_model_client] Selected OpenRouterClient for 'openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [__init__:55] - [mistralai/mistral-small-3.2-24b-instruct] BaseModelClient initialized with prompts_dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:88] - [ENGLAND] Attempting to load power-specific prompt from: /home/misha/DiplomacyAI/prompts/baseline/england_system_prompt.txt
+2026-11-29 11:40:19 - INFO - client - [set_system_prompt:63] - [mistralai/mistral-small-3.2-24b-instruct] System prompt updated.
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:100] - Initialized DiplomacyAgent for ENGLAND with goals: []
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:366] - Preparing initialization task for ENGLAND with model openrouter-mistralai/mistral-small-3.2-24b-instruct
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:352] - [FRANCE] Using prompts_dir from map: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1464] - [load_model_client] Loading client for model_id='openrouter-mistralai/mistral-small-3.2-24b-instruct', parsed spec: prefix=None, model=openrouter-mistralai/mistral-small-3.2-24b-instruct, reasoning_effort=None
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1514] - [load_model_client] Heuristic path: checking model='openrouter-mistralai/mistral-small-3.2-24b-instruct', lower_id='openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1532] - [load_model_client] Selected OpenRouterClient for 'openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [__init__:55] - [mistralai/mistral-small-3.2-24b-instruct] BaseModelClient initialized with prompts_dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:88] - [FRANCE] Attempting to load power-specific prompt from: /home/misha/DiplomacyAI/prompts/baseline/france_system_prompt.txt
+2026-11-29 11:40:19 - INFO - client - [set_system_prompt:63] - [mistralai/mistral-small-3.2-24b-instruct] System prompt updated.
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:100] - Initialized DiplomacyAgent for FRANCE with goals: []
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:366] - Preparing initialization task for FRANCE with model openrouter-mistralai/mistral-small-3.2-24b-instruct
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:352] - [GERMANY] Using prompts_dir from map: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1464] - [load_model_client] Loading client for model_id='openrouter-mistralai/mistral-small-3.2-24b-instruct', parsed spec: prefix=None, model=openrouter-mistralai/mistral-small-3.2-24b-instruct, reasoning_effort=None
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1514] - [load_model_client] Heuristic path: checking model='openrouter-mistralai/mistral-small-3.2-24b-instruct', lower_id='openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1532] - [load_model_client] Selected OpenRouterClient for 'openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [__init__:55] - [mistralai/mistral-small-3.2-24b-instruct] BaseModelClient initialized with prompts_dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:88] - [GERMANY] Attempting to load power-specific prompt from: /home/misha/DiplomacyAI/prompts/baseline/germany_system_prompt.txt
+2026-11-29 11:40:19 - INFO - client - [set_system_prompt:63] - [mistralai/mistral-small-3.2-24b-instruct] System prompt updated.
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:100] - Initialized DiplomacyAgent for GERMANY with goals: []
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:366] - Preparing initialization task for GERMANY with model openrouter-mistralai/mistral-small-3.2-24b-instruct
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:352] - [ITALY] Using prompts_dir from map: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1464] - [load_model_client] Loading client for model_id='openrouter-mistralai/mistral-small-3.2-24b-instruct', parsed spec: prefix=None, model=openrouter-mistralai/mistral-small-3.2-24b-instruct, reasoning_effort=None
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1514] - [load_model_client] Heuristic path: checking model='openrouter-mistralai/mistral-small-3.2-24b-instruct', lower_id='openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1532] - [load_model_client] Selected OpenRouterClient for 'openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [__init__:55] - [mistralai/mistral-small-3.2-24b-instruct] BaseModelClient initialized with prompts_dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:88] - [ITALY] Attempting to load power-specific prompt from: /home/misha/DiplomacyAI/prompts/baseline/italy_system_prompt.txt
+2026-11-29 11:40:19 - INFO - client - [set_system_prompt:63] - [mistralai/mistral-small-3.2-24b-instruct] System prompt updated.
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:100] - Initialized DiplomacyAgent for ITALY with goals: []
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:366] - Preparing initialization task for ITALY with model openrouter-mistralai/mistral-small-3.2-24b-instruct
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:352] - [RUSSIA] Using prompts_dir from map: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1464] - [load_model_client] Loading client for model_id='openrouter-mistralai/mistral-small-3.2-24b-instruct', parsed spec: prefix=None, model=openrouter-mistralai/mistral-small-3.2-24b-instruct, reasoning_effort=None
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1514] - [load_model_client] Heuristic path: checking model='openrouter-mistralai/mistral-small-3.2-24b-instruct', lower_id='openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1532] - [load_model_client] Selected OpenRouterClient for 'openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [__init__:55] - [mistralai/mistral-small-3.2-24b-instruct] BaseModelClient initialized with prompts_dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:88] - [RUSSIA] Attempting to load power-specific prompt from: /home/misha/DiplomacyAI/prompts/baseline/russia_system_prompt.txt
+2026-11-29 11:40:19 - INFO - client - [set_system_prompt:63] - [mistralai/mistral-small-3.2-24b-instruct] System prompt updated.
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:100] - Initialized DiplomacyAgent for RUSSIA with goals: []
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:366] - Preparing initialization task for RUSSIA with model openrouter-mistralai/mistral-small-3.2-24b-instruct
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:352] - [TURKEY] Using prompts_dir from map: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1464] - [load_model_client] Loading client for model_id='openrouter-mistralai/mistral-small-3.2-24b-instruct', parsed spec: prefix=None, model=openrouter-mistralai/mistral-small-3.2-24b-instruct, reasoning_effort=None
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1514] - [load_model_client] Heuristic path: checking model='openrouter-mistralai/mistral-small-3.2-24b-instruct', lower_id='openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [load_model_client:1532] - [load_model_client] Selected OpenRouterClient for 'openrouter-mistralai/mistral-small-3.2-24b-instruct'
+2026-11-29 11:40:19 - INFO - client - [__init__:55] - [mistralai/mistral-small-3.2-24b-instruct] BaseModelClient initialized with prompts_dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:88] - [TURKEY] Attempting to load power-specific prompt from: /home/misha/DiplomacyAI/prompts/baseline/turkey_system_prompt.txt
+2026-11-29 11:40:19 - INFO - client - [set_system_prompt:63] - [mistralai/mistral-small-3.2-24b-instruct] System prompt updated.
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [__init__:100] - Initialized DiplomacyAgent for TURKEY with goals: []
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:366] - Preparing initialization task for TURKEY with model openrouter-mistralai/mistral-small-3.2-24b-instruct
+2026-11-29 11:40:19 - INFO - ai_diplomacy.game_logic - [initialize_new_game:382] - Running 7 agent initializations concurrently...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:30] - [AUSTRIA] Initializing agent state using LLM (external function)...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:43] - [AUSTRIA] Loading initial state prompt: initial_state_prompt.txt from dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:49] - [AUSTRIA] Initial state prompt loaded, length: 0, starts with: ...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [AUSTRIA] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:19 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [AUSTRIA] No diary entries found when formatting for prompt
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:74] - [AUSTRIA] Full prompt constructed. Total length: 1321, initial_prompt length: 0, context length: 1319
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:75] - [AUSTRIA] Full prompt starts with: 
+
+Your power is AUSTRIA. The S1901M phase. 
+
+Power: AUSTRIA
+Phase: S1901M
+
+# Your Power's Home Cente...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:77] - [AUSTRIA] Full prompt ends with: ... supply centers – EDI, LON, LVP
+  FRANCE: 3 supply centers – BRE, MAR, PAR
+  GERMANY: 3 supply centers – BER, KIE, MUN
+  ITALY: 3 supply centers – NAP, ROM, VEN
+  RUSSIA: 4 supply centers – MOS, SEV, STP, WAR
+  TURKEY: 3 supply centers – ANK, CON, SMY
+
+Possible Orders For S1901M
+(not relevant in this context)
+End Possible Orders
+
+# Recent Private Diary Entries (Your inner thoughts and plans):
+(No diary entries yet)
+
+Messages This Round
+
+(No messages found for current phase: S1901M)
+
+End Messages
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:30] - [ENGLAND] Initializing agent state using LLM (external function)...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:43] - [ENGLAND] Loading initial state prompt: initial_state_prompt.txt from dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:49] - [ENGLAND] Initial state prompt loaded, length: 0, starts with: ...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ENGLAND] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:19 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [ENGLAND] No diary entries found when formatting for prompt
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:74] - [ENGLAND] Full prompt constructed. Total length: 1324, initial_prompt length: 0, context length: 1322
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:75] - [ENGLAND] Full prompt starts with: 
+
+Your power is ENGLAND. The S1901M phase. 
+
+Power: ENGLAND
+Phase: S1901M
+
+# Your Power's Home Cente...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:77] - [ENGLAND] Full prompt ends with: ... supply centers – EDI, LON, LVP
+  FRANCE: 3 supply centers – BRE, MAR, PAR
+  GERMANY: 3 supply centers – BER, KIE, MUN
+  ITALY: 3 supply centers – NAP, ROM, VEN
+  RUSSIA: 4 supply centers – MOS, SEV, STP, WAR
+  TURKEY: 3 supply centers – ANK, CON, SMY
+
+Possible Orders For S1901M
+(not relevant in this context)
+End Possible Orders
+
+# Recent Private Diary Entries (Your inner thoughts and plans):
+(No diary entries yet)
+
+Messages This Round
+
+(No messages found for current phase: S1901M)
+
+End Messages
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:30] - [FRANCE] Initializing agent state using LLM (external function)...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:43] - [FRANCE] Loading initial state prompt: initial_state_prompt.txt from dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:49] - [FRANCE] Initial state prompt loaded, length: 0, starts with: ...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [FRANCE] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:19 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [FRANCE] No diary entries found when formatting for prompt
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:74] - [FRANCE] Full prompt constructed. Total length: 1318, initial_prompt length: 0, context length: 1316
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:75] - [FRANCE] Full prompt starts with: 
+
+Your power is FRANCE. The S1901M phase. 
+
+Power: FRANCE
+Phase: S1901M
+
+# Your Power's Home Centers...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:77] - [FRANCE] Full prompt ends with: ... supply centers – EDI, LON, LVP
+  FRANCE: 3 supply centers – BRE, MAR, PAR
+  GERMANY: 3 supply centers – BER, KIE, MUN
+  ITALY: 3 supply centers – NAP, ROM, VEN
+  RUSSIA: 4 supply centers – MOS, SEV, STP, WAR
+  TURKEY: 3 supply centers – ANK, CON, SMY
+
+Possible Orders For S1901M
+(not relevant in this context)
+End Possible Orders
+
+# Recent Private Diary Entries (Your inner thoughts and plans):
+(No diary entries yet)
+
+Messages This Round
+
+(No messages found for current phase: S1901M)
+
+End Messages
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:30] - [GERMANY] Initializing agent state using LLM (external function)...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:43] - [GERMANY] Loading initial state prompt: initial_state_prompt.txt from dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:49] - [GERMANY] Initial state prompt loaded, length: 0, starts with: ...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [GERMANY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:19 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [GERMANY] No diary entries found when formatting for prompt
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:74] - [GERMANY] Full prompt constructed. Total length: 1316, initial_prompt length: 0, context length: 1314
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:75] - [GERMANY] Full prompt starts with: 
+
+Your power is GERMANY. The S1901M phase. 
+
+Power: GERMANY
+Phase: S1901M
+
+# Your Power's Home Cente...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:77] - [GERMANY] Full prompt ends with: ... supply centers – EDI, LON, LVP
+  FRANCE: 3 supply centers – BRE, MAR, PAR
+  GERMANY: 3 supply centers – BER, KIE, MUN
+  ITALY: 3 supply centers – NAP, ROM, VEN
+  RUSSIA: 4 supply centers – MOS, SEV, STP, WAR
+  TURKEY: 3 supply centers – ANK, CON, SMY
+
+Possible Orders For S1901M
+(not relevant in this context)
+End Possible Orders
+
+# Recent Private Diary Entries (Your inner thoughts and plans):
+(No diary entries yet)
+
+Messages This Round
+
+(No messages found for current phase: S1901M)
+
+End Messages
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:30] - [ITALY] Initializing agent state using LLM (external function)...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:43] - [ITALY] Loading initial state prompt: initial_state_prompt.txt from dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:49] - [ITALY] Initial state prompt loaded, length: 0, starts with: ...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ITALY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:19 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [ITALY] No diary entries found when formatting for prompt
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:74] - [ITALY] Full prompt constructed. Total length: 1312, initial_prompt length: 0, context length: 1310
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:75] - [ITALY] Full prompt starts with: 
+
+Your power is ITALY. The S1901M phase. 
+
+Power: ITALY
+Phase: S1901M
+
+# Your Power's Home Centers
+N...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:77] - [ITALY] Full prompt ends with: ... supply centers – EDI, LON, LVP
+  FRANCE: 3 supply centers – BRE, MAR, PAR
+  GERMANY: 3 supply centers – BER, KIE, MUN
+  ITALY: 3 supply centers – NAP, ROM, VEN
+  RUSSIA: 4 supply centers – MOS, SEV, STP, WAR
+  TURKEY: 3 supply centers – ANK, CON, SMY
+
+Possible Orders For S1901M
+(not relevant in this context)
+End Possible Orders
+
+# Recent Private Diary Entries (Your inner thoughts and plans):
+(No diary entries yet)
+
+Messages This Round
+
+(No messages found for current phase: S1901M)
+
+End Messages
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:30] - [RUSSIA] Initializing agent state using LLM (external function)...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:43] - [RUSSIA] Loading initial state prompt: initial_state_prompt.txt from dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:49] - [RUSSIA] Initial state prompt loaded, length: 0, starts with: ...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [RUSSIA] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:19 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [RUSSIA] No diary entries found when formatting for prompt
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:74] - [RUSSIA] Full prompt constructed. Total length: 1338, initial_prompt length: 0, context length: 1336
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:75] - [RUSSIA] Full prompt starts with: 
+
+Your power is RUSSIA. The S1901M phase. 
+
+Power: RUSSIA
+Phase: S1901M
+
+# Your Power's Home Centers...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:77] - [RUSSIA] Full prompt ends with: ... supply centers – EDI, LON, LVP
+  FRANCE: 3 supply centers – BRE, MAR, PAR
+  GERMANY: 3 supply centers – BER, KIE, MUN
+  ITALY: 3 supply centers – NAP, ROM, VEN
+  RUSSIA: 4 supply centers – MOS, SEV, STP, WAR
+  TURKEY: 3 supply centers – ANK, CON, SMY
+
+Possible Orders For S1901M
+(not relevant in this context)
+End Possible Orders
+
+# Recent Private Diary Entries (Your inner thoughts and plans):
+(No diary entries yet)
+
+Messages This Round
+
+(No messages found for current phase: S1901M)
+
+End Messages
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:30] - [TURKEY] Initializing agent state using LLM (external function)...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:43] - [TURKEY] Loading initial state prompt: initial_state_prompt.txt from dir: /home/misha/DiplomacyAI/prompts/baseline
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:49] - [TURKEY] Initial state prompt loaded, length: 0, starts with: ...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [TURKEY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:19 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [TURKEY] No diary entries found when formatting for prompt
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:74] - [TURKEY] Full prompt constructed. Total length: 1324, initial_prompt length: 0, context length: 1322
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:75] - [TURKEY] Full prompt starts with: 
+
+Your power is TURKEY. The S1901M phase. 
+
+Power: TURKEY
+Phase: S1901M
+
+# Your Power's Home Centers...
+2026-11-29 11:40:19 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:77] - [TURKEY] Full prompt ends with: ... supply centers – EDI, LON, LVP
+  FRANCE: 3 supply centers – BRE, MAR, PAR
+  GERMANY: 3 supply centers – BER, KIE, MUN
+  ITALY: 3 supply centers – NAP, ROM, VEN
+  RUSSIA: 4 supply centers – MOS, SEV, STP, WAR
+  TURKEY: 3 supply centers – ANK, CON, SMY
+
+Possible Orders For S1901M
+(not relevant in this context)
+End Possible Orders
+
+# Recent Private Diary Entries (Your inner thoughts and plans):
+(No diary entries yet)
+
+Messages This Round
+
+(No messages found for current phase: S1901M)
+
+End Messages
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:86] - [ENGLAND] LLM response length: 1015
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:87] - [ENGLAND] LLM response for initial state: As England, your initial goal should be to expand your influence and secure additional supply centers. Here are some strategic orders you might consider for the S1901M phase:
+
+1. **F EDI - NTH**: Move your fleet from Edinburgh to the North Sea. This positions you to potentially support a move to Norway or the English Channel in the next phase.
+
+2. **F LON - ENG**: Move your fleet from London to the English Channel. This can help you control the channel and potentially threaten France or support ...
+2026-11-29 11:40:35 - WARNING - ai_diplomacy.agent - [_extract_json_from_text:318] - [ENGLAND] Last resort json-repair succeeded, but got type <class 'str'> instead of dict. Content: 
+2026-11-29 11:40:35 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:140] - [ENGLAND] LLM did not provide valid 'initial_goals' list (got: None).
+2026-11-29 11:40:35 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:161] - [ENGLAND] LLM did not provide valid 'initial_relationships' dict (got: None).
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:174] - [ENGLAND] Default goals set.
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:187] - [ENGLAND] Default neutral relationships set.
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:213] - [ENGLAND] Post-initialization state: Goals=[], Relationships={'AUSTRIA': 'Neutral', 'RUSSIA': 'Neutral', 'TURKEY': 'Neutral', 'ITALY': 'Neutral', 'GERMANY': 'Neutral', 'FRANCE': 'Neutral'}
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:86] - [TURKEY] LLM response length: 906
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:87] - [TURKEY] LLM response for initial state: As TURKEY in the S1901M phase, you should focus on expanding your influence and securing your home centers. Here are some strategic orders you might consider:
+
+1. **A CON**: Move to Syria (SYR) to start expanding towards the Middle East.
+2. **A SMY**: Move to Armenia (ARM) to push towards the Caucasus and potentially threaten Russia.
+3. **F ANK**: Move to the Aegean Sea (AEG) to control the sea and potentially support future amphibious operations.
+
+These orders will help you start expanding your...
+2026-11-29 11:40:35 - WARNING - ai_diplomacy.agent - [_extract_json_from_text:318] - [TURKEY] Last resort json-repair succeeded, but got type <class 'str'> instead of dict. Content: 
+2026-11-29 11:40:35 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:140] - [TURKEY] LLM did not provide valid 'initial_goals' list (got: None).
+2026-11-29 11:40:35 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:161] - [TURKEY] LLM did not provide valid 'initial_relationships' dict (got: None).
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:174] - [TURKEY] Default goals set.
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:187] - [TURKEY] Default neutral relationships set.
+2026-11-29 11:40:35 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:213] - [TURKEY] Post-initialization state: Goals=[], Relationships={'AUSTRIA': 'Neutral', 'RUSSIA': 'Neutral', 'ITALY': 'Neutral', 'ENGLAND': 'Neutral', 'GERMANY': 'Neutral', 'FRANCE': 'Neutral'}
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:86] - [AUSTRIA] LLM response length: 1360
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:87] - [AUSTRIA] LLM response for initial state: As Austria, your initial goal should be to expand and secure additional supply centers. Here are some strategic thoughts and possible orders for the S1901M phase:
+
+### Strategic Thoughts:
+1. **Expansion**: You need to expand to reach more supply centers. Consider moving towards Serbia, Romania, or the Adriatic Sea.
+2. **Alliances**: Think about potential alliances with Italy or France to counter Germany and Russia.
+3. **Defense**: Ensure that your home centers (Budapest, Trieste, Vienna) are sec...
+2026-11-29 11:40:40 - WARNING - ai_diplomacy.agent - [_extract_json_from_text:318] - [AUSTRIA] Last resort json-repair succeeded, but got type <class 'str'> instead of dict. Content: 
+2026-11-29 11:40:40 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:140] - [AUSTRIA] LLM did not provide valid 'initial_goals' list (got: None).
+2026-11-29 11:40:40 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:161] - [AUSTRIA] LLM did not provide valid 'initial_relationships' dict (got: None).
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:174] - [AUSTRIA] Default goals set.
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:187] - [AUSTRIA] Default neutral relationships set.
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:213] - [AUSTRIA] Post-initialization state: Goals=[], Relationships={'RUSSIA': 'Neutral', 'TURKEY': 'Neutral', 'ITALY': 'Neutral', 'ENGLAND': 'Neutral', 'GERMANY': 'Neutral', 'FRANCE': 'Neutral'}
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:86] - [FRANCE] LLM response length: 1276
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:87] - [FRANCE] LLM response for initial state: As France in the first move of a Diplomacy game, you should aim to establish a strong position by expanding into adjacent territories. Here are some suggested orders for your units:
+
+1. **F BRE** (Fleet in Brest) - Support A PAR (Army in Paris) to move to PIC (Picardy):
+   - F BRE S A PAR - PIC
+
+2. **A MAR** (Army in Marseilles) - Move to PIS (Piedmont):
+   - A MAR - PIS
+
+3. **A PAR** (Army in Paris) - Move to BEL (Belgium):
+   - A PAR - BEL
+
+These orders will help you:
+- Secure an additional su...
+2026-11-29 11:40:40 - WARNING - ai_diplomacy.agent - [_extract_json_from_text:318] - [FRANCE] Last resort json-repair succeeded, but got type <class 'str'> instead of dict. Content: 
+2026-11-29 11:40:40 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:140] - [FRANCE] LLM did not provide valid 'initial_goals' list (got: None).
+2026-11-29 11:40:40 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:161] - [FRANCE] LLM did not provide valid 'initial_relationships' dict (got: None).
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:174] - [FRANCE] Default goals set.
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:187] - [FRANCE] Default neutral relationships set.
+2026-11-29 11:40:40 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:213] - [FRANCE] Post-initialization state: Goals=[], Relationships={'AUSTRIA': 'Neutral', 'RUSSIA': 'Neutral', 'TURKEY': 'Neutral', 'ITALY': 'Neutral', 'ENGLAND': 'Neutral', 'GERMANY': 'Neutral'}
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:86] - [GERMANY] LLM response length: 1456
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:87] - [GERMANY] LLM response for initial state: As Germany in the first move of a Diplomacy game, you'll want to start by expanding your influence and securing your borders. Here are some suggested orders for your units:
+
+1. **F KIE** (Fleet Kiel): Since Kiel is a coastal supply center, it's strategic to move this fleet to control the North Sea and potentially threaten England or support other moves.
+   - Order: F KIE - NTH (North Sea)
+
+2. **A BER** (Army Berlin): Berlin is a home supply center and should be held to maintain your building cap...
+2026-11-29 11:40:41 - WARNING - ai_diplomacy.agent - [_extract_json_from_text:318] - [GERMANY] Last resort json-repair succeeded, but got type <class 'str'> instead of dict. Content: 
+2026-11-29 11:40:41 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:140] - [GERMANY] LLM did not provide valid 'initial_goals' list (got: None).
+2026-11-29 11:40:41 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:161] - [GERMANY] LLM did not provide valid 'initial_relationships' dict (got: None).
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:174] - [GERMANY] Default goals set.
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:187] - [GERMANY] Default neutral relationships set.
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:213] - [GERMANY] Post-initialization state: Goals=[], Relationships={'AUSTRIA': 'Neutral', 'RUSSIA': 'Neutral', 'TURKEY': 'Neutral', 'ITALY': 'Neutral', 'ENGLAND': 'Neutral', 'FRANCE': 'Neutral'}
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:86] - [ITALY] LLM response length: 1410
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:87] - [ITALY] LLM response for initial state: As Italy in the S1901M phase, you should focus on expanding your influence and securing your home centers. Here are some strategic orders you might consider:
+
+1. **F NAP**: Since you don't have any adjacent supply centers to move to, you might want to hold your position. However, if you have any agreements or plans with other powers, you could consider supporting another fleet or army.
+
+   - Order: F NAP - H
+
+2. **A ROM**: Rome is a home center and should be held to maintain your supply centers....
+2026-11-29 11:40:41 - WARNING - ai_diplomacy.agent - [_extract_json_from_text:318] - [ITALY] Last resort json-repair succeeded, but got type <class 'str'> instead of dict. Content: 
+2026-11-29 11:40:41 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:140] - [ITALY] LLM did not provide valid 'initial_goals' list (got: None).
+2026-11-29 11:40:41 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:161] - [ITALY] LLM did not provide valid 'initial_relationships' dict (got: None).
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:174] - [ITALY] Default goals set.
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:187] - [ITALY] Default neutral relationships set.
+2026-11-29 11:40:41 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:213] - [ITALY] Post-initialization state: Goals=[], Relationships={'AUSTRIA': 'Neutral', 'RUSSIA': 'Neutral', 'TURKEY': 'Neutral', 'ENGLAND': 'Neutral', 'GERMANY': 'Neutral', 'FRANCE': 'Neutral'}
+2026-11-29 11:40:44 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:86] - [RUSSIA] LLM response length: 1596
+2026-11-29 11:40:44 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:87] - [RUSSIA] LLM response for initial state: As Russia in the S1901M phase, you should focus on expanding your influence and securing your home centers. Here are some strategic orders you might consider:
+
+1. **A WAR** - Support A MOS to move to Saint Petersburg (A MOS - STP with support from A WAR)
+2. **A MOS** - Move to Saint Petersburg (A MOS - STP)
+3. **F SEV** - Move to the Black Sea (F SEV - BLK)
+4. **F STP/SC** - Move to the Gulf of Bothnia (F STP/SC - BOT)
+
+### Explanation:
+- **A WAR** supporting **A MOS** to **STP**: This move secu...
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.agent - [_extract_json_from_text:318] - [RUSSIA] Last resort json-repair succeeded, but got type <class 'str'> instead of dict. Content: 
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:140] - [RUSSIA] LLM did not provide valid 'initial_goals' list (got: None).
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.initialization - [initialize_agent_state_ext:161] - [RUSSIA] LLM did not provide valid 'initial_relationships' dict (got: None).
+2026-11-29 11:40:44 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:174] - [RUSSIA] Default goals set.
+2026-11-29 11:40:44 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:187] - [RUSSIA] Default neutral relationships set.
+2026-11-29 11:40:44 - INFO - ai_diplomacy.initialization - [initialize_agent_state_ext:213] - [RUSSIA] Post-initialization state: Goals=[], Relationships={'AUSTRIA': 'Neutral', 'TURKEY': 'Neutral', 'ITALY': 'Neutral', 'ENGLAND': 'Neutral', 'GERMANY': 'Neutral', 'FRANCE': 'Neutral'}
+2026-11-29 11:40:44 - INFO - ai_diplomacy.game_logic - [initialize_new_game:392] - Successfully initialized agent state for AUSTRIA.
+2026-11-29 11:40:44 - INFO - ai_diplomacy.game_logic - [initialize_new_game:392] - Successfully initialized agent state for ENGLAND.
+2026-11-29 11:40:44 - INFO - ai_diplomacy.game_logic - [initialize_new_game:392] - Successfully initialized agent state for FRANCE.
+2026-11-29 11:40:44 - INFO - ai_diplomacy.game_logic - [initialize_new_game:392] - Successfully initialized agent state for GERMANY.
+2026-11-29 11:40:44 - INFO - ai_diplomacy.game_logic - [initialize_new_game:392] - Successfully initialized agent state for ITALY.
+2026-11-29 11:40:44 - INFO - ai_diplomacy.game_logic - [initialize_new_game:392] - Successfully initialized agent state for RUSSIA.
+2026-11-29 11:40:44 - INFO - ai_diplomacy.game_logic - [initialize_new_game:392] - Successfully initialized agent state for TURKEY.
+2026-11-29 11:40:44 - INFO - lm_game - [main:350] - PHASE: S1901M (time so far: 25.39s)
+2026-11-29 11:40:44 - INFO - negotiations - [conduct_negotiations:38] - Starting negotiation phase.
+2026-11-29 11:40:44 - INFO - negotiations - [conduct_negotiations:43] - Active powers for negotiations: ['AUSTRIA', 'ENGLAND', 'FRANCE', 'GERMANY', 'ITALY', 'RUSSIA', 'TURKEY']
+2026-11-29 11:40:44 - INFO - negotiations - [conduct_negotiations:47] - No eliminated powers yet.
+2026-11-29 11:40:44 - INFO - negotiations - [conduct_negotiations:56] - Negotiation Round 1/2
+2026-11-29 11:40:44 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [AUSTRIA] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [AUSTRIA] No diary entries found when formatting for prompt
+2026-11-29 11:40:44 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ENGLAND] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [ENGLAND] No diary entries found when formatting for prompt
+2026-11-29 11:40:44 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [FRANCE] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [FRANCE] No diary entries found when formatting for prompt
+2026-11-29 11:40:44 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [GERMANY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [GERMANY] No diary entries found when formatting for prompt
+2026-11-29 11:40:44 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ITALY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [ITALY] No diary entries found when formatting for prompt
+2026-11-29 11:40:44 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [RUSSIA] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [RUSSIA] No diary entries found when formatting for prompt
+2026-11-29 11:40:44 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [TURKEY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:40:44 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [TURKEY] No diary entries found when formatting for prompt
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:451] - Found 0 messages to AUSTRIA across 1 phases
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:453] - No messages found for AUSTRIA to respond to
+2026-11-29 11:40:44 - INFO - client - [build_conversation_prompt:475] - [AUSTRIA] Found 0 high priority messages to respond to
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:451] - Found 0 messages to ENGLAND across 1 phases
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:453] - No messages found for ENGLAND to respond to
+2026-11-29 11:40:44 - INFO - client - [build_conversation_prompt:475] - [ENGLAND] Found 0 high priority messages to respond to
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:451] - Found 0 messages to FRANCE across 1 phases
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:453] - No messages found for FRANCE to respond to
+2026-11-29 11:40:44 - INFO - client - [build_conversation_prompt:475] - [FRANCE] Found 0 high priority messages to respond to
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:451] - Found 0 messages to GERMANY across 1 phases
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:453] - No messages found for GERMANY to respond to
+2026-11-29 11:40:44 - INFO - client - [build_conversation_prompt:475] - [GERMANY] Found 0 high priority messages to respond to
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:451] - Found 0 messages to ITALY across 1 phases
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:453] - No messages found for ITALY to respond to
+2026-11-29 11:40:44 - INFO - client - [build_conversation_prompt:475] - [ITALY] Found 0 high priority messages to respond to
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:451] - Found 0 messages to RUSSIA across 1 phases
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:453] - No messages found for RUSSIA to respond to
+2026-11-29 11:40:44 - INFO - client - [build_conversation_prompt:475] - [RUSSIA] Found 0 high priority messages to respond to
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:451] - Found 0 messages to TURKEY across 1 phases
+2026-11-29 11:40:44 - INFO - utils - [get_recent_messages_to_power:453] - No messages found for TURKEY to respond to
+2026-11-29 11:40:44 - INFO - client - [build_conversation_prompt:475] - [TURKEY] Found 0 high priority messages to respond to
+2026-11-29 11:40:58 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:40:58 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:00 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:00 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:00 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:02 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:02 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [AUSTRIA -> GLOBAL] Greetings to all powers. Austria seeks peaceful expansion and mutual cooperation. Let us discuss our...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [AUSTRIA -> ITALY] Italy, I notice our fleets in Trieste and Venice are in close proximity. I propose we maintain a pea...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [AUSTRIA -> RUSSIA] Russia, I see an opportunity for both our powers to expand without conflict. I propose we discuss a ...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [AUSTRIA -> GERMANY] Germany, I believe we can both benefit from a strong alliance. I propose we discuss a plan where Aus...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [ENGLAND -> GLOBAL] Greetings to all powers. England seeks peaceful expansion and mutual cooperation. Let us discuss pot...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [ENGLAND -> FRANCE] Bonjour France. I notice our fleets in the English Channel could potentially clash. Might we discuss...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [ENGLAND -> GERMANY] Guten Tag Germany. It appears our fleets in the North Sea could be in each other's paths. Let us dis...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [ENGLAND -> RUSSIA] Zdravstvuyte Russia. While our immediate territories do not overlap, I believe it would be beneficia...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [FRANCE -> GLOBAL] Greetings to all powers. France seeks peaceful expansion and mutual cooperation. Let us discuss pote...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [FRANCE -> ENGLAND] England, I propose a mutual alliance to secure our northern borders. Together, we can ensure stabili...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [FRANCE -> ITALY] Italy, I see potential for cooperation in the Mediterranean. Let us discuss how we can support each ...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [FRANCE -> GERMANY] Germany, I suggest we maintain a neutral stance towards each other. Let us focus on our respective e...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [GERMANY -> GLOBAL] Germany proposes a general peace agreement to all powers. Let us discuss how we can avoid unnecessar...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [GERMANY -> AUSTRIA] Austria, let us discuss a potential alliance. We can support each other's expansion into neutral ter...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [GERMANY -> FRANCE] France, I propose we maintain a neutral stance towards each other. Let us focus on expanding into ot...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [GERMANY -> ITALY] Italy, I suggest we coordinate our movements to avoid any potential conflicts. Let us discuss how we...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [ITALY -> GLOBAL] Greetings to all powers. Italy seeks peaceful expansion and mutual cooperation. We are open to discu...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [ITALY -> AUSTRIA] Austria, we notice our proximity and potential for conflict. Let us discuss a non-aggression pact an...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [ITALY -> FRANCE] France, we see an opportunity for mutual benefit in the Mediterranean. Let us discuss how we can sup...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [ITALY -> TURKEY] Turkey, as fellow Mediterranean powers, we could benefit from cooperation. Let us discuss how we can...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [RUSSIA -> GLOBAL] Greetings to all powers. Russia seeks peaceful expansion and mutual respect. Let us discuss our mutu...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [RUSSIA -> AUSTRIA] Austria, we are neighbors and have much to gain from cooperation. Let us discuss how we can support ...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [RUSSIA -> TURKEY] Turkey, our interests in the south could align. Let us discuss how we can both benefit from a stable...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [RUSSIA -> GERMANY] Germany, our northern borders are close. Let us ensure that our expansions do not conflict and that ...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [TURKEY -> GLOBAL] Greetings to all powers. Turkey seeks peaceful expansion and mutual respect. Let us discuss our mutu...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [TURKEY -> AUSTRIA] Austria, we are neighbors and have much to gain from cooperation. Let us discuss how we can support ...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [TURKEY -> RUSSIA] Russia, our interests in the Black Sea region are significant. Let us find a way to coexist peaceful...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:182] - [TURKEY -> ITALY] Italy, as Mediterranean powers, we share common interests. Let us discuss how we can support each ot...
+2026-11-29 11:41:02 - INFO - negotiations - [conduct_negotiations:56] - Negotiation Round 2/2
+2026-11-29 11:41:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [AUSTRIA] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:02 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [AUSTRIA] No diary entries found when formatting for prompt
+2026-11-29 11:41:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ENGLAND] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:02 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [ENGLAND] No diary entries found when formatting for prompt
+2026-11-29 11:41:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [FRANCE] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:02 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [FRANCE] No diary entries found when formatting for prompt
+2026-11-29 11:41:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [GERMANY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:02 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [GERMANY] No diary entries found when formatting for prompt
+2026-11-29 11:41:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ITALY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:02 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [ITALY] No diary entries found when formatting for prompt
+2026-11-29 11:41:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [RUSSIA] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:02 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [RUSSIA] No diary entries found when formatting for prompt
+2026-11-29 11:41:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [TURKEY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:02 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [TURKEY] No diary entries found when formatting for prompt
+2026-11-29 11:41:02 - INFO - utils - [get_recent_messages_to_power:451] - Found 10 messages to AUSTRIA across 1 phases
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:475] - [AUSTRIA] Found 3 high priority messages to respond to
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [AUSTRIA] Priority message 1: From RUSSIA in S1901M: Austria, we are neighbors and have much to gain fr...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [AUSTRIA] Priority message 2: From TURKEY in S1901M: Greetings to all powers. Turkey seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [AUSTRIA] Priority message 3: From TURKEY in S1901M: Austria, we are neighbors and have much to gain fr...
+2026-11-29 11:41:02 - INFO - utils - [get_recent_messages_to_power:451] - Found 7 messages to ENGLAND across 1 phases
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:475] - [ENGLAND] Found 3 high priority messages to respond to
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [ENGLAND] Priority message 1: From ITALY in S1901M: Greetings to all powers. Italy seeks peaceful expa...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [ENGLAND] Priority message 2: From RUSSIA in S1901M: Greetings to all powers. Russia seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [ENGLAND] Priority message 3: From TURKEY in S1901M: Greetings to all powers. Turkey seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - utils - [get_recent_messages_to_power:451] - Found 9 messages to FRANCE across 1 phases
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:475] - [FRANCE] Found 3 high priority messages to respond to
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [FRANCE] Priority message 1: From ITALY in S1901M: France, we see an opportunity for mutual benefit i...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [FRANCE] Priority message 2: From RUSSIA in S1901M: Greetings to all powers. Russia seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [FRANCE] Priority message 3: From TURKEY in S1901M: Greetings to all powers. Turkey seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - utils - [get_recent_messages_to_power:451] - Found 10 messages to GERMANY across 1 phases
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:475] - [GERMANY] Found 3 high priority messages to respond to
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [GERMANY] Priority message 1: From RUSSIA in S1901M: Greetings to all powers. Russia seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [GERMANY] Priority message 2: From RUSSIA in S1901M: Germany, our northern borders are close. Let us en...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [GERMANY] Priority message 3: From TURKEY in S1901M: Greetings to all powers. Turkey seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - utils - [get_recent_messages_to_power:451] - Found 10 messages to ITALY across 1 phases
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:475] - [ITALY] Found 3 high priority messages to respond to
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [ITALY] Priority message 1: From RUSSIA in S1901M: Greetings to all powers. Russia seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [ITALY] Priority message 2: From TURKEY in S1901M: Greetings to all powers. Turkey seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [ITALY] Priority message 3: From TURKEY in S1901M: Italy, as Mediterranean powers, we share common in...
+2026-11-29 11:41:02 - INFO - utils - [get_recent_messages_to_power:451] - Found 9 messages to RUSSIA across 1 phases
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:475] - [RUSSIA] Found 3 high priority messages to respond to
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [RUSSIA] Priority message 1: From ITALY in S1901M: Greetings to all powers. Italy seeks peaceful expa...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [RUSSIA] Priority message 2: From TURKEY in S1901M: Greetings to all powers. Turkey seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [RUSSIA] Priority message 3: From TURKEY in S1901M: Russia, our interests in the Black Sea region are ...
+2026-11-29 11:41:02 - INFO - utils - [get_recent_messages_to_power:451] - Found 8 messages to TURKEY across 1 phases
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:475] - [TURKEY] Found 3 high priority messages to respond to
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [TURKEY] Priority message 1: From ITALY in S1901M: Turkey, as fellow Mediterranean powers, we could b...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [TURKEY] Priority message 2: From RUSSIA in S1901M: Greetings to all powers. Russia seeks peaceful exp...
+2026-11-29 11:41:02 - INFO - client - [build_conversation_prompt:478] - [TURKEY] Priority message 3: From RUSSIA in S1901M: Turkey, our interests in the south could align. Le...
+2026-11-29 11:41:13 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:15 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:16 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:16 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:16 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:17 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:17 - WARNING - client - [get_conversation_reply:608] - [mistralai/mistral-small-3.2-24b-instruct] Failed to parse formatted response as JSON, falling back to regex
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [AUSTRIA -> RUSSIA] Russia, I agree that cooperation is beneficial for both our powers. I propose that Austria moves int...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [AUSTRIA -> TURKEY] Turkey, I appreciate your interest in cooperation. Let us discuss a mutual agreement where we both e...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [AUSTRIA -> ITALY] Italy, I am open to a non-aggression pact and potential cooperation in the Adriatic region. Let us d...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [AUSTRIA -> GERMANY] Germany, I am interested in forming a strong alliance. I propose that Austria moves into Tyrolia thi...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [ENGLAND -> ITALY] Greetings Italy. We appreciate your interest in peaceful expansion and mutual cooperation. England i...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:150] - Discarding repeat private message from ENGLAND to RUSSIA (waiting for reply since last round).
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [ENGLAND -> TURKEY] Greetings Turkey. We share your interest in peaceful expansion and mutual respect. England is open t...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [ENGLAND -> GLOBAL] England reiterates its commitment to peaceful expansion and mutual cooperation. We encourage all pow...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [FRANCE -> ITALY] Italy, I agree that the Mediterranean offers opportunities for mutual benefit. Let us discuss a pote...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [FRANCE -> RUSSIA] Russia, I appreciate your message. France is open to discussing mutual interests and avoiding unnece...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [FRANCE -> TURKEY] Turkey, I acknowledge your message. France seeks peaceful expansion and mutual respect. Let us discu...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [FRANCE -> GLOBAL] France proposes a general peace agreement to all powers. Let us discuss how we can avoid unnecessary...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [GERMANY -> RUSSIA] Russia, I agree that our expansions should not conflict. Let us discuss how we can support each othe...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [GERMANY -> TURKEY] Turkey, I appreciate your message. Let us discuss how we can ensure our expansions do not conflict a...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [GERMANY -> AUSTRIA] Austria, I agree that an alliance could be beneficial. Let us formalize our agreement where you move...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [GERMANY -> ENGLAND] England, I understand your concern about our fleets in the North Sea. Let us discuss a potential agr...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:150] - Discarding repeat private message from GERMANY to ITALY (waiting for reply since last round).
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [ITALY -> RUSSIA] Russia, we appreciate your peaceful intentions. As we both seek mutual respect and expansion, let us...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [ITALY -> TURKEY] Turkey, we agree that as Mediterranean powers, we share common interests. Let us discuss how we can ...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [ITALY -> GLOBAL] Italy proposes a Mediterranean alliance to ensure stability and mutual growth. We invite all Mediter...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [RUSSIA -> ITALY] Italy, we appreciate your interest in peaceful expansion. Russia is open to discussing a non-aggress...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [RUSSIA -> TURKEY] Turkey, we agree that the Black Sea region is crucial for both our powers. Let us discuss a mutual a...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [RUSSIA -> TURKEY] Turkey, we propose that we both focus on expanding into Rumania. This can be a mutually beneficial m...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [RUSSIA -> GLOBAL] Russia proposes a general peace agreement to all powers. Let us discuss how we can avoid unnecessary...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [TURKEY -> ITALY] Italy, I agree that our Mediterranean interests align. Let us discuss a non-aggression pact and pote...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [TURKEY -> RUSSIA] Russia, I appreciate your interest in a stable and prosperous region. Let us discuss how we can supp...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [TURKEY -> AUSTRIA] Austria, as neighbors, it is crucial that we maintain a peaceful relationship. Let us discuss how we...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:182] - [TURKEY -> GLOBAL] To all powers, Turkey seeks peaceful expansion and mutual respect. We are open to discussions regard...
+2026-11-29 11:41:17 - INFO - negotiations - [conduct_negotiations:184] - Negotiation phase complete.
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:471] - [AUSTRIA] Generating negotiation diary entry for S1901M...
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [AUSTRIA] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:17 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [AUSTRIA] No diary entries found when formatting for prompt
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:560] - [AUSTRIA] Successfully formatted prompt template after preprocessing.
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:471] - [ENGLAND] Generating negotiation diary entry for S1901M...
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ENGLAND] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:17 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [ENGLAND] No diary entries found when formatting for prompt
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:560] - [ENGLAND] Successfully formatted prompt template after preprocessing.
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:471] - [FRANCE] Generating negotiation diary entry for S1901M...
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [FRANCE] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:17 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [FRANCE] No diary entries found when formatting for prompt
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:560] - [FRANCE] Successfully formatted prompt template after preprocessing.
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:471] - [GERMANY] Generating negotiation diary entry for S1901M...
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [GERMANY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:17 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [GERMANY] No diary entries found when formatting for prompt
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:560] - [GERMANY] Successfully formatted prompt template after preprocessing.
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:471] - [ITALY] Generating negotiation diary entry for S1901M...
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ITALY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:17 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [ITALY] No diary entries found when formatting for prompt
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:560] - [ITALY] Successfully formatted prompt template after preprocessing.
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:471] - [RUSSIA] Generating negotiation diary entry for S1901M...
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [RUSSIA] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:17 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [RUSSIA] No diary entries found when formatting for prompt
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:560] - [RUSSIA] Successfully formatted prompt template after preprocessing.
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:471] - [TURKEY] Generating negotiation diary entry for S1901M...
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [TURKEY] Formatting diary for prompt. Total context entries: 0
+2026-11-29 11:41:17 - WARNING - ai_diplomacy.agent - [format_private_diary_for_prompt:425] - [TURKEY] No diary entries found when formatting for prompt
+2026-11-29 11:41:17 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:560] - [TURKEY] Successfully formatted prompt template after preprocessing.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:611] - [ITALY] Successfully extracted 'negotiation_summary' for diary.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:630] - [ITALY] Successfully extracted 'updated_relationships' for relationship updates.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [ITALY] Relationship with AUSTRIA changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [ITALY] Relationship with TURKEY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [ITALY] Relationship with FRANCE changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [update_goals:1176] - [ITALY] Goals updated to: ['Achieve world domination by controlling 18 supply centers.', 'Expand aggressively into neutral territories.', 'Maintain peaceful relations with Austria, France, and Turkey.', 'Support mutual interests in the Mediterranean region.', 'Avoid unnecessary conflicts with other powers.']
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [ITALY] DIARY ENTRY ADDED for S1901M. Total full entries: 1. New entry: Italy has proposed a Mediterranean alliance and non-aggression pacts with Austria, France, and Turke...
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:611] - [FRANCE] Successfully extracted 'negotiation_summary' for diary.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:630] - [FRANCE] Successfully extracted 'updated_relationships' for relationship updates.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [FRANCE] Relationship with ITALY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [FRANCE] Relationship with ENGLAND changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [update_goals:1176] - [FRANCE] Goals updated to: ['Secure northern borders with England', 'Establish a Mediterranean alliance with Italy', 'Maintain neutrality with Germany', 'Explore mutual interests with Russia and Turkey', 'Expand aggressively while avoiding unnecessary conflicts']
+2026-11-29 11:41:34 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [FRANCE] DIARY ENTRY ADDED for S1901M. Total full entries: 1. New entry: France has proposed a mutual alliance with England to secure northern borders. France and Italy are ...
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:611] - [ENGLAND] Successfully extracted 'negotiation_summary' for diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:630] - [ENGLAND] Successfully extracted 'updated_relationships' for relationship updates.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [ENGLAND] Relationship with RUSSIA changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [ENGLAND] Relationship with TURKEY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [ENGLAND] Relationship with ITALY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [ENGLAND] Relationship with GERMANY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [ENGLAND] Relationship with FRANCE changing from Neutral to Ally based on diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [update_goals:1176] - [ENGLAND] Goals updated to: ['Secure the English Channel in alliance with France', 'Avoid conflict in the North Sea with Germany', 'Support non-aggression pacts with Italy, Russia, and Turkey', 'Expand aggressively while maintaining peaceful relations with neighboring powers', 'Achieve world domination by controlling 18 supply centers']
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [ENGLAND] DIARY ENTRY ADDED for S1901M. Total full entries: 1. New entry: General peace agreements proposed by multiple powers. England has proposed non-aggression pacts and ...
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:611] - [AUSTRIA] Successfully extracted 'negotiation_summary' for diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:630] - [AUSTRIA] Successfully extracted 'updated_relationships' for relationship updates.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [AUSTRIA] Relationship with RUSSIA changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [AUSTRIA] Relationship with TURKEY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [AUSTRIA] Relationship with ITALY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [AUSTRIA] Relationship with GERMANY changing from Neutral to Ally based on diary.
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [update_goals:1176] - [AUSTRIA] Goals updated to: ['Expand into Tyrolia and Galicia as agreed with Germany and Russia', 'Maintain peaceful relations with Italy and Turkey in the Adriatic and Balkans', "Support Germany's northward expansion", 'Avoid conflicts with neutral powers', 'Achieve world domination by controlling 18 supply centers']
+2026-11-29 11:41:35 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [AUSTRIA] DIARY ENTRY ADDED for S1901M. Total full entries: 1. New entry: Austria has agreed to move into Tyrolia with Germany's support. Italy and Austria have agreed to a n...
+2026-11-29 11:41:36 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:611] - [TURKEY] Successfully extracted 'negotiation_summary' for diary.
+2026-11-29 11:41:36 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:630] - [TURKEY] Successfully extracted 'updated_relationships' for relationship updates.
+2026-11-29 11:41:36 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [TURKEY] Relationship with AUSTRIA changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:36 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [TURKEY] Relationship with RUSSIA changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:36 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [TURKEY] Relationship with ITALY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:36 - INFO - ai_diplomacy.agent - [update_goals:1176] - [TURKEY] Goals updated to: ['Establish a non-aggression pact with Italy and coordinate Mediterranean expansion', 'Coordinate with Russia to expand into Rumania and the Balkans', "Support Austria's growth in the Balkans and maintain a peaceful relationship", 'Assess opportunities for expansion into Africa', 'Hold current positions and avoid unnecessary conflicts']
+2026-11-29 11:41:36 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [TURKEY] DIARY ENTRY ADDED for S1901M. Total full entries: 1. New entry: Turkey has engaged in discussions with several powers. Key points include: a potential non-aggressio...
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:611] - [RUSSIA] Successfully extracted 'negotiation_summary' for diary.
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:630] - [RUSSIA] Successfully extracted 'updated_relationships' for relationship updates.
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [RUSSIA] Relationship with AUSTRIA changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [RUSSIA] Relationship with TURKEY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [update_goals:1176] - [RUSSIA] Goals updated to: ["Support Austria's move into Galicia to maintain friendly relations.", 'Expand into Rumania in coordination with Turkey.', 'Secure and defend key supply centers in the east (MOS, WAR, SEV).', 'Maintain peaceful relations with all powers to avoid unnecessary conflicts.', 'Explore potential alliances with Turkey and Austria for mutual growth.']
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [RUSSIA] DIARY ENTRY ADDED for S1901M. Total full entries: 1. New entry: Russia has proposed a general peace agreement and discussed mutual cooperation with all powers. Spec...
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:611] - [GERMANY] Successfully extracted 'negotiation_summary' for diary.
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:630] - [GERMANY] Successfully extracted 'updated_relationships' for relationship updates.
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [GERMANY] Relationship with AUSTRIA changing from Neutral to Ally based on diary.
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [GERMANY] Relationship with RUSSIA changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [generate_negotiation_diary_entry:648] - [GERMANY] Relationship with ITALY changing from Neutral to Friendly based on diary.
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [update_goals:1176] - [GERMANY] Goals updated to: ['Form a strong alliance with Austria to support mutual expansion', 'Avoid conflict with England in the North Sea', 'Maintain neutrality with France', 'Coordinate with Italy to avoid conflicts', 'Ensure mutual support with Russia in northern expansions', 'Discuss non-conflict expansion with Turkey', 'Expand aggressively while ensuring all units have orders assigned']
+2026-11-29 11:41:37 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [GERMANY] DIARY ENTRY ADDED for S1901M. Total full entries: 1. New entry: Germany has agreed to an alliance with Austria, where Austria will move into Tyrolia and Germany wil...
+2026-11-29 11:41:37 - INFO - lm_game - [main:387] - Getting orders from agents...
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:33] - [AUSTRIA] CONSOLIDATION START — 1 total full entries
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:72] - [AUSTRIA] ≤ 1 distinct years — skipping consolidation
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:33] - [ENGLAND] CONSOLIDATION START — 1 total full entries
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:72] - [ENGLAND] ≤ 1 distinct years — skipping consolidation
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:33] - [FRANCE] CONSOLIDATION START — 1 total full entries
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:72] - [FRANCE] ≤ 1 distinct years — skipping consolidation
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:33] - [GERMANY] CONSOLIDATION START — 1 total full entries
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:72] - [GERMANY] ≤ 1 distinct years — skipping consolidation
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:33] - [ITALY] CONSOLIDATION START — 1 total full entries
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:72] - [ITALY] ≤ 1 distinct years — skipping consolidation
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:33] - [RUSSIA] CONSOLIDATION START — 1 total full entries
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:72] - [RUSSIA] ≤ 1 distinct years — skipping consolidation
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:33] - [TURKEY] CONSOLIDATION START — 1 total full entries
+2026-11-29 11:41:37 - INFO - ai_diplomacy.diary_logic - [run_diary_consolidation:72] - [TURKEY] ≤ 1 distinct years — skipping consolidation
+2026-11-29 11:41:58 - INFO - client - [get_orders:173] - [AUSTRIA] Some LLM-proposed moves were invalid. Using fallbacks/validated. Invalid: ['A BUD S A VIE - TYR']
+2026-11-29 11:42:02 - INFO - lm_game - [main:443] - Results for S1901M:
+2026-11-29 11:42:02 - INFO - lm_game - [main:445] - AUSTRIA: ['BUD', 'TRI', 'VIE']
+2026-11-29 11:42:02 - INFO - lm_game - [main:445] - ENGLAND: ['EDI', 'LON', 'LVP']
+2026-11-29 11:42:02 - INFO - lm_game - [main:445] - FRANCE: ['BRE', 'MAR', 'PAR']
+2026-11-29 11:42:02 - INFO - lm_game - [main:445] - GERMANY: ['BER', 'KIE', 'MUN']
+2026-11-29 11:42:02 - INFO - lm_game - [main:445] - ITALY: ['NAP', 'ROM', 'VEN']
+2026-11-29 11:42:02 - INFO - lm_game - [main:445] - RUSSIA: ['MOS', 'SEV', 'STP', 'WAR']
+2026-11-29 11:42:02 - INFO - lm_game - [main:445] - TURKEY: ['ANK', 'CON', 'SMY']
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:848] - [AUSTRIA] Generating phase result diary entry for F1901M...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [AUSTRIA] Formatting diary for prompt. Total context entries: 1
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:457] - [AUSTRIA] Formatted diary with 0 consolidated and 1 recent entries. Preview: --- RECENT FULL DIARY ENTRIES ---
+[S1901M] Austria has agreed to move into Tyrolia with Germany's support. Italy and Austria have agreed to a non-aggression pact and potential cooperation in the Adriatic region. Russia and Austria have agreed to a mu...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:848] - [ENGLAND] Generating phase result diary entry for F1901M...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ENGLAND] Formatting diary for prompt. Total context entries: 1
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:457] - [ENGLAND] Formatted diary with 0 consolidated and 1 recent entries. Preview: --- RECENT FULL DIARY ENTRIES ---
+[S1901M] General peace agreements proposed by multiple powers. England has proposed non-aggression pacts and alliances with France, Germany, Italy, Russia, and Turkey. France proposed a mutual alliance to secure nort...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:848] - [FRANCE] Generating phase result diary entry for F1901M...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [FRANCE] Formatting diary for prompt. Total context entries: 1
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:457] - [FRANCE] Formatted diary with 0 consolidated and 1 recent entries. Preview: --- RECENT FULL DIARY ENTRIES ---
+[S1901M] France has proposed a mutual alliance with England to secure northern borders. France and Italy are discussing a potential alliance in the Mediterranean. France and Germany have agreed to maintain a neutral ...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:848] - [GERMANY] Generating phase result diary entry for F1901M...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [GERMANY] Formatting diary for prompt. Total context entries: 1
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:457] - [GERMANY] Formatted diary with 0 consolidated and 1 recent entries. Preview: --- RECENT FULL DIARY ENTRIES ---
+[S1901M] Germany has agreed to an alliance with Austria, where Austria will move into Tyrolia and Germany will expand northward. Germany is in discussions with England to avoid conflict in the North Sea. Germany has ...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:848] - [ITALY] Generating phase result diary entry for F1901M...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [ITALY] Formatting diary for prompt. Total context entries: 1
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:457] - [ITALY] Formatted diary with 0 consolidated and 1 recent entries. Preview: --- RECENT FULL DIARY ENTRIES ---
+[S1901M] Italy has proposed a Mediterranean alliance and non-aggression pacts with Austria, France, and Turkey. General peace agreements have been proposed by multiple powers. Italy is open to discussions with all po...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:848] - [RUSSIA] Generating phase result diary entry for F1901M...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [RUSSIA] Formatting diary for prompt. Total context entries: 1
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:457] - [RUSSIA] Formatted diary with 0 consolidated and 1 recent entries. Preview: --- RECENT FULL DIARY ENTRIES ---
+[S1901M] Russia has proposed a general peace agreement and discussed mutual cooperation with all powers. Specific agreements include: Austria moving into Galicia while Russia expands eastward; potential coordination ...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:848] - [TURKEY] Generating phase result diary entry for F1901M...
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:423] - [TURKEY] Formatting diary for prompt. Total context entries: 1
+2026-11-29 11:42:02 - INFO - ai_diplomacy.agent - [format_private_diary_for_prompt:457] - [TURKEY] Formatted diary with 0 consolidated and 1 recent entries. Preview: --- RECENT FULL DIARY ENTRIES ---
+[S1901M] Turkey has engaged in discussions with several powers. Key points include: a potential non-aggression pact and coordination with Italy in the Mediterranean, a mutual agreement with Russia to respect each oth...
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [AUSTRIA] DIARY ENTRY ADDED for S1901M. Total full entries: 2. New entry: **Diary Entry: S1901M**
+
+This phase saw mixed results. Germany betrayed our agreement by moving A MU...
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:915] - [AUSTRIA] Phase result diary entry generated and added.
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [TURKEY] DIARY ENTRY ADDED for S1901M. Total full entries: 2. New entry: [S1901M] This phase saw successful coordination with Russia, as their fleet moved into Rumania while...
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:915] - [TURKEY] Phase result diary entry generated and added.
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [ENGLAND] DIARY ENTRY ADDED for S1901M. Total full entries: 2. New entry: [S1901M] The phase saw mixed results in our diplomatic efforts. France attempted to enter the Englis...
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:915] - [ENGLAND] Phase result diary entry generated and added.
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [FRANCE] DIARY ENTRY ADDED for S1901M. Total full entries: 2. New entry: [S1901M] France's alliance with England held firm as we successfully supported their fleet in the En...
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:915] - [FRANCE] Phase result diary entry generated and added.
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [RUSSIA] DIARY ENTRY ADDED for S1901M. Total full entries: 2. New entry: [S1901M] Russia's initial diplomatic efforts bore mixed results. Austria successfully moved into Gal...
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:915] - [RUSSIA] Phase result diary entry generated and added.
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [GERMANY] DIARY ENTRY ADDED for S1901M. Total full entries: 2. New entry: [S1901M] Germany's expansion northward began successfully, with our army moving from Berlin to Siles...
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:915] - [GERMANY] Phase result diary entry generated and added.
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [add_diary_entry:374] - [ITALY] DIARY ENTRY ADDED for S1901M. Total full entries: 2. New entry: [S1901M] Italy's initial proposals for a Mediterranean alliance and non-aggression pacts were met wi...
+2026-11-29 11:42:11 - INFO - ai_diplomacy.agent - [generate_phase_result_diary_entry:915] - [ITALY] Phase result diary entry generated and added.
+2026-11-29 11:42:11 - INFO - ai_diplomacy.game_logic - [save_game_state:98] - Saving game state to /home/misha/DiplomacyAI/runs/20261129_114018_baseline_smoke/game/lmvsgame.json…
+2026-11-29 11:42:11 - INFO - ai_diplomacy.game_logic - [save_game_state:167] - Game state saved successfully.
+2026-11-29 11:42:11 - INFO - lm_game - [main:493] - Phase S1901M took 86.86s
+2026-11-29 11:42:11 - INFO - lm_game - [main:347] - Reached end phase F1901M, stopping simulation.
+2026-11-29 11:42:11 - INFO - lm_game - [main:497] - Game ended after 112.25s. Final state saved in /home/misha/DiplomacyAI/runs/20261129_114018_baseline_smoke/game
+2026-11-29 11:42:11 - INFO - lm_game - [main:511] - Done.

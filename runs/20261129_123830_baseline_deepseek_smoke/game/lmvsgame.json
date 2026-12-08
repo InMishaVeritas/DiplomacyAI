@@ -1,0 +1,1322 @@
+{
+    "id": "kiyRVB1AZBo9DpFk",
+    "map": "standard",
+    "rules": [
+        "NO_PRESS",
+        "POWER_CHOICE"
+    ],
+    "phases": [
+        {
+            "name": "S1901M",
+            "state": {
+                "timestamp": 1795955966023897,
+                "zobrist_hash": "1919110489198082658",
+                "note": "",
+                "name": "S1901M",
+                "units": {
+                    "AUSTRIA": [
+                        "A BUD",
+                        "A VIE",
+                        "F TRI"
+                    ],
+                    "ENGLAND": [
+                        "F EDI",
+                        "F LON",
+                        "A LVP"
+                    ],
+                    "FRANCE": [
+                        "F BRE",
+                        "A MAR",
+                        "A PAR"
+                    ],
+                    "GERMANY": [
+                        "F KIE",
+                        "A BER",
+                        "A MUN"
+                    ],
+                    "ITALY": [
+                        "F NAP",
+                        "A ROM",
+                        "A VEN"
+                    ],
+                    "RUSSIA": [
+                        "A WAR",
+                        "A MOS",
+                        "F SEV",
+                        "F STP/SC"
+                    ],
+                    "TURKEY": [
+                        "F ANK",
+                        "A CON",
+                        "A SMY"
+                    ]
+                },
+                "retreats": {
+                    "AUSTRIA": {},
+                    "ENGLAND": {},
+                    "FRANCE": {},
+                    "GERMANY": {},
+                    "ITALY": {},
+                    "RUSSIA": {},
+                    "TURKEY": {}
+                },
+                "centers": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "TRI",
+                        "VIE"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "BER",
+                        "KIE",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "WAR"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "homes": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "TRI",
+                        "VIE"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "BER",
+                        "KIE",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "WAR"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "influence": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "VIE",
+                        "TRI"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "KIE",
+                        "BER",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "WAR",
+                        "MOS",
+                        "SEV",
+                        "STP"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "civil_disorder": {
+                    "AUSTRIA": 0,
+                    "ENGLAND": 0,
+                    "FRANCE": 0,
+                    "GERMANY": 0,
+                    "ITALY": 0,
+                    "RUSSIA": 0,
+                    "TURKEY": 0
+                },
+                "builds": {
+                    "AUSTRIA": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "ENGLAND": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "FRANCE": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "GERMANY": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "ITALY": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "RUSSIA": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "TURKEY": {
+                        "count": 0,
+                        "homes": []
+                    }
+                },
+                "phase": "S1901M",
+                "game_id": "kiyRVB1AZBo9DpFk",
+                "map": "standard",
+                "rules": [
+                    "NO_PRESS",
+                    "POWER_CHOICE"
+                ]
+            },
+            "orders": {
+                "AUSTRIA": [
+                    "A VIE - GAL",
+                    "A BUD - SER",
+                    "F TRI - ALB"
+                ],
+                "ENGLAND": [
+                    "F EDI - NWG",
+                    "F LON - NTH",
+                    "A LVP - YOR"
+                ],
+                "FRANCE": [
+                    "F BRE - MAO",
+                    "A MAR - SPA",
+                    "A PAR - BUR"
+                ],
+                "GERMANY": [
+                    "F KIE - DEN",
+                    "A BER - KIE",
+                    "A MUN - RUH"
+                ],
+                "ITALY": [
+                    "F NAP - TYS",
+                    "A ROM - APU",
+                    "A VEN - PIE"
+                ],
+                "RUSSIA": [
+                    "A MOS - STP",
+                    "A WAR - LVN",
+                    "F SEV - ARM",
+                    "F STP/SC H"
+                ],
+                "TURKEY": [
+                    "A CON - BUL",
+                    "F ANK - BLA",
+                    "A SMY - ARM"
+                ]
+            },
+            "results": {
+                "A BUD": [],
+                "A VIE": [],
+                "F TRI": [],
+                "F EDI": [],
+                "F LON": [],
+                "A LVP": [],
+                "F BRE": [],
+                "A MAR": [],
+                "A PAR": [],
+                "F KIE": [],
+                "A BER": [],
+                "A MUN": [],
+                "F NAP": [],
+                "A ROM": [],
+                "A VEN": [],
+                "A WAR": [],
+                "A MOS": [
+                    "bounce"
+                ],
+                "F SEV": [
+                    "bounce"
+                ],
+                "F STP/SC": [],
+                "F ANK": [],
+                "A CON": [],
+                "A SMY": [
+                    "bounce"
+                ]
+            },
+            "messages": [
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "ITALY",
+                    "time_sent": 1795955931593742,
+                    "phase": "S1901M",
+                    "message": "Greetings. As neighbors, our opening moves will set the tone. I propose we avoid conflict in the Balkans and Adriatic this year. I plan to move my fleet to Albania, not Venice, and my army from Budapest toward Serbia. This shows I am looking east, not toward your centers. In return, I suggest you focus your efforts westward against France or into Tunis. A peaceful border benefits us both early on."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795955931593965,
+                    "phase": "S1901M",
+                    "message": "Hello. I see you are strong in the north and south. I intend to move into Serbia and Galicia this spring. Moving into Galicia is a defensive measure to secure my border and does not threaten Warsaw. I suggest you direct your Sevastopol fleet to the Black Sea or Armenia, rather than Rumania, to avoid unnecessary friction. We both have Turkey to consider\u2014coordination there could be mutually beneficial."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795955931594142,
+                    "phase": "S1901M",
+                    "message": "I am writing to discuss the Balkans. Russia often moves into Rumania early, threatening us both. I plan to move an army toward Serbia, not Rumania, this spring. If you move your army from Constantinople toward Bulgaria, we could discourage Russian expansion south. I am open to a diplomatic understanding that keeps the Balkans stable between us initially."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795955931594296,
+                    "phase": "S1901M",
+                    "message": "England here. Open to discussing mutual interests and establishing clear spheres of influence for a stable start. Let's avoid early misunderstandings."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "FRANCE",
+                    "time_sent": 1795955931594452,
+                    "phase": "S1901M",
+                    "message": "Greetings. I propose we keep the English Channel clear this season to prevent accidental clashes. I'll move my fleet in London north, and you could consider moving your fleet in Brest south or to the Mid-Atlantic. This gives us both room to expand elsewhere. What are your thoughts?"
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795955931594635,
+                    "phase": "S1901M",
+                    "message": "Hello. I intend to focus my expansion northward into Norway and Denmark. If you are looking south or east, we can avoid conflict in the North Sea. Would you be open to coordinating so we don't block each other's paths?"
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795955931594790,
+                    "phase": "S1901M",
+                    "message": "I see your fleet in St. Petersburg. I am moving toward Norway. To prevent a standoff, would you consider directing that fleet to the Gulf of Bothnia or supporting a move south instead? I'm open to discussing Scandinavian division."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795955931594951,
+                    "phase": "S1901M",
+                    "message": "France greets all powers. We are open to discussing mutual interests and establishing clear spheres of influence for a stable and prosperous continent."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "ENGLAND",
+                    "time_sent": 1795955931595099,
+                    "phase": "S1901M",
+                    "message": "England, a traditional understanding exists regarding the Channel. I propose we respect it: you focus north, I focus south. I will not move into the Channel this season if you agree not to enter it either. This prevents early friction and allows us both to expand elsewhere. What are your thoughts?"
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795955931595240,
+                    "phase": "S1901M",
+                    "message": "Germany, our borders are peaceful. I have no designs on Belgium this year and suggest you look east or north. If you avoid moving into Burgundy, I will not support any incursion into Munich. A quiet western front benefits us both while we handle other neighbors. Are you agreeable?"
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "ITALY",
+                    "time_sent": 1795955931595383,
+                    "phase": "S1901M",
+                    "message": "Italy, our interests need not clash. I am looking toward Iberia and the Mediterranean, not Piedmont. If you move east or south, I will stay out of your way in the north. Perhaps we can discuss a mutual disinterest in the Tyrrhenian Sea and Gulf of Lyon for now. Would you like to coordinate?"
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "ENGLAND",
+                    "time_sent": 1795955931595547,
+                    "phase": "S1901M",
+                    "message": "Greetings. As neighbors, our interests in the North Sea and Scandinavia are best served by cooperation. I propose we agree to a line: you take Norway, I take Denmark and Sweden. This secures our northern flanks and prevents Russian expansion. My fleet in Kiel will move to Denmark, not the North Sea. What are your thoughts?"
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795955931595694,
+                    "phase": "S1901M",
+                    "message": "Hello. I see you have a fleet in St. Petersburg. I am moving toward Denmark and Sweden to secure my natural growth. I suggest you focus south against Austria and Turkey. If you agree to leave Sweden to me, I will not oppose your moves in the south. This avoids an early conflict between us."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "FRANCE",
+                    "time_sent": 1795955931595836,
+                    "phase": "S1901M",
+                    "message": "Bonjour. Germany and France have often clashed, but perhaps we can find a temporary understanding. I am looking east and north this year, not toward Belgium. If you agree not to move into Belgium or the English Channel immediately, I will not threaten your borders. This gives us both room to maneuver elsewhere."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795955931595965,
+                    "phase": "S1901M",
+                    "message": "Germany seeks peaceful expansion and regional stability. I am open to diplomatic arrangements with all powers to ensure a balanced start to the game."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795955931596107,
+                    "phase": "S1901M",
+                    "message": "Greetings. As neighbors, we have much to gain from cooperation. I propose we work together to secure the Balkans. My fleet moves to the Ionian Sea, away from your interests, while my army in Venice supports your fleet in Trieste to move into Albania. This helps us both against Turkey and secures your southern flank. What are your thoughts?"
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795955931596268,
+                    "phase": "S1901M",
+                    "message": "Hello. Italy and Turkey can both benefit from stability in the Mediterranean. I am focusing my fleet westward this season, leaving the eastern Mediterranean open for your expansion. Let's avoid early conflict and discuss mutual interests, particularly regarding Austria and Russia."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795955931596403,
+                    "phase": "S1901M",
+                    "message": "Italy seeks peaceful expansion and is open to diplomatic discussions with all powers. Our initial moves will be defensive and focused on securing our homeland."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795955931596532,
+                    "phase": "S1901M",
+                    "message": "Greetings. As neighbors, we have much to gain from cooperation. I propose we avoid conflict in the Black Sea this season. My fleet in Sevastopol will move to Armenia, away from your fleet in Ankara, and I suggest you move your fleet to Constantinople. This keeps our options open and prevents an unnecessary clash. What are your thoughts?"
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795955931596658,
+                    "phase": "S1901M",
+                    "message": "Hello. I see we both have interests in the Balkans. To avoid early tension, I plan to focus my forces northward this season, leaving Galicia and Rumania open. I suggest you consider moving into Galicia to secure it, while I look toward Sweden. This could set the stage for a productive understanding between us."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795955931596798,
+                    "phase": "S1901M",
+                    "message": "Greetings. I intend to move my army in Warsaw to Livonia this season, away from your borders. I propose we respect each other's spheres in the north\u2014you toward the west, me toward Sweden and Norway. A non-aggression understanding now could benefit us both as the game develops."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795955931596945,
+                    "phase": "S1901M",
+                    "message": "Greetings. As neighbors, our early moves will set the tone. I propose we avoid conflict in the Black Sea. I plan to move my fleet to the Black Sea, but I will not enter Sevastopol. In return, I ask you to keep your fleet in Sevastopol or move it elsewhere, perhaps to Rumania. This gives us both room to expand southward and into the Balkans without immediate friction. What are your thoughts?"
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795955931597083,
+                    "phase": "S1901M",
+                    "message": "Hello. The Balkans are a natural area of interest for both of us, but Russia is a greater threat to us both. I am willing to coordinate with you to limit Russian expansion into Rumania and the Black Sea. If you focus on Serbia and perhaps support my move into Bulgaria, we can keep Russia out. This secures your southern flank. Are you open to discussing this?"
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "ITALY",
+                    "time_sent": 1795955931597221,
+                    "phase": "S1901M",
+                    "message": "Salutations. Our spheres are separate for now, but coordination can benefit us. I am looking east and into the Balkans, not toward the Mediterranean. If you move west against France or Austria, I will not threaten your position. Perhaps we can agree to non-aggression in the Aegean and Ionian Seas this year. This lets you focus on Tunis and the western Mediterranean. What do you say?"
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "ITALY",
+                    "time_sent": 1795955942446644,
+                    "phase": "S1901M",
+                    "message": "Thank you for your proposal. I appreciate your willingness to cooperate. However, I must clarify my intentions: I plan to move my fleet from Trieste to Albania this spring, as I previously indicated. I do not require support from your army in Venice for this move, as Albania is unoccupied. Instead, I suggest you use your army in Venice to move to Piedmont or support a move into Tyrolia if you wish to pressure France or Germany, securing your own expansion. This keeps our border clear and avoids any accidental conflicts. Let's maintain this peaceful understanding."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795955942446857,
+                    "phase": "S1901M",
+                    "message": "Your message is encouraging. I agree that focusing northward is wise for you, and I will move an army into Galicia this spring as you suggested, to secure it. This demonstrates my defensive intent and our mutual understanding. I also plan to move into Serbia to stabilize the Balkans. I hope your fleet in Sevastopol moves eastward, away from Rumania, to further reduce tension. Let's continue coordinating, especially regarding the Turkish front."
+                },
+                {
+                    "sender": "AUSTRIA",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795955942447010,
+                    "phase": "S1901M",
+                    "message": "I agree that Russia is a shared concern. I will move my army from Budapest to Serbia this spring, as discussed, showing I am not immediately threatening Bulgaria. I support your idea of moving your army from Constantinople toward Bulgaria, and I encourage you to do so. If you commit to that, I will consider supporting your hold or further moves against Russia in the future. Let's work together to keep Russia out of Rumania and the Black Sea. Please confirm your intentions."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795955942447152,
+                    "phase": "S1901M",
+                    "message": "Your proposal is sensible. I agree to the line: England takes Norway, Germany takes Denmark and Sweden. To solidify this, I will move my fleet in Edinburgh to the Norwegian Sea, not the North Sea, and you move your Kiel fleet to Denmark. This coordinates our pressure on Russia and secures our flanks. Let's confirm these orders."
+                },
+                {
+                    "sender": "ENGLAND",
+                    "recipient": "FRANCE",
+                    "time_sent": 1795955942447285,
+                    "phase": "S1901M",
+                    "message": "I accept your proposal. I will not order my London fleet into the English Channel this season. I will move it north. In return, I expect your Brest fleet to move south to the Mid-Atlantic Ocean. This establishes trust and gives us both room to expand without early conflict."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795955942447471,
+                    "phase": "S1901M",
+                    "message": "Germany, your proposal is agreeable. I will not move into Belgium this season, and I expect you to honor your word not to threaten my borders. A quiet western front allows us both to focus on our respective expansions. Let's maintain this understanding."
+                },
+                {
+                    "sender": "FRANCE",
+                    "recipient": "GLOBAL",
+                    "time_sent": 1795955942447644,
+                    "phase": "S1901M",
+                    "message": "France reaffirms its commitment to peaceful expansion and clear spheres of influence. We are focusing southward and westward this season. Open to continued diplomatic dialogue with all neighbors to ensure a stable and prosperous continent."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "FRANCE",
+                    "time_sent": 1795955942447781,
+                    "phase": "S1901M",
+                    "message": "Agreed. A quiet western front suits my plans. I will not move into Burgundy, and I expect you to honor your statement regarding Belgium and Munich. Let's focus our efforts elsewhere for now."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795955942447920,
+                    "phase": "S1901M",
+                    "message": "Your move to Livonia is noted. However, I must clarify my position: Denmark and Sweden are vital for my security and growth. I propose a clear line: you take Norway, I take Denmark and Sweden. This prevents a clash and allows you to concentrate south. Do you accept this arrangement?"
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "ENGLAND",
+                    "time_sent": 1795955942448076,
+                    "phase": "S1901M",
+                    "message": "Following up on our discussion: I am moving my fleet to Denmark as proposed. I trust you will focus on Norway, not Denmark. Can we confirm the agreement: Norway is yours, Denmark and Sweden are mine? This secures our northern flanks effectively."
+                },
+                {
+                    "sender": "GERMANY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795955942448242,
+                    "phase": "S1901M",
+                    "message": "Greetings. I see Russia is mobilizing near your borders. Germany has no immediate designs on your territory. A strong Austria can be a useful counterbalance in the east. I propose we maintain peaceful relations and open communication as the situation develops."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "FRANCE",
+                    "time_sent": 1795955942448396,
+                    "phase": "S1901M",
+                    "message": "France, thank you for reaching out. I agree our interests need not clash initially. I am focusing my fleet south toward Tunis this season, not north into the Tyrrhenian. A mutual disinterest in the Tyrrhenian Sea and Gulf of Lyon works for me\u2014I will not move there if you do the same. This allows you to secure Iberia undisturbed. Let's coordinate to avoid misunderstandings and keep our northern border calm."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795955942448600,
+                    "phase": "S1901M",
+                    "message": "Turkey, I accept your proposal for non-aggression in the Aegean and Ionian Seas this year. My fleet is moving west, not east, so you can focus on the Balkans and Black Sea without interference from me. This early understanding benefits us both. I will keep you informed if my plans shift, and I hope you will do the same regarding any moves toward the Adriatic or Italy."
+                },
+                {
+                    "sender": "ITALY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795955942448748,
+                    "phase": "S1901M",
+                    "message": "Austria, I appreciate your proposal for a peaceful border. However, I need clarity: you mentioned moving your fleet to Albania, but your fleet in Trieste cannot reach Albania directly\u2014it would need to move to the Adriatic Sea first. Are you ordering F Trieste to Albania? If so, I can support that move with my army in Venice to ensure it succeeds, demonstrating my goodwill. This would help you against Turkey and secure Serbia for you. Please confirm your exact orders so we can coordinate effectively."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "TURKEY",
+                    "time_sent": 1795955942448900,
+                    "phase": "S1901M",
+                    "message": "Thank you for your proposal. I agree that avoiding early conflict in the Black Sea is wise. However, moving my fleet to Rumania would bring it closer to your interests and potentially create friction with Austria. Instead, I intend to move my Sevastopol fleet to Armenia this season, as I previously mentioned. This keeps it away from your fleet if you move to the Black Sea, and focuses my attention southward away from you. I suggest you move your fleet to Constantinople as planned, and we can both look toward the Balkans without clashing. Does this sound acceptable?"
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "GERMANY",
+                    "time_sent": 1795955942449036,
+                    "phase": "S1901M",
+                    "message": "I acknowledge your message. My fleet in St. Petersburg will be moving to the Gulf of Bothnia this season, as part of my focus on Sweden. I propose we agree to a temporary non-aggression in the north, with you taking Denmark and me taking Sweden. This avoids a standoff and allows us both to grow without early conflict. I have also directed my army in Warsaw away from your borders. Let's keep communication open as the situation develops."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795955942449179,
+                    "phase": "S1901M",
+                    "message": "Following up on our earlier discussion: I am moving my army from Warsaw to Livonia, leaving Galicia open for you as a defensive move. My fleet in Sevastopol will move to Armenia, not Rumania, as a sign of goodwill. I suggest you move into Galicia and Serbia as planned. This coordination should help us both secure our flanks and present a united front toward Turkey. Let's continue to work together."
+                },
+                {
+                    "sender": "RUSSIA",
+                    "recipient": "ENGLAND",
+                    "time_sent": 1795955942449339,
+                    "phase": "S1901M",
+                    "message": "In response to your earlier message: I am moving my St. Petersburg fleet to the Gulf of Bothnia this season, not toward Norway. I propose we agree that Sweden is my natural sphere for 1901, while you focus on Norway. This prevents a clash and allows us both to expand. I am open to further discussion about Scandinavian division in the future."
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "RUSSIA",
+                    "time_sent": 1795955942449482,
+                    "phase": "S1901M",
+                    "message": "Greetings. Your proposal is interesting, but moving my fleet to Constantinople is a passive start. I am willing to avoid an immediate clash. I propose: you move your Sevastopol fleet to Rumania (or hold), and I will move my Ankara fleet to the Black Sea, not to Sevastopol. This gives you a clear path into Rumania and me a path toward Bulgaria, allowing us both to expand without conflict. Do you agree?"
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "ITALY",
+                    "time_sent": 1795955942449648,
+                    "phase": "S1901M",
+                    "message": "Hello. I agree that stability benefits us both. I am focusing my expansion into the Balkans and the Black Sea, not the central Mediterranean. A non-aggression understanding in the Aegean and Ionian Seas this year works for me. I will not move into the Ionian, and you can focus westward on Tunis. This leaves Austria as a potential topic for later discussion. Do we have an agreement?"
+                },
+                {
+                    "sender": "TURKEY",
+                    "recipient": "AUSTRIA",
+                    "time_sent": 1795955942449807,
+                    "phase": "S1901M",
+                    "message": "Thank you for your message. Your plan to move toward Serbia is noted. I will move my army from Constantinople to Bulgaria. If you support that move, it will secure Bulgaria for me and deter Russia from moving south. In return, I will not threaten Serbia or Greece this season, allowing you to secure them. This cooperation against Russian pressure is wise. Shall we proceed on this basis?"
+                }
+            ],
+            "summary": "(No LLM callback provided.)",
+            "statistical_summary": null,
+            "config": {
+                "run_dir": "/home/misha/DiplomacyAI/runs/20261129_123830_baseline_deepseek_smoke/game",
+                "critical_state_analysis_dir": "",
+                "resume_from_phase": "",
+                "end_at_phase": "F1901M",
+                "max_year": 1901,
+                "num_negotiation_rounds": 2,
+                "models": "openrouter-deepseek/deepseek-v3.2",
+                "planning_phase": false,
+                "max_tokens": 4000,
+                "seed_base": 42,
+                "max_tokens_per_model": "",
+                "prompts_dir": "/home/misha/DiplomacyAI/prompts/baseline",
+                "simple_prompts": true,
+                "generate_phase_summaries": false,
+                "use_unformatted_prompts": false,
+                "country_specific_prompts": false,
+                "prompts_dir_map": {
+                    "AUSTRIA": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "ENGLAND": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "FRANCE": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "GERMANY": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "ITALY": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "RUSSIA": "/home/misha/DiplomacyAI/prompts/baseline",
+                    "TURKEY": "/home/misha/DiplomacyAI/prompts/baseline"
+                }
+            },
+            "state_agents": {
+                "AUSTRIA": {
+                    "power_name": "AUSTRIA",
+                    "model_id": "deepseek/deepseek-v3.2",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Secure Serbia and Galicia in S1901",
+                        "Establish cooperative front with Russia and Turkey against each other",
+                        "Maintain peaceful border with Italy to focus east",
+                        "Achieve 18 supply centers for world domination"
+                    ],
+                    "relationships": {
+                        "ITALY": "Friendly",
+                        "RUSSIA": "Friendly",
+                        "ENGLAND": "Neutral",
+                        "TURKEY": "Friendly",
+                        "GERMANY": "Neutral",
+                        "FRANCE": "Neutral"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Agreed with Italy to keep border peaceful: I will move F Tri to Albania (needs support from A Ven per Italy's offer, but I intend to move directly). Italy will move A Ven to support my move or elsewhere. Agreed with Russia to coordinate against Turkey: Russia leaves Galicia open for my A Vie to move in, and moves F Sev to Armenia. I will move A Bud to Serbia. Agreed with Turkey to cooperate against Russia: Turkey will move A Con to Bulgaria, I will move A Bud to Serbia and not threaten Bulgaria. Germany proposed peaceful relations.\nIntent: Move A Vie to Galicia, A Bud to Serbia, F Tri to Albania. Support agreements: Accept Italy's support for F Tri to Albania if offered, but order direct move. No support for Turkey's move to Bulgaria. Fulfill all stated moves to Russia and Turkey.",
+                        "[S1901M] S1901M: All my moves succeeded as planned, securing Serbia and Galicia. Russia partially cooperated by leaving Galicia open, but their A MOS to STP bounced, and F SEV to ARM bounced against Turkey's A SMY, indicating Russo-Turkish conflict is active. Turkey moved into Bulgaria as agreed, honoring our deal. Italy moved entirely west, vacating Venice and Apulia, confirming our border peace. No betrayals against me occurred. However, Russia's bounce at STP suggests potential friction with England. My position is strong with three builds possible. Key lesson: Russia and Turkey are actively fighting, which I can exploit. Trust Italy for now, but watch their western expansion. Next, build armies to pressure Turkey and Russia while maintaining Italian neutrality."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Agreed with Italy to keep border peaceful: I will move F Tri to Albania (needs support from A Ven per Italy's offer, but I intend to move directly). Italy will move A Ven to support my move or elsewhere. Agreed with Russia to coordinate against Turkey: Russia leaves Galicia open for my A Vie to move in, and moves F Sev to Armenia. I will move A Bud to Serbia. Agreed with Turkey to cooperate against Russia: Turkey will move A Con to Bulgaria, I will move A Bud to Serbia and not threaten Bulgaria. Germany proposed peaceful relations.\nIntent: Move A Vie to Galicia, A Bud to Serbia, F Tri to Albania. Support agreements: Accept Italy's support for F Tri to Albania if offered, but order direct move. No support for Turkey's move to Bulgaria. Fulfill all stated moves to Russia and Turkey.",
+                        "[S1901M] S1901M: All my moves succeeded as planned, securing Serbia and Galicia. Russia partially cooperated by leaving Galicia open, but their A MOS to STP bounced, and F SEV to ARM bounced against Turkey's A SMY, indicating Russo-Turkish conflict is active. Turkey moved into Bulgaria as agreed, honoring our deal. Italy moved entirely west, vacating Venice and Apulia, confirming our border peace. No betrayals against me occurred. However, Russia's bounce at STP suggests potential friction with England. My position is strong with three builds possible. Key lesson: Russia and Turkey are actively fighting, which I can exploit. Trust Italy for now, but watch their western expansion. Next, build armies to pressure Turkey and Russia while maintaining Italian neutrality."
+                    ]
+                },
+                "ENGLAND": {
+                    "power_name": "ENGLAND",
+                    "model_id": "deepseek/deepseek-v3.2",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Secure Norway as agreed with Germany",
+                        "Maintain peaceful understanding with France in the Channel",
+                        "Build trust with Germany for potential alliance against Russia",
+                        "Expand to 5-6 supply centers by end of 1901"
+                    ],
+                    "relationships": {
+                        "ITALY": "Neutral",
+                        "RUSSIA": "Neutral",
+                        "TURKEY": "Neutral",
+                        "GERMANY": "Friendly",
+                        "FRANCE": "Friendly",
+                        "AUSTRIA": "Neutral"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Agreed with France to keep English Channel clear: I will not move F LON to ENG, they will move F BRE to MAO. Agreed with Germany on Scandinavian division: Norway is mine, Denmark and Sweden are his. He will move F KIE to DEN. Russia stated they are moving F STP to GOB and proposed Sweden as their sphere for 1901, but I have already agreed Sweden to Germany.\nIntent: Fulfill agreements: Move F LON to NTH (not ENG), move F EDI to NWG (or NWY if possible, but NWG is safer to avoid North Sea and honor Germany deal). Move A LVP to support F EDI's move or to YOR/EDI? Actually, standard opening: A LVP to YOR, F EDI to NTH, F LON to ENG. But I agreed not to enter ENG. So adjusted: F LON to NTH, F EDI to NWG (safer than North Sea to avoid Germany), A LVP to YOR (to secure England).",
+                        "[S1901M] All agreements were honored: France moved to MAO, Germany to DEN, and I avoided ENG. Russia attempted A MOS-STP but bounced with my F NWG? Actually, Russia's A MOS-STP bounced with their own unit? No, they bounced because I did not move to STP; they must have bounced with a support? The order shows A MOS-STP (bounce) and F STP H, so it was a self-bounce\u2014a Russian miscoordination. This is favorable, keeping STP vulnerable. Germany now holds DEN, so I must secure Norway in the fall as agreed. My position is solid: F NTH and F NWG flank potential German moves, and France is occupied south. Trust with Germany and France remains intact. Russia's disorder suggests weakness; I should press for Norway and consider Sweden if Germany falters. Key lesson: Clear communication with allies paid off; maintain these relationships while exploiting Russian confusion."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Agreed with France to keep English Channel clear: I will not move F LON to ENG, they will move F BRE to MAO. Agreed with Germany on Scandinavian division: Norway is mine, Denmark and Sweden are his. He will move F KIE to DEN. Russia stated they are moving F STP to GOB and proposed Sweden as their sphere for 1901, but I have already agreed Sweden to Germany.\nIntent: Fulfill agreements: Move F LON to NTH (not ENG), move F EDI to NWG (or NWY if possible, but NWG is safer to avoid North Sea and honor Germany deal). Move A LVP to support F EDI's move or to YOR/EDI? Actually, standard opening: A LVP to YOR, F EDI to NTH, F LON to ENG. But I agreed not to enter ENG. So adjusted: F LON to NTH, F EDI to NWG (safer than North Sea to avoid Germany), A LVP to YOR (to secure England).",
+                        "[S1901M] All agreements were honored: France moved to MAO, Germany to DEN, and I avoided ENG. Russia attempted A MOS-STP but bounced with my F NWG? Actually, Russia's A MOS-STP bounced with their own unit? No, they bounced because I did not move to STP; they must have bounced with a support? The order shows A MOS-STP (bounce) and F STP H, so it was a self-bounce\u2014a Russian miscoordination. This is favorable, keeping STP vulnerable. Germany now holds DEN, so I must secure Norway in the fall as agreed. My position is solid: F NTH and F NWG flank potential German moves, and France is occupied south. Trust with Germany and France remains intact. Russia's disorder suggests weakness; I should press for Norway and consider Sweden if Germany falters. Key lesson: Clear communication with allies paid off; maintain these relationships while exploiting Russian confusion."
+                    ]
+                },
+                "FRANCE": {
+                    "power_name": "FRANCE",
+                    "model_id": "deepseek/deepseek-v3.2",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Secure Iberia (SPA, POR) by 1901",
+                        "Maintain peaceful western front with Germany to focus on southern expansion",
+                        "Establish naval dominance in Atlantic and Western Mediterranean",
+                        "Build trust with England to enable potential later cooperation or neutrality",
+                        "Achieve 18 supply centers for world domination"
+                    ],
+                    "relationships": {
+                        "ITALY": "Friendly",
+                        "RUSSIA": "Neutral",
+                        "ENGLAND": "Friendly",
+                        "TURKEY": "Neutral",
+                        "GERMANY": "Friendly",
+                        "AUSTRIA": "Neutral"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Agreed with England to keep English Channel clear: they move London fleet north, I move Brest fleet to Mid-Atlantic. Agreed with Germany on a quiet western front: I will not move into Belgium, they will not move into Burgundy. Agreed with Italy on mutual disinterest in Tyrrhenian Sea and Gulf of Lyon; they focus south toward Tunis.\nIntent: Fulfill agreements: F BRE -> MAO, A MAR -> SPA, A PAR -> BUR. Secure Iberia and position to pressure Germany later while honoring non-aggression pacts.",
+                        "[S1901M] All agreements honored: England moved fleet north as promised, Germany stayed out of Burgundy, and Italy focused south. My moves to MAO, SPA, and BUR executed successfully, securing Iberian foothold and positioning against Germany. Russia's bounce in STP and Turkey's bounce in ARM indicate early eastern tensions, which is favorable. England's move to Yorkshire suggests potential pressure on Germany or neutral Scandinavia. My position is strong: I hold BUR, have fleet in MAO ready for Portugal, and army in Spain. Trust with England and Germany appears solid for now. Key lesson: honoring deals builds credibility. Next, I must secure Portugal and consider whether to support England against Germany or maintain western neutrality to focus on Mediterranean expansion."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Agreed with England to keep English Channel clear: they move London fleet north, I move Brest fleet to Mid-Atlantic. Agreed with Germany on a quiet western front: I will not move into Belgium, they will not move into Burgundy. Agreed with Italy on mutual disinterest in Tyrrhenian Sea and Gulf of Lyon; they focus south toward Tunis.\nIntent: Fulfill agreements: F BRE -> MAO, A MAR -> SPA, A PAR -> BUR. Secure Iberia and position to pressure Germany later while honoring non-aggression pacts.",
+                        "[S1901M] All agreements honored: England moved fleet north as promised, Germany stayed out of Burgundy, and Italy focused south. My moves to MAO, SPA, and BUR executed successfully, securing Iberian foothold and positioning against Germany. Russia's bounce in STP and Turkey's bounce in ARM indicate early eastern tensions, which is favorable. England's move to Yorkshire suggests potential pressure on Germany or neutral Scandinavia. My position is strong: I hold BUR, have fleet in MAO ready for Portugal, and army in Spain. Trust with England and Germany appears solid for now. Key lesson: honoring deals builds credibility. Next, I must secure Portugal and consider whether to support England against Germany or maintain western neutrality to focus on Mediterranean expansion."
+                    ]
+                },
+                "GERMANY": {
+                    "power_name": "GERMANY",
+                    "model_id": "deepseek/deepseek-v3.2",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Secure Denmark and Sweden in 1901",
+                        "Maintain quiet western front with France",
+                        "Coordinate with England to pressure Russia in Scandinavia",
+                        "Build army in Ruhr for future expansion east or west",
+                        "Monitor Russia's moves in Sweden and prepare for potential conflict"
+                    ],
+                    "relationships": {
+                        "ITALY": "Neutral",
+                        "RUSSIA": "Unfriendly",
+                        "ENGLAND": "Friendly",
+                        "TURKEY": "Neutral",
+                        "FRANCE": "Neutral",
+                        "AUSTRIA": "Neutral"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Agreed with England: England takes Norway, Germany takes Denmark and Sweden. My fleet in Kiel will move to Denmark, England's fleet in Edinburgh will move to Norwegian Sea, not North Sea. Agreed with France: Quiet western front. I will not move into Burgundy; France will not move into Belgium or threaten Munich. Russia proposed non-aggression but wants Sweden; I countered with Denmark and Sweden for me, Norway for them. Russia's fleet in St. Petersburg is moving to Gulf of Bothnia, indicating a claim on Sweden. Austria: Peaceful relations proposed, no agreement yet.\nIntent: Fulfill agreements: F KIE -> DEN, A BER -> KIE, A MUN -> RUH. This secures Denmark, opens path to Sweden, and builds army in Ruhr for flexibility. Expect England to move F EDI -> NWG/Norwegian Sea and not contest Denmark. Expect France to avoid Belgium. Russia may contest Sweden despite my claim.",
+                        "[S1901M] [S1901M] England honored our agreement: F EDI went to NWG, not North Sea, leaving Denmark clear. France moved to BUR, not Belgium, respecting our quiet western front. Russia, however, has shown aggression: their fleet in St. Petersburg held, and their army from Moscow attempted to move to St. Petersburg, likely aiming to support a future move into Sweden. This confirms Russia as my primary rival in Scandinavia. I successfully secured Denmark and built an army in Ruhr. My position is solid, but Russia's intent on Sweden is clear. I must now coordinate closely with England to contest Sweden in the fall and consider opening a southern front with Austria to pressure Russia from multiple directions. Trust with England and France appears reliable for now."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Agreed with England: England takes Norway, Germany takes Denmark and Sweden. My fleet in Kiel will move to Denmark, England's fleet in Edinburgh will move to Norwegian Sea, not North Sea. Agreed with France: Quiet western front. I will not move into Burgundy; France will not move into Belgium or threaten Munich. Russia proposed non-aggression but wants Sweden; I countered with Denmark and Sweden for me, Norway for them. Russia's fleet in St. Petersburg is moving to Gulf of Bothnia, indicating a claim on Sweden. Austria: Peaceful relations proposed, no agreement yet.\nIntent: Fulfill agreements: F KIE -> DEN, A BER -> KIE, A MUN -> RUH. This secures Denmark, opens path to Sweden, and builds army in Ruhr for flexibility. Expect England to move F EDI -> NWG/Norwegian Sea and not contest Denmark. Expect France to avoid Belgium. Russia may contest Sweden despite my claim.",
+                        "[S1901M] [S1901M] England honored our agreement: F EDI went to NWG, not North Sea, leaving Denmark clear. France moved to BUR, not Belgium, respecting our quiet western front. Russia, however, has shown aggression: their fleet in St. Petersburg held, and their army from Moscow attempted to move to St. Petersburg, likely aiming to support a future move into Sweden. This confirms Russia as my primary rival in Scandinavia. I successfully secured Denmark and built an army in Ruhr. My position is solid, but Russia's intent on Sweden is clear. I must now coordinate closely with England to contest Sweden in the fall and consider opening a southern front with Austria to pressure Russia from multiple directions. Trust with England and France appears reliable for now."
+                    ]
+                },
+                "ITALY": {
+                    "power_name": "ITALY",
+                    "model_id": "deepseek/deepseek-v3.2",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Secure Tunis in 1901",
+                        "Expand into Balkans with Austrian cooperation",
+                        "Maintain peaceful northern border with France",
+                        "Establish Mediterranean naval presence"
+                    ],
+                    "relationships": {
+                        "RUSSIA": "Neutral",
+                        "ENGLAND": "Neutral",
+                        "TURKEY": "Friendly",
+                        "GERMANY": "Neutral",
+                        "FRANCE": "Friendly",
+                        "AUSTRIA": "Friendly"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Agreed with Austria to a peaceful border; they plan F Tri-Alb (unconfirmed if direct) and A Bud-Ser, suggesting I move A Ven-Pie or support elsewhere. I offered support for F Tri-Alb but await confirmation. Agreed with France on mutual disinterest in Tyrrhenian Sea and Gulf of Lyon; they focus on Iberia, I focus south. Agreed with Turkey on non-aggression in Aegean and Ionian Seas; they focus east/Balkans, I focus west.\nIntent: F NAP-TYS (toward Tunis), A Rom-Apu (to support Balkan expansion), A Ven-Pie (as suggested by Austria to avoid conflict and pressure France). Will support F Tri-Alb if Austria confirms, otherwise hold.",
+                        "[S1901M] Austria moved as promised: F Tri-Alb, A Bud-Ser. This secures them Serbia and Albania, blocking my immediate Balkan expansion. My move A Ven-Pie was correct per our talk, avoiding conflict. France moved west as indicated, respecting our Mediterranean understanding. Turkey bounced Russia in Armenia but took Bulgaria, showing eastward focus. Russia\u2019s aggressive northern moves and bounce in Armenia suggest they are stretched. Key lesson: Austria is cooperating but has taken key Balkan centers first; I must secure Tunis quickly (F TYS is well-positioned) and then negotiate firmly for a share of the Balkans, perhaps Greece next. Trust with Austria and France holds; watch Turkey-Russia conflict."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Agreed with Austria to a peaceful border; they plan F Tri-Alb (unconfirmed if direct) and A Bud-Ser, suggesting I move A Ven-Pie or support elsewhere. I offered support for F Tri-Alb but await confirmation. Agreed with France on mutual disinterest in Tyrrhenian Sea and Gulf of Lyon; they focus on Iberia, I focus south. Agreed with Turkey on non-aggression in Aegean and Ionian Seas; they focus east/Balkans, I focus west.\nIntent: F NAP-TYS (toward Tunis), A Rom-Apu (to support Balkan expansion), A Ven-Pie (as suggested by Austria to avoid conflict and pressure France). Will support F Tri-Alb if Austria confirms, otherwise hold.",
+                        "[S1901M] Austria moved as promised: F Tri-Alb, A Bud-Ser. This secures them Serbia and Albania, blocking my immediate Balkan expansion. My move A Ven-Pie was correct per our talk, avoiding conflict. France moved west as indicated, respecting our Mediterranean understanding. Turkey bounced Russia in Armenia but took Bulgaria, showing eastward focus. Russia\u2019s aggressive northern moves and bounce in Armenia suggest they are stretched. Key lesson: Austria is cooperating but has taken key Balkan centers first; I must secure Tunis quickly (F TYS is well-positioned) and then negotiate firmly for a share of the Balkans, perhaps Greece next. Trust with Austria and France holds; watch Turkey-Russia conflict."
+                    ]
+                },
+                "RUSSIA": {
+                    "power_name": "RUSSIA",
+                    "model_id": "deepseek/deepseek-v3.2",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Secure Sweden in 1901",
+                        "Establish cooperative front with Austria against Turkey",
+                        "Maintain non-aggression with Germany in north",
+                        "Expand into Scandinavia and Balkans",
+                        "Achieve 18 supply centers for world domination"
+                    ],
+                    "relationships": {
+                        "ITALY": "Neutral",
+                        "ENGLAND": "Friendly",
+                        "TURKEY": "Neutral",
+                        "GERMANY": "Friendly",
+                        "FRANCE": "Neutral",
+                        "AUSTRIA": "Friendly"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Agreed with Austria: I will move A War to Livonia, leaving Galicia open for them, and move F Sev to Armenia (not Rumania). Austria will move into Galicia and Serbia. Agreed with England: I will move F StP to Gulf of Bothnia, not Norway; Sweden is my sphere, Norway is theirs. Agreed with Germany: Temporary non-aggression in north; I take Sweden, they take Denmark; I moved A War away from their border. Turkey proposed mutual avoidance in Black Sea; I insisted on F Sev to Armenia, they proposed F Sev to Rumania or hold while they move F Ank to Black Sea. No firm agreement with Turkey.\nIntent: Move A War to Livonia, A Mos to St Petersburg, F Sev to Armenia, F StP to Gulf of Bothnia. Fulfill agreements with Austria, England, and Germany. Turkey's proposal is not fully accepted; I will move to Armenia as stated.",
+                        "[S1901M] S1901M: My move to Armenia was blocked by Turkey, who bounced me despite earlier discussions. This confirms Turkey cannot be trusted; they likely coordinated with Austria, who took Galicia as agreed but may have secretly supported Turkey's defense. My northern agreements held: England stayed out of Norway, Germany took Denmark peacefully, and I secured Livonia. However, my A Mos failed to take StP due to an unexpected bounce\u2014likely a miscommunication or a foreign fleet interference? I must clarify StP's status. Turkey's aggression means I must secure the Black Sea aggressively next season, possibly with Austrian support. Lesson: Verify all moves, especially with ambiguous powers like Turkey. Prepare for southern conflict."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Agreed with Austria: I will move A War to Livonia, leaving Galicia open for them, and move F Sev to Armenia (not Rumania). Austria will move into Galicia and Serbia. Agreed with England: I will move F StP to Gulf of Bothnia, not Norway; Sweden is my sphere, Norway is theirs. Agreed with Germany: Temporary non-aggression in north; I take Sweden, they take Denmark; I moved A War away from their border. Turkey proposed mutual avoidance in Black Sea; I insisted on F Sev to Armenia, they proposed F Sev to Rumania or hold while they move F Ank to Black Sea. No firm agreement with Turkey.\nIntent: Move A War to Livonia, A Mos to St Petersburg, F Sev to Armenia, F StP to Gulf of Bothnia. Fulfill agreements with Austria, England, and Germany. Turkey's proposal is not fully accepted; I will move to Armenia as stated.",
+                        "[S1901M] S1901M: My move to Armenia was blocked by Turkey, who bounced me despite earlier discussions. This confirms Turkey cannot be trusted; they likely coordinated with Austria, who took Galicia as agreed but may have secretly supported Turkey's defense. My northern agreements held: England stayed out of Norway, Germany took Denmark peacefully, and I secured Livonia. However, my A Mos failed to take StP due to an unexpected bounce\u2014likely a miscommunication or a foreign fleet interference? I must clarify StP's status. Turkey's aggression means I must secure the Black Sea aggressively next season, possibly with Austrian support. Lesson: Verify all moves, especially with ambiguous powers like Turkey. Prepare for southern conflict."
+                    ]
+                },
+                "TURKEY": {
+                    "power_name": "TURKEY",
+                    "model_id": "deepseek/deepseek-v3.2",
+                    "max_tokens": 4000,
+                    "goals": [
+                        "Secure Bulgaria in S1901M",
+                        "Establish naval presence in Black Sea",
+                        "Coordinate with Austria to contain Russian expansion south",
+                        "Maintain non-aggression with Italy in Mediterranean",
+                        "Expand into Balkans and Caucasus regions"
+                    ],
+                    "relationships": {
+                        "ITALY": "Friendly",
+                        "RUSSIA": "Neutral",
+                        "ENGLAND": "Neutral",
+                        "GERMANY": "Neutral",
+                        "FRANCE": "Neutral",
+                        "AUSTRIA": "Friendly"
+                    },
+                    "full_private_diary": [
+                        "[S1901M] Agreed with AUSTRIA: I will move A CON to Bulgaria, Austria will move A BUD to Serbia. Mutual non-aggression in Balkans this season, focusing against Russia. Agreed with ITALY: Non-aggression in Aegean and Ionian Seas; Italy moves west, I focus east. Negotiating with RUSSIA: Proposed mutual avoidance in Black Sea; Russia wants F SEV to Armenia, I want F ANK to Black Sea. No final agreement yet.\nIntent: Move A CON to Bulgaria, F ANK to Black Sea, A SMY to Armenia (or hold). Fulfill agreement with Austria. Coordinate with Austria to deter Russia. Avoid conflict with Italy per agreement.",
+                        "[S1901M] S1901M: Successfully secured Bulgaria and Black Sea per plan. Austria honored our agreement, moving to Serbia while I took Bulgaria, establishing a strong Balkan foothold. Russia attempted to move F SEV to Armenia, bouncing my A SMY. This is a clear breach of our proposed Black Sea avoidance and reveals Russian aggression toward the Caucasus. I must now treat Russia as hostile. The bounce in Armenia prevented my planned gain, but I maintain a solid position. Italy moved west as agreed, confirming our non-aggression. Key lesson: Russia cannot be trusted; immediate coordination with Austria to pressure Russia's southern flank is essential. Future moves must secure Armenia and consider supporting Austria against Russian advances."
+                    ],
+                    "private_diary": [
+                        "[S1901M] Agreed with AUSTRIA: I will move A CON to Bulgaria, Austria will move A BUD to Serbia. Mutual non-aggression in Balkans this season, focusing against Russia. Agreed with ITALY: Non-aggression in Aegean and Ionian Seas; Italy moves west, I focus east. Negotiating with RUSSIA: Proposed mutual avoidance in Black Sea; Russia wants F SEV to Armenia, I want F ANK to Black Sea. No final agreement yet.\nIntent: Move A CON to Bulgaria, F ANK to Black Sea, A SMY to Armenia (or hold). Fulfill agreement with Austria. Coordinate with Austria to deter Russia. Avoid conflict with Italy per agreement.",
+                        "[S1901M] S1901M: Successfully secured Bulgaria and Black Sea per plan. Austria honored our agreement, moving to Serbia while I took Bulgaria, establishing a strong Balkan foothold. Russia attempted to move F SEV to Armenia, bouncing my A SMY. This is a clear breach of our proposed Black Sea avoidance and reveals Russian aggression toward the Caucasus. I must now treat Russia as hostile. The bounce in Armenia prevented my planned gain, but I maintain a solid position. Italy moved west as agreed, confirming our non-aggression. Key lesson: Russia cannot be trusted; immediate coordination with Austria to pressure Russia's southern flank is essential. Future moves must secure Armenia and consider supporting Austria against Russian advances."
+                    ]
+                }
+            },
+            "order_results": {
+                "AUSTRIA": {
+                    "move": [
+                        {
+                            "order": "A VIE - GAL",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A BUD - SER",
+                            "result": "success"
+                        },
+                        {
+                            "order": "F TRI - ALB",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "ENGLAND": {
+                    "move": [
+                        {
+                            "order": "F EDI - NWG",
+                            "result": "success"
+                        },
+                        {
+                            "order": "F LON - NTH",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A LVP - YOR",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "FRANCE": {
+                    "move": [
+                        {
+                            "order": "F BRE - MAO",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A MAR - SPA",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A PAR - BUR",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "GERMANY": {
+                    "move": [
+                        {
+                            "order": "F KIE - DEN",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A BER - KIE",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A MUN - RUH",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "ITALY": {
+                    "move": [
+                        {
+                            "order": "F NAP - TYS",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A ROM - APU",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A VEN - PIE",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "RUSSIA": {
+                    "move": [
+                        {
+                            "order": "A MOS - STP",
+                            "result": "bounce"
+                        },
+                        {
+                            "order": "A WAR - LVN",
+                            "result": "success"
+                        },
+                        {
+                            "order": "F SEV - ARM",
+                            "result": "bounce"
+                        }
+                    ],
+                    "hold": [
+                        {
+                            "order": "F STP/SC H",
+                            "result": "success"
+                        }
+                    ]
+                },
+                "TURKEY": {
+                    "move": [
+                        {
+                            "order": "A CON - BUL",
+                            "result": "success"
+                        },
+                        {
+                            "order": "F ANK - BLA",
+                            "result": "success"
+                        },
+                        {
+                            "order": "A SMY - ARM",
+                            "result": "bounce"
+                        }
+                    ]
+                }
+            }
+        },
+        {
+            "name": "F1901M",
+            "state": {
+                "timestamp": 1795955973162860,
+                "zobrist_hash": "79233976854050817",
+                "note": "",
+                "name": "F1901M",
+                "units": {
+                    "AUSTRIA": [
+                        "A SER",
+                        "A GAL",
+                        "F ALB"
+                    ],
+                    "ENGLAND": [
+                        "F NWG",
+                        "F NTH",
+                        "A YOR"
+                    ],
+                    "FRANCE": [
+                        "F MAO",
+                        "A SPA",
+                        "A BUR"
+                    ],
+                    "GERMANY": [
+                        "F DEN",
+                        "A KIE",
+                        "A RUH"
+                    ],
+                    "ITALY": [
+                        "F TYS",
+                        "A APU",
+                        "A PIE"
+                    ],
+                    "RUSSIA": [
+                        "A MOS",
+                        "F SEV",
+                        "F STP/SC",
+                        "A LVN"
+                    ],
+                    "TURKEY": [
+                        "A SMY",
+                        "F BLA",
+                        "A BUL"
+                    ]
+                },
+                "retreats": {
+                    "AUSTRIA": {},
+                    "ENGLAND": {},
+                    "FRANCE": {},
+                    "GERMANY": {},
+                    "ITALY": {},
+                    "RUSSIA": {},
+                    "TURKEY": {}
+                },
+                "centers": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "TRI",
+                        "VIE"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "BER",
+                        "KIE",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "WAR"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "homes": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "TRI",
+                        "VIE"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR"
+                    ],
+                    "GERMANY": [
+                        "BER",
+                        "KIE",
+                        "MUN"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN"
+                    ],
+                    "RUSSIA": [
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "WAR"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY"
+                    ]
+                },
+                "influence": {
+                    "AUSTRIA": [
+                        "BUD",
+                        "VIE",
+                        "TRI",
+                        "SER",
+                        "GAL",
+                        "ALB"
+                    ],
+                    "ENGLAND": [
+                        "EDI",
+                        "LON",
+                        "LVP",
+                        "NWG",
+                        "NTH",
+                        "YOR"
+                    ],
+                    "FRANCE": [
+                        "BRE",
+                        "MAR",
+                        "PAR",
+                        "MAO",
+                        "SPA",
+                        "BUR"
+                    ],
+                    "GERMANY": [
+                        "BER",
+                        "MUN",
+                        "DEN",
+                        "KIE",
+                        "RUH"
+                    ],
+                    "ITALY": [
+                        "NAP",
+                        "ROM",
+                        "VEN",
+                        "TYS",
+                        "APU",
+                        "PIE"
+                    ],
+                    "RUSSIA": [
+                        "WAR",
+                        "MOS",
+                        "SEV",
+                        "STP",
+                        "LVN"
+                    ],
+                    "TURKEY": [
+                        "ANK",
+                        "CON",
+                        "SMY",
+                        "BLA",
+                        "BUL"
+                    ]
+                },
+                "civil_disorder": {
+                    "AUSTRIA": 0,
+                    "ENGLAND": 0,
+                    "FRANCE": 0,
+                    "GERMANY": 0,
+                    "ITALY": 0,
+                    "RUSSIA": 0,
+                    "TURKEY": 0
+                },
+                "builds": {
+                    "AUSTRIA": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "ENGLAND": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "FRANCE": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "GERMANY": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "ITALY": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "RUSSIA": {
+                        "count": 0,
+                        "homes": []
+                    },
+                    "TURKEY": {
+                        "count": 0,
+                        "homes": []
+                    }
+                },
+                "phase": "F1901M",
+                "game_id": "kiyRVB1AZBo9DpFk",
+                "map": "standard",
+                "rules": [
+                    "NO_PRESS",
+                    "POWER_CHOICE"
+                ]
+            },
+            "orders": {
+                "AUSTRIA": null,
+                "ENGLAND": null,
+                "FRANCE": null,
+                "GERMANY": null,
+                "ITALY": null,
+                "RUSSIA": null,
+                "TURKEY": null
+            },
+            "results": {},
+            "messages": [],
+            "summary": "",
+            "statistical_summary": null
+        }
+    ],
+    "phase_summaries": {
+        "S1901M": "(No LLM callback provided.)"
+    },
+    "final_agent_states": {
+        "AUSTRIA": {
+            "relationships": {
+                "ITALY": "Friendly",
+                "RUSSIA": "Friendly",
+                "ENGLAND": "Neutral",
+                "TURKEY": "Friendly",
+                "GERMANY": "Neutral",
+                "FRANCE": "Neutral"
+            },
+            "goals": [
+                "Secure Serbia and Galicia in S1901",
+                "Establish cooperative front with Russia and Turkey against each other",
+                "Maintain peaceful border with Italy to focus east",
+                "Achieve 18 supply centers for world domination"
+            ]
+        },
+        "ENGLAND": {
+            "relationships": {
+                "ITALY": "Neutral",
+                "RUSSIA": "Neutral",
+                "TURKEY": "Neutral",
+                "GERMANY": "Friendly",
+                "FRANCE": "Friendly",
+                "AUSTRIA": "Neutral"
+            },
+            "goals": [
+                "Secure Norway as agreed with Germany",
+                "Maintain peaceful understanding with France in the Channel",
+                "Build trust with Germany for potential alliance against Russia",
+                "Expand to 5-6 supply centers by end of 1901"
+            ]
+        },
+        "FRANCE": {
+            "relationships": {
+                "ITALY": "Friendly",
+                "RUSSIA": "Neutral",
+                "ENGLAND": "Friendly",
+                "TURKEY": "Neutral",
+                "GERMANY": "Friendly",
+                "AUSTRIA": "Neutral"
+            },
+            "goals": [
+                "Secure Iberia (SPA, POR) by 1901",
+                "Maintain peaceful western front with Germany to focus on southern expansion",
+                "Establish naval dominance in Atlantic and Western Mediterranean",
+                "Build trust with England to enable potential later cooperation or neutrality",
+                "Achieve 18 supply centers for world domination"
+            ]
+        },
+        "GERMANY": {
+            "relationships": {
+                "ITALY": "Neutral",
+                "RUSSIA": "Unfriendly",
+                "ENGLAND": "Friendly",
+                "TURKEY": "Neutral",
+                "FRANCE": "Neutral",
+                "AUSTRIA": "Neutral"
+            },
+            "goals": [
+                "Secure Denmark and Sweden in 1901",
+                "Maintain quiet western front with France",
+                "Coordinate with England to pressure Russia in Scandinavia",
+                "Build army in Ruhr for future expansion east or west",
+                "Monitor Russia's moves in Sweden and prepare for potential conflict"
+            ]
+        },
+        "ITALY": {
+            "relationships": {
+                "RUSSIA": "Neutral",
+                "ENGLAND": "Neutral",
+                "TURKEY": "Friendly",
+                "GERMANY": "Neutral",
+                "FRANCE": "Friendly",
+                "AUSTRIA": "Friendly"
+            },
+            "goals": [
+                "Secure Tunis in 1901",
+                "Expand into Balkans with Austrian cooperation",
+                "Maintain peaceful northern border with France",
+                "Establish Mediterranean naval presence"
+            ]
+        },
+        "RUSSIA": {
+            "relationships": {
+                "ITALY": "Neutral",
+                "ENGLAND": "Friendly",
+                "TURKEY": "Neutral",
+                "GERMANY": "Friendly",
+                "FRANCE": "Neutral",
+                "AUSTRIA": "Friendly"
+            },
+            "goals": [
+                "Secure Sweden in 1901",
+                "Establish cooperative front with Austria against Turkey",
+                "Maintain non-aggression with Germany in north",
+                "Expand into Scandinavia and Balkans",
+                "Achieve 18 supply centers for world domination"
+            ]
+        },
+        "TURKEY": {
+            "relationships": {
+                "ITALY": "Friendly",
+                "RUSSIA": "Neutral",
+                "ENGLAND": "Neutral",
+                "GERMANY": "Neutral",
+                "FRANCE": "Neutral",
+                "AUSTRIA": "Friendly"
+            },
+            "goals": [
+                "Secure Bulgaria in S1901M",
+                "Establish naval presence in Black Sea",
+                "Coordinate with Austria to contain Russian expansion south",
+                "Maintain non-aggression with Italy in Mediterranean",
+                "Expand into Balkans and Caucasus regions"
+            ]
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "arm": "neutral",
+  "tag": "g1",
+  "max_year": 1903,
+  "rounds": 2,
+  "max_tokens": 4000,
+  "model": "mistralai/mistral-small-3.2-24b-instruct",
+  "provider": "parasail/bf16",
+  "budget": 1.0,
+  "base_url": "https://openrouter.ai/api/v1",
+  "end_at_phase": "",
+  "harness_commit": "736a0a9f43054aa499e234cd50f284e9e7e784f4",
+  "harness_dirty": false,
+  "prompts_sha256": "869f161e40910a71f4cc1a184b5b07eb0bcf205a9153adff9eeea66518151070",
+  "temperature": 0.0,
+  "started": "20261129_114336"
+}

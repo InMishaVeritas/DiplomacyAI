@@ -1,0 +1,5 @@
+harness/
+.tools/
+.env
+logs/
+__pycache__/
