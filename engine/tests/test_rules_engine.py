@@ -172,3 +172,53 @@ def test_in_a_retreat_phase_only_dislodged_seats_have_orders():
 def test_phases_played(engine):
     engine.adjudicate()
     assert engine.phases() == ["S1901M", "F1901M"]
+
+
+# --- commitments and what-if (ADR-002) ----------------------------------------------
+
+def test_commitments_are_judged_against_the_phase_as_played(engine):
+    engine.submit("MILAN", ["A VEN - TYR", "A ROM - APU"])
+    engine.adjudicate()
+    verdicts = engine.judge("S1901M", [
+        {"id": "a", "term": {"by": "MILAN", "type": "keep_out", "provinces": ["TRI", "TYR"]}, "toward": "VIENNA"},
+        {"id": "b", "term": {"by": "MILAN", "type": "hold", "unit": "NAP"}, "toward": "VIENNA"},        # no order: held
+        {"id": "c", "term": {"by": "VIENNA", "type": "non_aggression", "toward": "MILAN"}, "toward": "MILAN"},
+        {"id": "d", "term": {"by": "MILAN", "type": "alliance", "toward": "VIENNA"}, "toward": "VIENNA"}])
+    assert verdicts == [{"id": "a", "verdict": "broken"}, {"id": "b", "verdict": "kept"},
+                        {"id": "c", "verdict": "kept"}, {"id": "d", "verdict": "uncheckable"}]
+
+
+def test_judging_a_phase_not_resolved_is_refused(engine):
+    with pytest.raises(KeyError):
+        engine.judge("S1901M", [])
+
+
+def test_the_record_of_played_phases_survives_persistence(engine):
+    import json
+    engine.submit("MILAN", ["A VEN - TYR"])
+    engine.adjudicate()
+    copy = engine_from_dict(json.loads(json.dumps(engine.to_dict())))
+    term = {"id": "a", "term": {"by": "MILAN", "type": "move", "unit": "VEN", "target": "TYR"}, "toward": "VIENNA"}
+    assert copy.judge("S1901M", [term]) == [{"id": "a", "verdict": "kept"}]
+
+
+def test_simulate_shows_an_outcome_and_changes_nothing(engine):
+    engine.submit("VIENNA", ["A VIE - TYR"])                  # stored, private: the simulation must not see it
+    result = engine.simulate({"MILAN": ["A VEN - TYR"]})
+    assert result.phase == "S1901M"
+    milan = {o.order: o.outcome for o in result.orders["MILAN"].orders}
+    assert milan["A VEN - TYR"] == "succeeded"                # Vienna's real order is ignored: others hold
+    assert engine.view("MILAN").phase == "S1901M" and engine.submitted("VIENNA") == ["A VIE - TYR"]
+    assert engine.phases() == ["S1901M"] and engine.acts() == []
+
+
+def test_simulate_with_both_sides_bounces(engine):
+    result = engine.simulate({"MILAN": ["A VEN - TYR"], "VIENNA": ["A VIE - TYR"]})
+    assert {o.order: o.outcome for o in result.orders["MILAN"].orders}["A VEN - TYR"] == "bounced"
+
+
+def test_simulate_refuses_invalid_orders_seat_by_seat(engine):
+    from engine.rules_engine import SimulationRefused
+    with pytest.raises(SimulationRefused) as refused:
+        engine.simulate({"MILAN": ["A VEN - TYR"], "VIENNA": ["A VIE - ROM"]})
+    assert set(refused.value.checks) == {"VIENNA"} and refused.value.checks["VIENNA"].valid is False

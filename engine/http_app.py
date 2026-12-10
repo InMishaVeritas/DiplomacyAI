@@ -11,7 +11,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 
 from engine.domain.ambitions import InvalidCondition
-from engine.rules_engine import RulesEngine, SubmitRefused, UnknownSeat
+from engine.rules_engine import RulesEngine, SimulationRefused, SubmitRefused, UnknownSeat
 
 
 class GameRepository(Protocol):
@@ -31,6 +31,15 @@ class GameCreate(BaseModel):
 
 class Orders(BaseModel):
     orders: list[str]
+
+
+class Judge(BaseModel):
+    phase: str
+    commitments: list[dict]
+
+
+class Simulate(BaseModel):
+    orders: dict[str, list[str]]
 
 
 class Fork(BaseModel):
@@ -116,6 +125,17 @@ def create_app(repo: GameRepository) -> FastAPI:
     @app.post(f"{P}/games/{{game_id}}/fork", status_code=201)
     def fork(game_id: str, body: Fork):
         return {"game_id": repo.add(repo.get(game_id).fork(body.phase))}
+
+    @app.post(f"{P}/games/{{game_id}}/judge")
+    def judge(game_id: str, body: Judge):
+        return {"verdicts": repo.get(game_id).judge(body.phase, body.commitments)}
+
+    @app.post(f"{P}/games/{{game_id}}/simulate")
+    def simulate(game_id: str, body: Simulate):
+        try:
+            return asdict(repo.get(game_id).simulate(body.orders))
+        except SimulationRefused as refused:
+            return JSONResponse({seat: _check_json(c) for seat, c in refused.checks.items()}, status_code=422)
 
     @app.get(f"{P}/maps/{{map_name}}")
     def describe_map(map_name: str):

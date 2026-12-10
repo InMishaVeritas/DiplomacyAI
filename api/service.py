@@ -12,7 +12,7 @@ from dataclasses import asdict
 from datetime import datetime
 from typing import Callable
 
-from api.domain import stages
+from api.domain import diplomacy, stages
 from api.domain.rights import Forbidden, Principal, read_seat, require_admin, require_observer, write_seat
 from api.domain.stages import AlreadyReady, PhaseClock, Rules, WrongStage
 from api.ports import EngineClient, EngineNotFound, EngineRefused
@@ -221,16 +221,63 @@ class GameService:
         seats = [s["seat"] for s in g["seats"]]
         if recipients != ["ALL"] and (not recipients or any(r not in seats or r == sender for r in recipients)):
             raise InvalidRequest("Recipients must be other seats of this game, or ALL")
-        text = body.get("text") or ""
-        if not text or len(text) > 4000:
-            raise InvalidRequest("text must be 1 to 4000 characters")
+        text, content = body.get("text") or "", body.get("content")
+        if (not text and not content) or len(text) > 4000:
+            raise InvalidRequest("A message needs text (at most 4000 characters), structured content, or both")
+        proposal = None
+        if content is not None:
+            try:
+                diplomacy.validate(content, sender, recipients, seats, c.phase)
+            except diplomacy.Invalid as e:
+                raise InvalidRequest(str(e)) from e
+            if content["kind"] == "answer":
+                proposal = self._answerable(game_id, sender, body.get("reply_to"), c.phase)
         sent_at = _iso(self.now())
-        msg_id = self.store.add_message(game_id, c.phase, c.round, sender, recipients, text, body.get("reply_to"), sent_at)
+        msg_id = self.store.add_message(game_id, c.phase, c.round, sender, recipients, text, body.get("reply_to"), sent_at, content)
         for r in (seats if recipients == ["ALL"] else recipients):
             if r != sender:
                 self._event(game_id, r, "message_received", g, message_id=str(msg_id))
+        if proposal and content["answer"] == "accept":
+            for made in diplomacy.commitments_from(proposal["content"], proposal["phase"], proposal["sender"], sender):
+                cid = self.store.add_commitment(game_id, made | {"proposal": str(proposal["id"]), "accepted_by": sender, "verdicts": []})
+                for party in made["parties"]:
+                    self._event(game_id, party, "commitment_made", g, commitment_id=cid)
         return self._message_out({"id": msg_id, "phase": c.phase, "round": c.round, "sender": sender, "to": recipients,
-                                  "text": text, "reply_to": body.get("reply_to"), "sent_at": sent_at})
+                                  "text": text, "content": content, "reply_to": body.get("reply_to"), "sent_at": sent_at})
+
+    def _answerable(self, game_id: str, seat: str, reply_to, current_phase: str) -> dict:
+        """The proposal this seat may answer, or why not."""
+        msgs = self.store.messages(game_id)
+        proposal = next((m for m in msgs if str(m["id"]) == str(reply_to)), None)
+        if not proposal or not proposal.get("content") or proposal["content"]["kind"] != "proposal":
+            raise InvalidRequest("An answer must reply to a proposal (reply_to)")
+        if proposal["sender"] == seat:
+            raise InvalidRequest("You cannot answer your own proposal")
+        if proposal["to"] != ["ALL"] and seat not in proposal["to"]:
+            raise InvalidRequest("This proposal was not sent to you")
+        last = proposal["content"].get("until") or proposal["content"].get("phase") or proposal["phase"]
+        if diplomacy.phase_key(last) < diplomacy.phase_key(current_phase):
+            raise InvalidRequest(f"This proposal expired after {last}")
+        if any(m["sender"] == seat and str(m.get("reply_to")) == str(proposal["id"]) and (m.get("content") or {}).get("kind") == "answer"
+               for m in msgs):
+            raise InvalidRequest("You have already answered this proposal")
+        return proposal
+
+    def commitments(self, p: Principal, game_id: str, seat: str | None, filters: dict) -> dict:
+        seat = read_seat(p, game_id, seat)
+        self._game(game_id)
+        out = [c for c in self.store.commitments(game_id) if seat is None or seat in c["parties"]]
+        if filters.get("phase"):
+            out = [c for c in out if diplomacy.covers(c["from_phase"], c["until_phase"], filters["phase"])]
+        return {"commitments": out}
+
+    def simulate(self, p: Principal, game_id: str, orders: dict) -> dict:
+        read_seat(p, game_id, None)
+        g = self._running(game_id)
+        ok, body = self.engine.simulate(g["engine_id"], orders)
+        if not ok:
+            raise OrdersRefused(body)
+        return body
 
     def messages(self, p: Principal, game_id: str, seat: str | None, filters: dict) -> dict:
         seat = read_seat(p, game_id, seat)
@@ -354,6 +401,7 @@ class GameService:
         g["last_result"] = phase
         self.store.put_game(game_id, g)
         self._event(game_id, None, "phase_resolved", g, phase=phase)
+        self._judge(game_id, g, phase)
         status = self.engine.status(g["engine_id"])
         if self._finished(g, status):
             g["status"] = "finished"
@@ -363,6 +411,23 @@ class GameService:
         g["clock"] = _clock_to_dict(stages.open_phase(status["phase"], self._rules(g), self.now()))
         self.store.put_game(game_id, g)
         self._event(game_id, None, "phase_started", g)
+
+    def _judge(self, game_id: str, g: dict, phase: str) -> None:
+        """Ask the engine whether the commitments covering a movement phase were kept; tell both parties."""
+        if not phase.endswith("M"):
+            return
+        due = [c for c in self.store.commitments(game_id)
+               if c["term"]["type"] not in diplomacy.RECORDED_ONLY and diplomacy.covers(c["from_phase"], c["until_phase"], phase)]
+        if not due:
+            return
+        other = lambda c: next(p for p in c["parties"] if p != c["term"]["by"])
+        verdicts = self.engine.judge(g["engine_id"], phase, [{"id": c["id"], "term": c["term"], "toward": other(c)} for c in due])
+        by_id = {v["id"]: v["verdict"] for v in verdicts}
+        for c in due:
+            c["verdicts"].append({"phase": phase, "verdict": by_id[c["id"]]})
+            self.store.put_commitment(game_id, c)
+            for party in c["parties"]:
+                self._event(game_id, party, "commitment_judged", g, phase=phase, commitment_id=c["id"], verdict=by_id[c["id"]])
 
     def _finished(self, g: dict, status: dict) -> bool:
         max_year = g["rules"].get("max_year")

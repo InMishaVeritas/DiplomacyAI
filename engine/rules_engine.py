@@ -8,12 +8,19 @@ from dataclasses import asdict, dataclass, field
 from engine.domain.acts import derive_acts
 from engine.domain.ambitions import Ambition, grades_by_year
 from engine.domain.checking import check_orders
-from engine.domain.model import Act, OrderCheck, OrderOutcome
+from engine.domain.commitments import judge as judge_commitment
+from engine.domain.model import Act, Board, OrderCheck, OrderOutcome
 from engine.domain.ports import Adjudicator, AdjudicatorFactory
 
 
 class UnknownSeat(LookupError):
     pass
+
+
+class SimulationRefused(ValueError):
+    def __init__(self, checks: dict[str, OrderCheck]):
+        super().__init__("simulation refused: " + ", ".join(sorted(checks)))
+        self.checks = checks
 
 
 class SubmitRefused(ValueError):
@@ -105,6 +112,14 @@ class _Snapshot:
 
 
 @dataclass
+class _PhaseRecord:
+    """What a resolved phase looked like: the board at its start and every power's orders, default holds included."""
+    units: dict[str, list[str]]
+    centres: dict[str, list[str]]
+    orders: dict[str, list[str]]
+
+
+@dataclass
 class RulesEngine:
     factory: AdjudicatorFactory
     map_name: str
@@ -115,6 +130,7 @@ class RulesEngine:
     winters: dict[int, dict[str, list[str]]] = field(default_factory=dict)
     snapshots: dict[str, _Snapshot] = field(default_factory=dict)
     submitted_orders: dict[str, list[str]] = field(default_factory=dict)
+    records: dict[str, _PhaseRecord] = field(default_factory=dict)
 
     # --- creation -----------------------------------------------------------
     @classmethod
@@ -194,6 +210,9 @@ class RulesEngine:
         if resolution.phase.startswith("F") and not resolution.board_after.phase.startswith("F"):
             self.winters[int(resolution.phase[1:5])] = {p: list(c) for p, c in resolution.board_after.centres.items()}
 
+        self.records[resolution.phase] = _PhaseRecord(
+            units={p: list(u) for p, u in before.units.items()}, centres={p: list(c) for p, c in before.centres.items()},
+            orders={p: [o.order for o in outs] for p, outs in resolution.orders.items()})
         after = resolution.board_after
         result = PhaseResult(
             phase=resolution.phase,
@@ -206,6 +225,33 @@ class RulesEngine:
         self.submitted_orders = {}
         self._take_snapshot()
         return result
+
+    # --- commitments and what-if (ADR-002) ------------------------------------
+    def judge(self, phase: str, commitments: list[dict]) -> list[dict]:
+        """Verdict for each {id, term, toward} on a resolved phase. Seats in, verdicts out."""
+        record = self.records[phase]
+        board = Board(phase=phase, units=record.units, centres=record.centres)
+        out = []
+        for c in commitments:
+            by = self._seat(c["term"]["by"]).power
+            toward = self._seat(c["toward"]).power if c.get("toward") else None
+            out.append({"id": c["id"], "verdict": judge_commitment(c["term"], by, toward, record.orders.get(by, []), board)})
+        return out
+
+    def simulate(self, orders_by_seat: dict[str, list[str]]) -> PhaseResult:
+        """Adjudicate hypothetical orders on a copy. Orders already stored by seats are private and ignored."""
+        checks = {seat: self.check(seat, orders) for seat, orders in orders_by_seat.items()}
+        refused = {seat: c for seat, c in checks.items() if not c.valid}
+        if refused:
+            raise SimulationRefused(refused)
+        copy = RulesEngine(self.factory, self.map_name, list(self.seats), self.public_briefing,
+                           self.factory.from_snapshot(self.adjudicator.snapshot()))
+        for s in self.seats:
+            copy.adjudicator.set_orders(s.power, [])
+        for seat, check in checks.items():
+            copy.adjudicator.set_orders(self._seat(seat).power, [v.normalised for v in check.verdicts])
+            copy.submitted_orders[seat] = [v.normalised for v in check.verdicts]
+        return copy.adjudicate()
 
     # --- snapshots, forks, persistence -------------------------------------
     def fork(self, phase: str) -> "RulesEngine":
@@ -220,7 +266,8 @@ class RulesEngine:
                 "adjudicator": self.adjudicator.snapshot(), "acts": [asdict(a) for a in self.acts_log],
                 "winters": {str(y): c for y, c in self.winters.items()},
                 "snapshots": {p: asdict(s) for p, s in self.snapshots.items()},
-                "submitted": self.submitted_orders}
+                "submitted": self.submitted_orders,
+                "records": {p: asdict(r) for p, r in self.records.items()}}
 
     @classmethod
     def from_dict(cls, factory: AdjudicatorFactory, d: dict) -> "RulesEngine":
@@ -228,7 +275,8 @@ class RulesEngine:
                    factory.from_snapshot(d["adjudicator"]), acts_log=[Act(**a) for a in d["acts"]],
                    winters={int(y): c for y, c in d["winters"].items()},
                    snapshots={p: _Snapshot(**s) for p, s in d["snapshots"].items()},
-                   submitted_orders={k: list(v) for k, v in d["submitted"].items()})
+                   submitted_orders={k: list(v) for k, v in d["submitted"].items()},
+                   records={p: _PhaseRecord(**r) for p, r in d.get("records", {}).items()})
 
     # --- internals ------------------------------------------------------------
     def _seat(self, seat: str) -> SeatSetup:

@@ -121,3 +121,18 @@ def test_concurrent_submissions_are_all_kept(tmp_path, monkeypatch):
         t.join()
     kept = {p: client.get(f"{P}/games/{gid}/seats/{p}/orders").json()["orders"] for p in powers}
     assert kept == {p: [f"{units[p][0]} H"] for p in powers}
+
+
+def test_judge_and_simulate(client, gid):
+    client.put(f"{P}/games/{gid}/seats/MILAN/orders", json={"orders": ["A VEN - TYR"]})
+    client.post(f"{P}/games/{gid}/adjudicate")
+    term = {"by": "MILAN", "type": "keep_out", "provinces": ["TYR"]}
+    r = client.post(f"{P}/games/{gid}/judge", json={"phase": "S1901M", "commitments": [{"id": "1", "term": term, "toward": "VIENNA"}]})
+    assert r.json() == {"verdicts": [{"id": "1", "verdict": "broken"}]}
+    assert client.post(f"{P}/games/{gid}/judge", json={"phase": "F1901M", "commitments": []}).status_code == 404
+
+    sim = client.post(f"{P}/games/{gid}/simulate", json={"orders": {"MILAN": ["A TYR - MUN"]}})
+    assert sim.status_code == 200 and sim.json()["phase"] == "F1901M"
+    assert client.get(f"{P}/games/{gid}/status").json()["phase"] == "F1901M"
+    bad = client.post(f"{P}/games/{gid}/simulate", json={"orders": {"VIENNA": ["A VIE - ROM"]}})
+    assert bad.status_code == 422 and bad.json()["VIENNA"]["valid"] is False

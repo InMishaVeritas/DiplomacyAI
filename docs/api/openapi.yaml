@@ -197,8 +197,11 @@ paths:
               schema: { type: object, required: [messages], properties: { messages: { type: array, items: { $ref: '#/components/schemas/Message' } }, cursor: { type: string } } }
     post:
       tags: [seat]
-      summary: Send a message. Free text; truthful or not; delivered unaltered and recorded.
-      description: Only during a negotiation stage. One message per call.
+      summary: Send a message. Free text, structured content, or both; truthful or not; delivered unaltered and recorded.
+      description: |
+        Only during a negotiation stage. One message per call. `content` is what AI seats read: a proposal,
+        an answer to a proposal (with `reply_to`), a threat or a stated intent. An accepted proposal becomes
+        commitments (see /commitments). Nothing enforces them; the engine only judges afterwards whether they were kept.
       parameters: [{ $ref: '#/components/parameters/game_id' }]
       requestBody:
         required: true
@@ -206,6 +209,37 @@ paths:
       responses:
         '201': { description: Sent, content: { application/json: { schema: { $ref: '#/components/schemas/Message' } } } }
         '409': { $ref: '#/components/responses/Problem' }
+
+  /games/{game_id}/commitments:
+    get:
+      tags: [seat]
+      summary: Commitments this seat is party to (an observer sees all), with the engine's verdict for each phase judged
+      parameters:
+        - { $ref: '#/components/parameters/game_id' }
+        - { $ref: '#/components/parameters/seat' }
+        - { name: phase, in: query, description: Only commitments covering this phase, schema: { $ref: '#/components/schemas/PhaseName' } }
+      responses:
+        '200':
+          description: Commitments, oldest first
+          content: { application/json: { schema: { type: object, required: [commitments], properties: { commitments: { type: array, items: { $ref: '#/components/schemas/Commitment' } } } } } }
+
+  /games/{game_id}/orders/simulate:
+    post:
+      tags: [seat]
+      summary: What would happen if these orders were given now (nothing is stored or resolved)
+      description: |
+        Adjudicates hypothetical orders for the current phase on a copy of the game. Seats left out hold
+        (or do nothing, outside movement phases). Allowed for any seat and observers while the game runs; the board
+        is public in v1, so this reveals nothing.
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { type: object, required: [orders], properties: { orders: { type: object, additionalProperties: { type: array, items: { type: string } }, description: Orders by seat } } } } }
+      responses:
+        '200': { description: The hypothetical result, content: { application/json: { schema: { $ref: '#/components/schemas/PhaseResult' } } } }
+        '422':
+          description: Some orders are refused; nothing was simulated
+          content: { application/json: { schema: { type: object, additionalProperties: { $ref: '#/components/schemas/OrderCheck' }, description: Order check by seat, for the seats with a refused order } } }
 
   /games/{game_id}/notes:
     get:
@@ -519,7 +553,8 @@ components:
 
     MessageCreate:
       type: object
-      required: [to, text]
+      required: [to]
+      anyOf: [{ required: [text] }, { required: [content] }]
       properties:
         to:
           description: One seat, several seats, or "ALL" for a public message
@@ -527,7 +562,8 @@ components:
             - { $ref: '#/components/schemas/SeatId' }
             - { type: array, items: { $ref: '#/components/schemas/SeatId' }, minItems: 1 }
         text: { type: string, maxLength: 4000 }
-        reply_to: { type: string }
+        content: { $ref: '#/components/schemas/MessageContent' }
+        reply_to: { type: string, description: The message this one answers; required for an answer, optional for a counter-proposal }
 
     Message:
       type: object
@@ -539,8 +575,90 @@ components:
         sender: { $ref: '#/components/schemas/SeatId' }
         to: { type: array, items: { type: string }, description: 'Seats, or ["ALL"]' }
         text: { type: string }
+        content: { anyOf: [{ $ref: '#/components/schemas/MessageContent' }, { type: 'null' }] }
         reply_to: { type: [string, 'null'] }
         sent_at: { type: string, format: date-time }
+
+    Term:
+      description: |
+        One commitment by one seat. move, support_move, support_hold, hold, keep_out and non_aggression are judged
+        by the engine after each movement phase they cover; alliance, vassal_oath and release_oath are recorded only.
+      type: object
+      required: [by, type]
+      properties:
+        by: { $ref: '#/components/schemas/SeatId' }
+        type: { type: string, enum: [move, support_move, support_hold, hold, keep_out, non_aggression, alliance, vassal_oath, release_oath] }
+        unit: { $ref: '#/components/schemas/Province', description: 'Where the committed unit stands (move, support_move, support_hold, hold); optional when any unit would do' }
+        target: { $ref: '#/components/schemas/Province', description: 'move and support_move: the destination; support_hold: where the held unit stands' }
+        supported: { $ref: '#/components/schemas/Province', description: 'support_move: where the supported unit stands' }
+        provinces: { type: array, items: { $ref: '#/components/schemas/Province' }, description: 'keep_out: provinces it will not enter' }
+        toward: { $ref: '#/components/schemas/SeatId', description: 'non_aggression and alliance: the partner; vassal_oath and release_oath: the suzerain' }
+        against: { $ref: '#/components/schemas/SeatId', description: 'alliance: the common enemy' }
+
+    MessageContent:
+      oneOf:
+        - { $ref: '#/components/schemas/Proposal' }
+        - { $ref: '#/components/schemas/Answer' }
+        - { $ref: '#/components/schemas/Threat' }
+        - { $ref: '#/components/schemas/Intent' }
+      discriminator: { propertyName: kind }
+
+    Proposal:
+      description: Terms offered to the recipients; each recipient who accepts is bound with the sender.
+      type: object
+      required: [kind, terms]
+      properties:
+        kind: { const: proposal }
+        terms: { type: array, minItems: 1, items: { $ref: '#/components/schemas/Term' } }
+        phase: { $ref: '#/components/schemas/PhaseName', description: First phase covered (default the current phase) }
+        until: { anyOf: [{ $ref: '#/components/schemas/PhaseName' }, { type: 'null' }], description: Last phase covered (default the first) }
+
+    Answer:
+      description: Acceptance or refusal of the proposal in `reply_to`, which must have been sent to this seat. A counter is a new proposal with `reply_to`.
+      type: object
+      required: [kind, answer]
+      properties:
+        kind: { const: answer }
+        answer: { type: string, enum: [accept, refuse] }
+
+    Threat:
+      description: If the recipient does `if`, the sender says it will do `then`. A statement, never a commitment.
+      type: object
+      required: [kind, if, then]
+      properties:
+        kind: { const: threat }
+        if: { type: array, minItems: 1, items: { $ref: '#/components/schemas/Term' } }
+        then: { type: array, minItems: 1, items: { $ref: '#/components/schemas/Term' } }
+
+    Intent:
+      description: What the sender claims it will do, true or not. A statement, never a commitment.
+      type: object
+      required: [kind, terms]
+      properties:
+        kind: { const: intent }
+        terms: { type: array, minItems: 1, items: { $ref: '#/components/schemas/Term' } }
+        phase: { $ref: '#/components/schemas/PhaseName' }
+
+    Commitment:
+      description: A term of an accepted proposal, binding `term.by` toward the other party. Not enforced.
+      type: object
+      required: [id, proposal, accepted_by, parties, term, from_phase, until_phase, verdicts]
+      properties:
+        id: { type: string }
+        proposal: { type: string, description: Id of the proposal message }
+        accepted_by: { $ref: '#/components/schemas/SeatId' }
+        parties: { type: array, items: { $ref: '#/components/schemas/SeatId' }, minItems: 2, maxItems: 2 }
+        term: { $ref: '#/components/schemas/Term' }
+        from_phase: { $ref: '#/components/schemas/PhaseName' }
+        until_phase: { $ref: '#/components/schemas/PhaseName' }
+        verdicts:
+          type: array
+          items:
+            type: object
+            required: [phase, verdict]
+            properties:
+              phase: { $ref: '#/components/schemas/PhaseName' }
+              verdict: { type: string, enum: [kept, broken, uncheckable] }
 
     NoteCreate:
       type: object
@@ -610,11 +728,13 @@ components:
         at: { type: string, format: date-time }
         type:
           type: string
-          enum: [phase_started, stage_changed, round_started, message_received, deadline_soon, phase_resolved, game_finished]
+          enum: [phase_started, stage_changed, round_started, message_received, deadline_soon, phase_resolved, game_finished, commitment_made, commitment_judged]
         phase: { $ref: '#/components/schemas/PhaseName' }
         stage: { $ref: '#/components/schemas/Stage' }
         round: { type: integer }
         message_id: { type: string }
+        commitment_id: { type: string }
+        verdict: { type: string, enum: [kept, broken, uncheckable] }
         deadline: { type: string, format: date-time }
 
     LogEntry:

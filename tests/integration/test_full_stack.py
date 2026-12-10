@@ -141,3 +141,29 @@ def test_fork_and_map(api, game):
     assert replay.get(f"/games/{forked['game_id']}").json()["phase"] == "S1901M"
     m = replay.get("/maps/standard").json()
     assert len([p for p in m["provinces"] if p["supply_centre"]]) == 34
+
+
+def test_a_promise_made_accepted_broken_and_judged(game):
+    """ADR-002 end to end: structured proposal, acceptance, commitments, the engine's verdict, what-if."""
+    gid, seats, observer = game
+    italy, austria = seats["ITALY"], seats["AUSTRIA"]
+    offer = italy.post(f"/games/{gid}/messages", json={"to": "AUSTRIA", "text": "I will stay out of Tyrolia.", "content": {
+        "kind": "proposal", "terms": [{"by": "ITALY", "type": "keep_out", "provinces": ["TYR"]},
+                                      {"by": "AUSTRIA", "type": "non_aggression", "toward": "ITALY"}]}}).json()
+    assert austria.get(f"/games/{gid}/messages").json()["messages"][0]["content"]["kind"] == "proposal"
+    assert austria.post(f"/games/{gid}/messages", json={"to": "ITALY", "reply_to": offer["id"],
+                                                         "content": {"kind": "answer", "answer": "accept"}}).status_code == 201
+    assert len(italy.get(f"/games/{gid}/commitments").json()["commitments"]) == 2
+    assert seats["FRANCE"].get(f"/games/{gid}/commitments").json()["commitments"] == []
+
+    what_if = seats["FRANCE"].post(f"/games/{gid}/orders/simulate", json={"orders": {"ITALY": ["A VEN - TYR"], "AUSTRIA": ["A VIE - TYR"]}}).json()
+    assert {o["order"]: o["outcome"] for o in what_if["orders"]["ITALY"]["orders"]}["A VEN - TYR"] == "bounced"
+    assert seats["FRANCE"].post(f"/games/{gid}/orders/simulate", json={"orders": {"ITALY": ["A VEN - MOS"]}}).status_code == 422
+
+    italy.put(f"/games/{gid}/orders", json={"orders": ["A VEN - TYR"]})          # the betrayal
+    ready_all(gid, seats, "negotiation", 1)
+    ready_all(gid, seats, "orders")
+    verdicts = {c["term"]["type"]: c["verdicts"] for c in observer.get(f"/games/{gid}/commitments").json()["commitments"]}
+    assert verdicts == {"keep_out": [{"phase": "S1901M", "verdict": "broken"}], "non_aggression": [{"phase": "S1901M", "verdict": "kept"}]}
+    judged = [e for e in austria.get(f"/games/{gid}/events").json()["events"] if e["type"] == "commitment_judged"]
+    assert {e["verdict"] for e in judged} == {"broken", "kept"}

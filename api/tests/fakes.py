@@ -7,6 +7,7 @@ PHASES = ["S1901M", "F1901M", "W1901A", "S1902M", "F1902M", "F1902R", "W1902A", 
 
 class FakeEngine:
     def __init__(self, phases=PHASES, has_orders=None, centres=None):
+        self.judged, self.broken_types = [], set()
         self.games = {}
         self._phases = list(phases)
         self.has_orders = has_orders or {}        # phase -> {seat: bool}; default True
@@ -102,3 +103,17 @@ class FakeEngine:
 
     def describe_map(self, map_name):
         return {"id": map_name, "provinces": [], "powers": []}
+
+    # --- ADR-002 ----------------------------------------------------------------------
+    def judge(self, gid, phase, commitments):
+        """Verdict 'broken' when the term's type is listed in self.broken_types, otherwise 'kept'."""
+        self.judged.append((phase, [c["id"] for c in commitments]))
+        return [{"id": c["id"], "verdict": "broken" if c["term"]["type"] in self.broken_types else "kept"} for c in commitments]
+
+    def simulate(self, gid, orders):
+        g = self._g(gid)
+        refused = {s: self.check(gid, s, o) for s, o in orders.items() if not self.check(gid, s, o)["valid"]}
+        if refused:
+            return False, refused
+        return True, {"phase": self._phase(g), "orders": {s: {"defaulted": False, "orders": [{"order": o, "outcome": "succeeded"} for o in os]}
+                                                          for s, os in orders.items()}, "dislodged": [], "centres_after": {}, "eliminated": []}

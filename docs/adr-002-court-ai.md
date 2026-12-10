@@ -1,6 +1,6 @@
 # ADR-002: Deterministic court AI; the LLM as posture, voice and ear
 
-Status: accepted (direction) · 2026-12-10 · replaces the LLM-plays-everything agent of ADR-001 step 4
+Status: accepted · 2026-12-10 · milestones 1 (contract) and 2 (engine) done · replaces the LLM-plays-everything agent of ADR-001 step 4
 
 ## Context
 
@@ -108,3 +108,11 @@ The other six seats are court AIs. The aim is a game you can sit down and play.
 - The personality scale: which numbers, in what ranges, and how each maps to a decision. To settle with the first court AI tests.
 - Client technology: plain HTML and JavaScript to start (no build step), served by its own small static server, with CORS on the API.
 - How a human's free-text promise that the ear misreads gets corrected. The client could show the parsed structure for confirmation before sending.
+
+## Progress
+
+- **Milestones 1 and 2 (2026-12-10).**
+  - **Contract:** `MessageContent` (proposal, answer, threat, intent) built from `Term`s; `Commitment` with verdicts; `GET /commitments`; `POST /orders/simulate`; events `commitment_made` and `commitment_judged`.
+  - **Engine:** `engine/domain/commitments.py` judges a term against a power's resolved orders. It is the Step 0 checker ported with its cases, minus "botched", since an invalid order can no longer be stored. `RulesEngine` keeps a record per resolved phase (board at the start, orders with default holds) and offers `judge` and `simulate`. Simulate ignores orders already stored, since they are private.
+  - **API:** `api/domain/diplomacy.py` checks that content is coherent (a proposal binds only its parties; threats and intents are statements) and turns an acceptance into commitments. Only a recipient can answer, once, before the proposal expires. After each movement phase, the service asks the engine for verdicts on the commitments covering it (alliances and oaths are recorded only) and tells both parties.
+  - **Test:** an end-to-end test, with every response checked against the contract, plays a proposal, an acceptance, a betrayal and its verdict.

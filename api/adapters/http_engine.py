@@ -62,3 +62,10 @@ class HttpEngineClient:
 
     def describe_map(self, map_name):
         return self._call("GET", f"/maps/{map_name}").json()
+
+    def judge(self, game_id, phase, commitments):
+        return self._call("POST", f"/games/{game_id}/judge", {"phase": phase, "commitments": commitments}).json()["verdicts"]
+
+    def simulate(self, game_id, orders):
+        r = self._call("POST", f"/games/{game_id}/simulate", {"orders": orders}, ok=(200, 422))
+        return r.status_code == 200, r.json()

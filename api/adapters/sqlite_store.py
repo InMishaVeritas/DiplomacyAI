@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY AUTOINCREMENT, game_id 
 CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY AUTOINCREMENT, game_id TEXT, seat TEXT, data TEXT);
 CREATE TABLE IF NOT EXISTS results (game_id TEXT, phase TEXT, data TEXT, PRIMARY KEY (game_id, phase));
 CREATE TABLE IF NOT EXISTS log (id INTEGER PRIMARY KEY AUTOINCREMENT, game_id TEXT, data TEXT);
+CREATE TABLE IF NOT EXISTS commitments (id INTEGER PRIMARY KEY AUTOINCREMENT, game_id TEXT, data TEXT);
 """
 
 
@@ -27,6 +28,9 @@ class SqliteStore:
         self._db.execute("PRAGMA journal_mode=WAL")       # a crash may lose the last writes, never corrupt the file
         self._db.execute("PRAGMA synchronous=NORMAL")
         self._db.executescript(_SCHEMA)
+        if "content" not in {row[1] for row in self._db.execute("PRAGMA table_info(messages)")}:
+            self._db.execute("ALTER TABLE messages ADD COLUMN content TEXT")      # databases made before ADR-002
+            self._db.commit()
 
     def _run(self, sql: str, args=()) -> sqlite3.Cursor:
         with self._lock:
@@ -58,16 +62,17 @@ class SqliteStore:
         return rows[0] if rows else None
 
     # messages
-    def add_message(self, game_id, phase, round, sender, recipients, text, reply_to, sent_at) -> int:
-        cur = self._run("INSERT INTO messages (game_id, phase, round, sender, recipients, text, reply_to, sent_at) "
-                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)", (game_id, phase, round, sender, json.dumps(recipients), text, reply_to, sent_at))
+    def add_message(self, game_id, phase, round, sender, recipients, text, reply_to, sent_at, content=None) -> int:
+        cur = self._run("INSERT INTO messages (game_id, phase, round, sender, recipients, text, reply_to, sent_at, content) "
+                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)", (game_id, phase, round, sender, json.dumps(recipients), text, reply_to,
+                                                               sent_at, json.dumps(content) if content is not None else None))
         return cur.lastrowid
 
     def messages(self, game_id: str) -> list[dict]:
-        cols = ("id", "phase", "round", "sender", "to", "text", "reply_to", "sent_at")
-        rows = self._all("SELECT id, phase, round, sender, recipients, text, reply_to, sent_at FROM messages "
+        cols = ("id", "phase", "round", "sender", "to", "text", "reply_to", "sent_at", "content")
+        rows = self._all("SELECT id, phase, round, sender, recipients, text, reply_to, sent_at, content FROM messages "
                          "WHERE game_id = ? ORDER BY id", (game_id,))
-        return [dict(zip(cols, r)) | {"to": json.loads(r[4])} for r in rows]
+        return [dict(zip(cols, r)) | {"to": json.loads(r[4]), "content": json.loads(r[8]) if r[8] else None} for r in rows]
 
     def mark_read(self, game_id: str, seat: str, last_id: int) -> None:
         self._run("INSERT OR REPLACE INTO reads VALUES (?, ?, ?)", (game_id, seat, last_id))
@@ -105,6 +110,17 @@ class SqliteStore:
     def result(self, game_id: str, phase: str) -> dict | None:
         rows = self._all("SELECT data FROM results WHERE game_id = ? AND phase = ?", (game_id, phase))
         return json.loads(rows[0][0]) if rows else None
+
+    # commitments
+    def add_commitment(self, game_id: str, data: dict) -> str:
+        return str(self._run("INSERT INTO commitments (game_id, data) VALUES (?, ?)", (game_id, json.dumps(data))).lastrowid)
+
+    def put_commitment(self, game_id: str, commitment: dict) -> None:
+        data = {k: v for k, v in commitment.items() if k != "id"}
+        self._run("UPDATE commitments SET data = ? WHERE id = ? AND game_id = ?", (json.dumps(data), int(commitment["id"]), game_id))
+
+    def commitments(self, game_id: str) -> list[dict]:
+        return [json.loads(d) | {"id": str(i)} for i, d in self._all("SELECT id, data FROM commitments WHERE game_id = ? ORDER BY id", (game_id,))]
 
     # call log
     def add_log(self, game_id: str, data: dict) -> None:

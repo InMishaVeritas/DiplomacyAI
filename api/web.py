@@ -131,6 +131,17 @@ def create_app(service: GameService, tick_seconds: float = 1.0) -> FastAPI:
     def post_message(game_id: str, request: Request, body: dict = Body(...)):
         return service.send_message(who(request), game_id, body)
 
+    @app.get(V + "/games/{game_id}/commitments")
+    def get_commitments(game_id: str, request: Request, seat: str | None = None, phase: str | None = None):
+        return service.commitments(who(request), game_id, seat, {"phase": phase})
+
+    @app.post(V + "/games/{game_id}/orders/simulate")
+    def simulate(game_id: str, request: Request, body: dict = Body(...)):
+        orders = body.get("orders")
+        if not isinstance(orders, dict) or not all(isinstance(v, list) and all(isinstance(o, str) for o in v) for v in orders.values()):
+            raise InvalidRequest("orders must map seats to lists of orders")
+        return service.simulate(who(request), game_id, orders)
+
     @app.get(V + "/games/{game_id}/notes")
     def get_notes(game_id: str, request: Request, seat: str | None = None):
         return service.notes(who(request), game_id, seat)
