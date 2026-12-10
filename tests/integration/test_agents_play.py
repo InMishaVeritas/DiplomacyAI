@@ -81,3 +81,21 @@ def test_letters_diaries_and_ambitions_are_there(played):
     assert len(grades) == 7 and all(g["grades"][0]["year"] == 1901 for g in grades)
     transcript = (run_dir / "italy_transcript.jsonl").read_text().splitlines()
     assert any(json.loads(line)["duty"] == "orders" for line in transcript)
+
+
+def test_the_export_feeds_the_step1_report_unchanged(played, tmp_path):
+    """The exported run reads like a harness run: step1/ambitions.py grades it as the engine did."""
+    from analysis.export_run import export
+    from step1 import ambitions as report
+    api, created, agents, run_dir = played
+    export(api, created["game_id"], created["observer_key"], run_dir)
+    report.main(run_dir)
+    text = (run_dir / "step1_report.md").read_text()
+    engine_grades = {a["seat"]: a["grades"][0]["grade"] for a in get(api, created, "/ambitions")}
+    for power, grade in engine_grades.items():
+        assert f"| {power} | {grade} (" in text, power
+    g = json.loads((run_dir / "game" / "lmvsgame.json").read_text())
+    played_phases = api.get(f"/v1/games/{created['game_id']}/phases", headers={"Authorization": f"Bearer {created['observer_key']}"}).json()
+    assert [p["name"] for p in g["phases"]] == played_phases and played_phases[-1] == "S1902M"
+    assert sum(len(p["messages"]) for p in g["phases"]) > 0
+    assert (run_dir / "usage.jsonl").exists() and (run_dir / "game" / "llm_responses.csv").read_text().count("order_generation") >= 7

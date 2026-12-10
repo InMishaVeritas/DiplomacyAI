@@ -1,0 +1,32 @@
+{
+  "game_id": "96dc9c57dfe5",
+  "api": "http://127.0.0.1:8400",
+  "seats": [
+    "AUSTRIA",
+    "ENGLAND",
+    "FRANCE",
+    "GERMANY",
+    "ITALY",
+    "RUSSIA",
+    "TURKEY"
+  ],
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "featherless/fp8",
+  "budget": 2.5,
+  "max_tokens": 4000,
+  "reasoning": false,
+  "code_commit": "c7c57da2625eb8072040ca29c5c4f656afc178ec",
+  "code_dirty": true,
+  "exported_from": "http://127.0.0.1:8400",
+  "status": "finished",
+  "rules": {
+    "max_year": 1906,
+    "negotiation_rounds": 2,
+    "deadlines": {
+      "negotiation_round": 0,
+      "orders": 0
+    },
+    "victory_centres": 18
+  },
+  "layout": "harness (analysis/export_run.py)"
+}

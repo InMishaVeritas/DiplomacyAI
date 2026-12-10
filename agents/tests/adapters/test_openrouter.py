@@ -101,3 +101,15 @@ def test_budget_cap_stops_before_and_after_a_call():
     with pytest.raises(BudgetExceeded):
         llm.chat([], [])
     assert len(seen) == 1
+
+
+def test_out_of_credit_is_retried_then_stops_the_run():
+    """Found in the step 5 run: 402s became ordinary failures, so a game played on with every seat defaulted."""
+    from agents.domain.budget import OutOfCredit
+    no_credit = (402, {"error": {"message": "This request would exceed your available credits", "code": 402}})
+    llm, seen, _, sleeps = make([no_credit, (200, OK)])
+    assert llm.chat([], []).text == "Hello" and sleeps == [1.0]          # in-flight limit: settles, retried
+    llm, seen, _, _ = make([no_credit] * 3, retries=2)
+    with pytest.raises(OutOfCredit):
+        llm.chat([], [])
+    assert issubclass(OutOfCredit, BudgetExceeded)                        # the runner stops every seat for it

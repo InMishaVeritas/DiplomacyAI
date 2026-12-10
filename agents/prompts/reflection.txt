@@ -1,7 +1,13 @@
 # What happened in {phase}
 {result}
 
-# Your diary
+# Your goals, your view of the others, and your diary
 {diary}
 
-Write a short diary entry, at most 120 words: what happened, who kept or broke their word judging by what they did, and how this changes your plans. Answer with the entry only.
+Write a short diary entry, at most 120 words: what happened, who kept or broke their word judging by what they did, and how this changes your plans.
+
+Then restate your current goals and how you regard each other ruler, exactly in this form:
+
+GOALS:
+- (two to four concrete goals for the coming phases)
+RELATIONSHIPS: AUSTRIA=Ally, FRANCE=Neutral, ...   (each other ruler: Enemy, Unfriendly, Neutral, Friendly or Ally)

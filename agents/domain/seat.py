@@ -9,6 +9,7 @@ from typing import Callable
 
 from agents.domain.errors import ApiError, LlmUnavailable
 from agents.domain.memory import Diary, Entry
+from agents.domain.stance import Stance, parse_reflection
 from agents.domain.toolloop import Llm, Tool, ToolFailed, run_tools
 
 NUDGE = ("You have not submitted any orders yet, so your units would stay idle. "
@@ -37,6 +38,7 @@ class SeatAgent:
                  log: Callable[[dict], None] = lambda _: None):
         self.api, self.llm, self.prompts, self.settings = api, llm, prompts, settings
         self.diary = diary or Diary()
+        self.stance = Stance()
         self.log = log
         self.done: tuple | None = None
         self.reflected: str | None = None
@@ -99,10 +101,12 @@ class SeatAgent:
     def _reflect(self, view: dict) -> None:
         phase = view["last_result"]
         result = self.api.result(phase)
-        user = self.prompts.reflection.format(phase=phase, result=json.dumps(result, indent=1), diary=self.diary.render() or "(empty)")
+        user = self.prompts.reflection.format(phase=phase, result=json.dumps(result, indent=1), diary=self._memory())
         out = self._run(view, "reflection", user, [])
-        if out.text.strip():
-            self._remember(phase, "reflection", out.text)
+        entry, self.stance = parse_reflection(out.text, self.stance)
+        self.log({"phase": phase, "duty": "stance", **self.stance.to_dict()})
+        if entry:
+            self._remember(phase, "reflection", entry)
 
     # --- tools offered to the model ----------------------------------------------------
     def _order_tools(self) -> list[Tool]:
@@ -147,8 +151,11 @@ class SeatAgent:
 
     def _context(self, view: dict) -> dict:
         stored = self.api.orders()["orders"]
-        return {"situation": situation(view), "diary": self.diary.render() or "(empty)", "letters": self._new_letters(view["seat"]),
+        return {"situation": situation(view), "diary": self._memory(), "letters": self._new_letters(view["seat"]),
                 "orders": ", ".join(stored) if stored else "none"}
+
+    def _memory(self) -> str:
+        return self.stance.render() + "\n\n" + (self.diary.render() or "(no diary entries yet)")
 
     def _new_letters(self, seat: str) -> str:
         answer = self.api.messages(after=self.letters_cursor)

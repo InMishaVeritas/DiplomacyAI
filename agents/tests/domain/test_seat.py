@@ -158,3 +158,15 @@ def test_tool_errors_reach_the_model():
     agent(api, llm).step()
     checked = [m for m in llm.calls[1]["messages"] if m["role"] == "tool"][-1]["content"]
     assert '"valid": false' in checked
+
+
+def test_reflection_updates_the_stance_shown_in_later_prompts():
+    api = FakeGameApi()
+    api.next_stage("F1901M", "negotiation", 1)
+    api.last_result = "S1901M"
+    api.results["S1901M"] = {"phase": "S1901M", "orders": {}, "centres_after": {}}
+    llm = ScriptedLlm([Reply(text="Vienna kept faith.\nGOALS:\n- Take Tunis\nRELATIONSHIPS: AUSTRIA=Ally"), Reply(text="ok")])
+    a = agent(api, llm)
+    a.step()
+    assert a.stance.goals == ["Take Tunis"] and a.diary.entries[0].text == "Vienna kept faith."
+    assert "Take Tunis" in llm.calls[1]["messages"][1]["content"] and "AUSTRIA Ally" in llm.calls[1]["messages"][1]["content"]

@@ -6,6 +6,7 @@ Outputs (per-seat transcripts, one line per model call with its cost) go to runs
 import argparse
 import json
 import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -29,6 +30,12 @@ def _openrouter_key() -> str:
     sys.exit("Set OPENROUTER_API_KEY")
 
 
+def _code_version() -> dict:
+    root = Path(__file__).resolve().parents[1]
+    git = lambda *args: subprocess.run(["git", *args], cwd=root, capture_output=True, text=True).stdout.strip()
+    return {"code_commit": git("rev-parse", "HEAD"), "code_dirty": bool(git("status", "--porcelain"))}
+
+
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--game", type=Path, required=True, help="keys file written by scenarios.new_game")
@@ -49,7 +56,7 @@ def main(argv=None) -> None:
     out.mkdir(parents=True, exist_ok=True)
     (out / "run.json").write_text(json.dumps({"game_id": game["game_id"], "api": game["api"], "seats": sorted(keys),
                                               "model": a.model, "provider": a.provider, "budget": a.budget,
-                                              "max_tokens": a.max_tokens, "reasoning": not a.no_reasoning}, indent=1))
+                                              "max_tokens": a.max_tokens, "reasoning": not a.no_reasoning, **_code_version()}, indent=1))
     meter = CostMeter(a.budget)
     llm_for = openrouter_factory(_openrouter_key(), a.model, a.provider or None, meter, out, max_tokens=a.max_tokens,
                                  reasoning=False if a.no_reasoning else None)

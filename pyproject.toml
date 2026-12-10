@@ -8,6 +8,6 @@ dependencies = ["diplomacy==1.2.0", "fastapi==0.166.0", "uvicorn", "httpx==0.29.
 dev = ["pytest", "jsonschema"]
 
 [tool.pytest.ini_options]
-testpaths = ["engine/tests", "api/tests", "tests"]
+testpaths = ["engine/tests", "api/tests", "agents/tests", "tests"]
 addopts = "-q"
 filterwarnings = ["ignore::DeprecationWarning:diplomacy.*", "ignore:Using `httpx` with `starlette.testclient`"]

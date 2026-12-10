@@ -1,0 +1,1 @@
+RUN_DIR=runs/20261210_141623_step5_g2 cost=$0.1001 time=330s outcome={'AUSTRIA': 'finished', 'ENGLAND': 'finished', 'GERMANY': 'finished', 'TURKEY': 'finished', 'FRANCE': 'finished', 'RUSSIA': 'finished', 'ITALY': 'finished'}

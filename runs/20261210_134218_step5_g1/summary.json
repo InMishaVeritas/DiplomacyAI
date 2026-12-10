@@ -1,0 +1,41 @@
+{
+ "outcome": {
+  "FRANCE": "finished",
+  "RUSSIA": "finished",
+  "TURKEY": "finished",
+  "AUSTRIA": "finished",
+  "ENGLAND": "finished",
+  "ITALY": "finished",
+  "GERMANY": "finished"
+ },
+ "spent_usd": 1.7279,
+ "seconds": 1938,
+ "failures": {
+  "AUSTRIA": [
+   "F1906M negotiation: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y",
+   "F1906M negotiation: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y",
+   "F1906M orders: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y"
+  ],
+  "ENGLAND": [
+   "F1906M negotiation: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y",
+   "F1906M orders: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y"
+  ],
+  "FRANCE": [
+   "F1906M negotiation: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y",
+   "F1906M negotiation: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y"
+  ],
+  "GERMANY": [
+   "F1906M negotiation: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y"
+  ],
+  "ITALY": [
+   "F1906M negotiation: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y"
+  ],
+  "RUSSIA": [
+   "F1906M negotiation: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y",
+   "F1906M orders: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y"
+  ],
+  "TURKEY": [
+   "F1906M orders: deepseek/deepseek-v3.2: HTTP 402: {'message': 'This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.', 'code': 402, 'metadata': {'reason': 'in_flight_budget_exhausted', 'limit_source': 'openrouter_in_flight_budget', 'remedy_hint': 'Retry after y"
+  ]
+ }
+}

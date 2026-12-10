@@ -1,0 +1,10 @@
+== g1 start 13:42:18
+RUN_DIR=runs/20261210_134218_step5_g1 cost=$1.7279 time=1938s outcome={'FRANCE': 'finished', 'RUSSIA': 'finished', 'TURKEY': 'finished', 'AUSTRIA': 'finished', 'ENGLAND': 'finished', 'ITALY': 'finished', 'GERMANY': 'finished'}
+runs/20261210_134218_step5_g1
+== g2 start 14:16:22
+RUN_DIR=runs/20261210_141623_step5_g2 cost=$0.1001 time=330s outcome={'AUSTRIA': 'finished', 'ENGLAND': 'finished', 'GERMANY': 'finished', 'TURKEY': 'finished', 'FRANCE': 'finished', 'RUSSIA': 'finished', 'ITALY': 'finished'}
+tar: runs/20261210_141623_step5_g2/code_changes.tgz: file changed as we read it
+runs/20261210_141623_step5_g2
+Terminated
+analysis failed: runs/20261210_141623_step5_g2
+== all done 14:22:20

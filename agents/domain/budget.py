@@ -20,3 +20,7 @@ class CostMeter:
     def check(self) -> None:
         if self.cap is not None and self.spent > self.cap:
             raise BudgetExceeded(f"Spent ${self.spent:.3f}, cap ${self.cap:.2f}")
+
+
+class OutOfCredit(BudgetExceeded):
+    """The model provider refuses calls for lack of credit: the run must stop, not play on without a model."""

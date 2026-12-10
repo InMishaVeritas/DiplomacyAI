@@ -116,3 +116,14 @@ def test_the_agent_layer_and_scenarios_are_api_clients_only():
         for p in sources(folder, tests=True):
             bad = [m for m in imports(p) if m.split(".")[0] in ("api", "engine")]
             assert bad == [], f"{p.relative_to(ROOT)} imports {bad}"
+
+
+def test_every_test_folder_runs_by_default():
+    """agents/tests once sat outside testpaths, so a plain `pytest` silently skipped 43 tests."""
+    import tomllib
+    paths = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["pytest"]["ini_options"]["testpaths"]
+    covered = [ROOT / p for p in paths]
+    for folder in ("engine", "api", "agents", "scenarios", "analysis"):
+        for d in (ROOT / folder).rglob("tests") if (ROOT / folder).exists() else []:
+            if d.is_dir():
+                assert any(d == c or c in d.parents for c in covered), f"{d.relative_to(ROOT)} is not in testpaths"

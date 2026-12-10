@@ -8,7 +8,7 @@ from typing import Callable
 
 import httpx
 
-from agents.domain.budget import CostMeter
+from agents.domain.budget import CostMeter, OutOfCredit
 from agents.domain.errors import LlmUnavailable
 from agents.domain.toolloop import Reply, ToolCall
 
@@ -34,17 +34,19 @@ class OpenRouterLlm:
             body["reasoning"] = {"enabled": self.reasoning}
         if self.temperature is not None:
             body["temperature"] = self.temperature
-        last_error = ""
+        last_error, last_status = "", None
         for attempt in range(self.retries + 1):
             t0 = time.monotonic()
             reply, error, retry_after, retryable = self._attempt(body, t0)
             if reply is not None:
                 return reply
-            last_error = error
+            last_error, last_status = error, error.split(":")[0]
             if not retryable:
                 break
             if attempt < self.retries:
                 self.sleep(retry_after if retry_after is not None else min(2.0 ** attempt, self.max_backoff))
+        if last_status == "HTTP 402":
+            raise OutOfCredit(f"{self.model}: {last_error}")
         raise LlmUnavailable(f"{self.model}: {last_error}")
 
     def _attempt(self, body: dict, t0: float):
@@ -59,7 +61,7 @@ class OpenRouterLlm:
         except ValueError:
             data = {}
         if r.status_code != 200:
-            retryable = r.status_code == 429 or r.status_code >= 500
+            retryable = r.status_code in (402, 429) or r.status_code >= 500     # 402 may be in-flight credit
             error = f"HTTP {r.status_code}: {str(data.get('error', ''))[:300]}"
             self._log(t0, status=r.status_code, ok=False, error=error)
             return None, error, _retry_after(r), retryable
