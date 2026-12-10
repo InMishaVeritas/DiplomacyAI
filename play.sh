@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Play one seat of the Step 1 scenario in your browser against six court AIs (ADR-002, milestone 4).
+# Play one seat of the Step 1 scenario in your browser against six court AIs (ADR-002, milestones 4 and 5).
 #   ./play.sh [SEAT] [END_YEAR]      new game, e.g. ./play.sh ITALY 1906
 #   ./play.sh resume GAME_ID         carry on a game started here before (its state is kept in data/play/)
+#   MODEL=qwen2.5:7b ./play.sh ...   the local Ollama model that writes and reads the courts' letters
+#   MODEL=off ./play.sh ...          template letters, free text unread (no model)
 # Starts the engine (8401) and the API (8400, serving the page at /play/), runs the court AIs, and prints your
-# link. Ctrl-C stops everything. Data and keys go to data/play/ (git-ignored).
+# link. Ctrl-C stops everything. Data and keys go to data/play/ (git-ignored); model calls to <game>.llm.jsonl.
 set -eu
 cd "$(dirname "$0")"
+MODEL=${MODEL:-qwen2.5:14b}            # the benchmark's pick (docs/bench/voice-ear.md)
 PY=.venv/bin/python
 D=data/play
 API=http://127.0.0.1:8400
@@ -46,6 +49,7 @@ echo "You are $SEAT. Open: $LINK"
 echo "(the link holds your seat key: keep it to yourself)"
 echo "To carry on later: ./play.sh resume $(basename "$F" .json)"
 echo
-$PY -m court --game "$F" --human "$SEAT" >> "$D/court.log" 2>&1 &
+echo "Court letters: $MODEL (see $D/court.log)"
+$PY -m play --game "$F" --human "$SEAT" --model "$MODEL" >> "$D/court.log" 2>&1 &
 PIDS="$PIDS $!"
 wait

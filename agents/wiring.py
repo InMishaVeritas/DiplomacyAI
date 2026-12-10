@@ -6,8 +6,10 @@ from pathlib import Path
 import httpx
 
 from agents.adapters.http_api import HttpGameApi
+from agents.adapters.ollama import OllamaJsonModel
 from agents.adapters.openrouter import OpenRouterLlm
 from agents.domain.budget import CostMeter
+from agents.domain.language import Ear, Voice
 from agents.domain.seat import Prompts, SeatAgent, Settings
 
 PROMPTS_DIR = Path(__file__).resolve().parent / "prompts"
@@ -36,6 +38,16 @@ def make_agents(api_http: httpx.Client, game_id: str, seat_keys: dict[str, str],
     return {seat: SeatAgent(api=HttpGameApi(api_http, game_id, key), llm=llm_for(seat), prompts=prompts, settings=settings,
                             log=JsonlLog(out_dir / f"{seat.lower()}_transcript.jsonl"))
             for seat, key in seat_keys.items()}
+
+
+def ollama_language(model: str, base_url: str = "http://127.0.0.1:11434", log_path: Path | None = None,
+                    folder: Path = PROMPTS_DIR, **options) -> tuple[Voice, Ear]:
+    """The voice and the ear (ADR-002, milestone 5) on one local Ollama model, every call logged to log_path."""
+    http = httpx.Client(base_url=base_url)
+    log = JsonlLog(log_path) if log_path else (lambda _: None)
+    voice = Voice(OllamaJsonModel(http, model, log=log, label="voice", **options), (folder / "voice.txt").read_text())
+    ear = Ear(OllamaJsonModel(http, model, log=log, label="ear", **options), (folder / "ear.txt").read_text())
+    return voice, ear
 
 
 def openrouter_factory(api_key: str, model: str, provider: str | None, meter: CostMeter, out_dir: Path, **options):

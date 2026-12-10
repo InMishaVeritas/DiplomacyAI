@@ -3,10 +3,14 @@ import httpx
 
 from court.adapters.http_api import HttpGameApi
 from court.domain.personality import Personality
+from court.ports import Ear, Voice
 from court.seat import CourtSeat
 
 
-def make_courts(api_http: httpx.Client, game_id: str, seat_keys: dict[str, str], courts: dict[str, dict]) -> dict[str, CourtSeat]:
-    """courts[seat]: the ruler's numbers (personality fields, and `start` relations by seat)."""
-    return {seat: CourtSeat(HttpGameApi(api_http, game_id, key), Personality.from_dict(courts[seat]), courts[seat].get("start"))
+def make_courts(api_http: httpx.Client, game_id: str, seat_keys: dict[str, str], courts: dict[str, dict],
+                voice: Voice | None = None, ear: Ear | None = None) -> dict[str, CourtSeat]:
+    """courts[seat]: the ruler's numbers (personality fields, and `start` relations by seat). voice and ear: the
+    optional LLM language (milestone 5), built by a caller that knows the LLM layer; the court never imports it."""
+    return {seat: CourtSeat(HttpGameApi(api_http, game_id, key), Personality.from_dict(courts[seat]), courts[seat].get("start"),
+                            voice=voice, ear=ear)
             for seat, key in seat_keys.items()}

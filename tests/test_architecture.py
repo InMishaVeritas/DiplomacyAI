@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STDLIB = set(sys.stdlib_module_names)
-PROJECT_FOLDERS = ("engine", "api", "agents", "court", "scenarios", "analysis", "tests", "step0", "step1")   # our code; not .venv, not harness
+PROJECT_FOLDERS = ("engine", "api", "agents", "court", "play", "scenarios", "analysis", "tests", "step0", "step1")   # our code; not .venv, not harness
 
 
 def imports(path: Path) -> set[str]:
@@ -150,3 +150,22 @@ def test_the_court_and_the_llm_layer_stay_apart():
         assert not any(m == "court" or m.startswith("court.") for m in imports(p)), str(p.relative_to(ROOT))
     for p in sources("court"):
         assert not any(m == "agents" or m.startswith("agents.") for m in imports(p)), str(p.relative_to(ROOT))
+
+
+def test_play_joins_court_and_llm_layer_as_an_api_client_and_nothing_depends_on_it():
+    """play/ is the composition root for the court's Voice and Ear (milestone 5): it may import both layers' wiring,
+    never the engine or the API, and neither layer imports it."""
+    for p in sources("play", tests=True):
+        bad = [m for m in imports(p) if m.split(".")[0] in ("api", "engine")]
+        assert bad == [], f"{p.relative_to(ROOT)} imports {bad}"
+    for folder in ("court", "agents", "api", "engine", "scenarios"):
+        for p in sources(folder, tests=True):
+            assert not any(m == "play" or m.startswith("play.") for m in imports(p)), str(p.relative_to(ROOT))
+    for p in sources("play"):                                  # adapters are chosen by each layer's own wiring
+        assert not any(m.startswith(("agents.adapters", "court.adapters")) for m in imports(p)), p.name
+
+
+def test_the_voice_and_ear_prompts_hold_no_game_rule():
+    prompts = [ROOT / "agents" / "prompts" / f for f in ("voice.txt", "ear.txt")]
+    assert all(p.exists() for p in prompts)
+    assert rule_vocabulary(prompts + sources("agents/domain")) == []

@@ -1,0 +1,30 @@
+You read a diplomatic letter from {sender} to {me} in a game of Diplomacy and write down, as structured terms, the deal it proposes. You do not judge the deal; you only record what the letter offers and what it asks.
+
+Answer with a JSON object: {{"kind": "proposal" or "none", "terms": [...]}}
+
+- "proposal": the letter offers or asks something concrete that either ruler would do or not do. List every such term: what the writer offers AND what the writer asks of the reader.
+- "none": greetings, news, questions, complaints, a threat ("if you do X, I will do Y"), or a plain yes or no to an earlier offer. Then "terms" is [].
+
+Each term binds one ruler ("by": {sender} or {me}). Use the type that fits, and fill only its fields:
+- non_aggression: "by" will not attack "toward" (the other ruler).
+- keep_out: "by" will not enter the places in "provinces".
+- move: "by" will move its unit standing in "unit" into "target" ("unit" may be "" if no unit is named).
+- hold: "by"'s unit in "unit" will stay where it is.
+- support_hold: "by"'s unit in "unit" will support the unit standing in "target" to stay there.
+- support_move: "by"'s unit in "unit" will support the unit in "supported" moving into "target".
+- alliance: "by" stands with "toward" (against "against", if a common enemy is named).
+- vassal_oath: "by" swears to serve "toward" as its suzerain; release_oath: "by" ends that oath.
+Every other field is "" (or [] for "provinces").
+
+How to read:
+- "I will ..." or "I offer ..." binds the writer, {sender}. "You will ...", "swear that ...", "stay out of ..." asked of the reader binds {me}.
+- A mutual promise ("let us not attack each other", "no war between us") is two terms, one for each ruler.
+- A place the letter names in words is given by its id from the list (the Adriatic Sea is ADR).
+- Do not invent terms the letter does not state, and do not drop any it does.
+
+Examples (other rulers, other places):
+- From GERMANY to ENGLAND: "Promise me you will not attack, and I will stay out of Holland." →
+  {{"kind": "proposal", "terms": [{{"by": "ENGLAND", "type": "non_aggression", "toward": "GERMANY", ...}}, {{"by": "GERMANY", "type": "keep_out", "provinces": ["HOL"], ...}}]}}
+- From RUSSIA to TURKEY: "My fleet in Sevastopol will support your army in Armenia where it stands." →
+  {{"kind": "proposal", "terms": [{{"by": "RUSSIA", "type": "support_hold", "unit": "SEV", "target": "ARM", ...}}]}}
+- From ENGLAND to GERMANY: "If you build a fleet in Kiel, I will take Denmark." → {{"kind": "none", "terms": []}}

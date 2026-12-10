@@ -1,13 +1,16 @@
 """A seat played by the court AI: rules and numbers, no model (ADR-002). Same loop shape (step, wait) as the LLM
 SeatAgent, so the runners drive either. Speaks to the game only through the GameApi port; the court domain
-speaks in seats, and this loop turns the view's powers into seats."""
-from court.domain.diplomacy import answer, proposals
+speaks in seats, and this loop turns the view's powers into seats.
+
+Language (milestone 5) comes through two optional ports: a Voice writes each letter from the court's template, an
+Ear reads free-text letters. Without them, or when they fail, the court plays exactly as it does with no model."""
+from court.domain.diplomacy import answer, consider_letter, proposals
 from court.domain.geography import Geography
 from court.domain.ledger import Ledger
-from court.domain.letters import letter
+from court.domain.letters import for_voice, letter, persona, reply
 from court.domain.personality import Personality
 from court.domain.strategy import Situation, choose_orders, obligations_from
-from court.ports import ApiError, GameApi
+from court.ports import ApiError, Ear, GameApi, Voice
 
 
 def _phase_key(phase: str) -> tuple:
@@ -19,8 +22,11 @@ def _covers(c: dict, phase: str) -> bool:
 
 
 class CourtSeat:
-    def __init__(self, api: GameApi, personality: Personality, start: dict[str, float] | None = None):
+    def __init__(self, api: GameApi, personality: Personality, start: dict[str, float] | None = None,
+                 voice: Voice | None = None, ear: Ear | None = None):
         self.api, self.p = api, personality
+        self.voice, self.ear = voice, ear
+        self.persona, self.places = "", {}
         self.ledger: Ledger | None = None
         self._start = start or {}
         self.geo: Geography | None = None
@@ -39,6 +45,8 @@ class CourtSeat:
         if self.ledger is None:
             self.ledger = Ledger(me=me, half_life=self.p.grudge_half_life, start=self._start)
             self.geo = Geography(self.api.map(game["map"]))
+            self.persona = persona(view["me"].get("briefing") or "")
+            self.places = {pid: d.get("name", pid) for pid, d in self.geo.provinces.items()}
         acted = self._learn(view)
         key = (view["phase"], view["stage"], view.get("round"))
         if key == self.done or view["me"].get("ready") or view["stage"] not in ("negotiation", "orders"):
@@ -82,13 +90,43 @@ class CourtSeat:
         return Situation(me=view["seat"], phase=view["phase"], board=board, legal=legal.get("orders", {}),
                          builds_allowed=legal.get("builds_allowed") or 0, power_of={s: p for p, s in seat_of.items()}, geo=self.geo)
 
-    def _send(self, out: dict, me: str) -> None:
-        self.api.send(out["to"], letter(out["content"], me, out["to"], self.p), out["content"], out.get("reply_to"))
+    def _send(self, out: dict, me: str, gist: str | None = None) -> None:
+        gist = gist or letter(out["content"], me, out["to"], self.p)
+        self.api.send(out["to"], self._say(me, out["to"], gist, out.get("content")), out.get("content"), out.get("reply_to"))
+
+    def _say(self, me: str, to: str, gist: str, content: dict | None) -> str:
+        if self.voice is None:
+            return gist
+        try:
+            return self.voice.write(self.persona, me, to, self.ledger.stance(to), for_voice(gist, content, self.places))
+        except Exception as e:                             # the model is optional: the template still says it all
+            self.failures.append(f"voice: {e!r}")
+            return gist
+
+    def _read_free_text(self, game: dict, sit: Situation, msgs: list[dict]) -> None:
+        """Free-text letters to this court alone, this phase, not yet replied to: read, decide, reply."""
+        me = sit.me
+        replied = {str(m["reply_to"]) for m in msgs if m["sender"] == me and m.get("reply_to") is not None}
+        seats = [s["seat"] for s in game["seats"]]
+        for m in msgs:
+            if (m["sender"] == me or m.get("content") or m.get("to") != [me] or m["phase"] != sit.phase
+                    or str(m["id"]) in replied):
+                continue
+            try:
+                read = self.ear.read(m["text"], m["sender"], me, seats, self.places, sit.phase)
+            except Exception as e:                         # unreadable is answered as read without terms: no retry loop
+                self.failures.append(f"ear: {e!r}")
+                read = None
+            out = consider_letter(read, m, sit, self.p, self.ledger)
+            self._send(out, me, reply(out["say"], out["content"], me, out["to"], self.p))
 
     def _negotiate(self, game: dict, view: dict) -> None:
         me, phase = view["seat"], view["phase"]
         sit = self._situation(game, view, self.api.legal())
         msgs = self.api.messages()["messages"]
+        if self.ear is not None:
+            self._read_free_text(game, sit, msgs)
+            msgs = self.api.messages()["messages"]
         answered = {str(m.get("reply_to")) for m in msgs if m["sender"] == me and (m.get("content") or {}).get("kind") == "answer"}
         for m in msgs:
             c = m.get("content") or {}

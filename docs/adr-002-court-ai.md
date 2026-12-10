@@ -1,6 +1,6 @@
 # ADR-002: Deterministic court AI; the LLM as posture, voice and ear
 
-Status: accepted · 2026-12-10 · milestones 1 (contract) and 2 (engine) done · replaces the LLM-plays-everything agent of ADR-001 step 4
+Status: accepted · 2026-12-10 · milestones 1–5 done (contract, engine, court AI, human client, voice and ear) · replaces the LLM-plays-everything agent of ADR-001 step 4
 
 ## Context
 
@@ -106,8 +106,8 @@ The other six seats are court AIs. The aim is a game you can sit down and play.
 ## Open questions
 
 - The personality scale: which numbers, in what ranges, and how each maps to a decision. To settle with the first court AI tests.
-- Client technology: plain HTML and JavaScript to start (no build step), served by its own small static server, with CORS on the API.
-- How a human's free-text promise that the ear misreads gets corrected. The client could show the parsed structure for confirmation before sending.
+- Client technology: plain HTML and JavaScript (no build step). Settled in milestone 4: the API serves the page at `/play/`, so no CORS.
+- How a human's free-text promise that the ear misreads gets corrected. Settled in milestone 5: the court that agrees restates the terms as its own structured proposal, and only the human's Accept makes them bind. A misreading is seen, and refused, before it binds.
 
 ## Progress
 
@@ -159,3 +159,40 @@ The other six seats are court AIs. The aim is a game you can sit down and play.
     The briefing's Markdown is rendered as elements, never as HTML. Engine tests check that every province has a shape and a unit spot (coasts too), that every centre has a spot, and that shapes and spots share one space.
   - **Launcher:** `./play.sh resume GAME_ID` carries on a game; it refuses to start when the ports are already in use.
   - **Browser test (2026-12-10):** played by hand in a real browser; it works.
+- **Milestone 5 (2026-12-10): voice and ear on a local model.**
+  - **Placement:**
+    - `agents/domain/language.py` holds `Voice` (gist → letter) and `Ear` (free text → proposal terms, or none), behind a `JsonModel` port.
+    - `agents/adapters/ollama.py` implements the port with Ollama's native `/api/chat`: JSON schema in `format`, thinking off, seed 7, temperature 0. The native API is used rather than the OpenAI-compatible one (decision 7) because it takes the schema, the seed and `think: false`.
+    - The court has `Voice` and `Ear` ports (`court/ports.py`) and never imports the LLM layer.
+    - A new top-level package, `play/`, is the only code that joins the two layers. Architecture tests enforce this: `play` is an API client, nothing imports it, and each layer's own wiring picks its adapters.
+  - **Voice:**
+    - The court decides; the voice only rewrites the court's template (the gist) in character. Its input is the gist, the names of the places it uses, the ruler's standing toward the recipient, and a persona.
+    - The persona is the briefing's character, interests and oaths sections. The secret ambition is never passed.
+    - Answers carry an explicit "accepts/refuses the proposal they sent, and offers nothing new", because a bare "No." let the model invent a claim.
+    - Placeholder and closing lines are stripped.
+    - When the model fails, the template is sent: the game plays the same with the model off.
+  - **Ear:**
+    - The ear reads free-text letters sent to one court alone, in the current phase, with no reply yet. Each is read once, also across restarts.
+    - The schema is built per call: `by` is one of the two writers, places and seats come from this game. Fields a term type doesn't use are dropped.
+    - The court then checks the terms against its map (`well_formed`) and decides with its usual rules (`consider_letter`):
+      - agree: restate the terms as its own proposal, for the human to seal
+      - refuse: in words only
+      - nothing proposed: acknowledge
+  - **Benchmark** (`python -m play.bench`, report in `docs/bench/voice-ear.md`):
+    - Ear: 16 letters (including a flowery one, one with ids, one in French, a threat and plain chit-chat), scored by exact term sets.
+    - Voice: 6 court contents, each read back by the same model's ear (round trip).
+    - Results:
+      - qwen2.5:14b: ear 13/16, recall 84%, precision 100%; voice round trip 5/6; 6.3 s per read and 3.3 s per letter (median)
+      - qwen2.5:7b, llama3.1:8b and qwen3:8b: ear 7–9/16 with 67–74% precision
+    - qwen2.5:14b is the default in `./play.sh`. `MODEL=... ./play.sh` picks another, and `MODEL=off` uses no model. gemma3:12b needs a newer Ollama than the 0.23.2 installed and was not tested.
+  - **Tests:**
+    - the language domain against a scripted model
+    - the adapter against a mocked Ollama
+    - the court's letter handling
+    - end to end on the real stack with a scripted voice and ear: a free-text deal is restated, binds only once sealed, and is read once; chit-chat is acknowledged; the persona holds no ambition; a failing voice falls back to templates
+  - **Live smoke run** (real ports, qwen2.5:14b): Italy's free-text deal to Austria was restated with the right two terms in character, the seal made both commitments, and France acknowledged a chit-chat letter. 7 calls, no failure.
+  - **Open:**
+    - The ear's misses are dropped terms, never invented ones. Flowery letters lose their keep-outs, the French letter loses the reader's half, and a two-sided alliance comes back one-sided.
+    - Seven courts share one Ollama queue: the median call took 21 s in the live run. Fine for negotiation rounds, slow for many letters.
+    - A closing word ("Regards.") at the end of a line is not stripped.
+    - Free text sent to several seats, or to all, is not read.

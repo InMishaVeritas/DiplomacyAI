@@ -3,7 +3,7 @@ import json
 
 import pytest
 
-from court.domain.diplomacy import answer, proposals
+from court.domain.diplomacy import answer, consider_letter, proposals
 from court.domain.ledger import Ledger
 from court.domain.personality import Personality
 from court.domain.strategy import Situation
@@ -76,3 +76,39 @@ def test_a_promised_order_is_given_only_to_friends(sit):
         {"by": "ITALY", "type": "hold", "unit": "VEN"}]}}
     assert answer(offer, sit, Personality(), ledger())["content"]["answer"] == "refuse"
     assert answer(offer, sit, Personality(), ledger(FRANCE=0.2))["content"]["answer"] == "accept"
+
+
+# --- milestone 5: a free-text letter, as the ear read it ----------------------------------------------------------
+
+LETTER = {"id": 12, "sender": "FRANCE", "phase": "S1901M", "to": ["ITALY"], "text": "Stay out of Piedmont and I leave you be."}
+
+
+def read_as(*terms):
+    return {"kind": "proposal", "phase": "S1901M", "terms": list(terms)}
+
+
+def test_agreeing_to_a_free_text_proposal_is_restating_it_for_the_writer_to_seal(sit):
+    read = read_as({"by": "ITALY", "type": "keep_out", "provinces": ["PIE"]}, {"by": "FRANCE", "type": "non_aggression", "toward": "ITALY"})
+    out = consider_letter(read, LETTER, sit, Personality(), ledger())
+    assert out["to"] == "FRANCE" and out["reply_to"] == 12 and out["say"] == "restate"
+    assert out["content"] == {"kind": "proposal", "phase": "S1901M", "terms": read["terms"]}
+
+
+def test_a_free_text_proposal_from_an_enemy_is_refused_in_words_only(sit):
+    read = read_as({"by": "FRANCE", "type": "non_aggression", "toward": "ITALY"})
+    out = consider_letter(read, LETTER, sit, Personality(), ledger(FRANCE=-0.6))
+    assert out == {"to": "FRANCE", "reply_to": 12, "content": None, "say": "refuse"}
+
+
+def test_a_letter_that_proposes_nothing_is_acknowledged(sit):
+    assert consider_letter(None, LETTER, sit, Personality(), ledger())["say"] == "acknowledge"
+
+
+def test_terms_the_court_cannot_check_are_dropped_before_it_decides(sit):
+    read = read_as({"by": "GERMANY", "type": "hold", "unit": "KIE"},               # a third seat cannot be bound here
+                   {"by": "ITALY", "type": "keep_out", "provinces": ["XXX"]},      # no such place
+                   {"by": "ITALY", "type": "move", "unit": "VEN"},                 # a move with nowhere to go
+                   {"by": "FRANCE", "type": "non_aggression"})                     # the partner is the other writer
+    out = consider_letter(read, LETTER, sit, Personality(), ledger())
+    assert out["content"]["terms"] == [{"by": "FRANCE", "type": "non_aggression", "toward": "ITALY"}]
+    assert consider_letter(read_as({"by": "GERMANY", "type": "hold"}), LETTER, sit, Personality(), ledger())["say"] == "acknowledge"

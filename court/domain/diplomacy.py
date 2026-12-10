@@ -62,3 +62,54 @@ def answer(proposal: dict, sit: Situation, p: Personality, ledger: Ledger) -> di
     if accept and _honest(p) and proposal.get("phase", sit.phase) == sit.phase:
         accept = not (_planned_dests(sit, p, ledger) & obligations_from(mine, sit).forbidden)
     return {"to": sender, "reply_to": proposal["id"], "content": {"kind": "answer", "answer": "accept" if accept else "refuse"}}
+
+
+# --- free text (ADR-002, milestone 5) --------------------------------------------------------------------------------
+
+def consider_letter(read: dict | None, letter: dict, sit: Situation, p: Personality, ledger: Ledger) -> dict:
+    """A letter without content, as the ear read it → the court's reply ("say": restate, refuse or acknowledge).
+
+    Free text binds no one: the API makes commitments only from structured proposals. So agreeing means restating
+    the terms as the court's own proposal, which the writer seals with Accept. A misreading is seen before it binds."""
+    sender = letter["sender"]
+    terms = well_formed((read or {}).get("terms") or [], sender, sit)
+    out = {"to": sender, "reply_to": letter["id"]}
+    if not terms:
+        return out | {"content": None, "say": "acknowledge"}
+    content = {"kind": "proposal", "phase": sit.phase, "terms": terms}
+    decided = answer({"id": letter["id"], "sender": sender, "phase": sit.phase, "content": content}, sit, p, ledger)
+    if decided["content"]["answer"] == "accept":
+        return out | {"content": content, "say": "restate"}
+    return out | {"content": None, "say": "refuse"}
+
+
+_NEEDS = {"move": ("target",), "support_move": ("target", "supported"), "support_hold": ("target",)}
+_PARTNERED = {"non_aggression", "alliance", "vassal_oath", "release_oath"}
+
+
+def well_formed(terms: list, sender: str, sit: Situation) -> list[dict]:
+    """The terms a two-party deal between `sender` and this court can hold, on this map; the rest dropped."""
+    seats, places = set(sit.power_of) | set(sit.board), sit.geo.provinces
+    out = []
+    for t in terms:
+        if not isinstance(t, dict) or t.get("by") not in (sender, sit.me):
+            continue
+        other = sit.me if t["by"] == sender else sender
+        t = dict(t)
+        if any(t.get(f) is not None and t[f][:3] not in places for f in ("unit", "target", "supported")):
+            continue
+        if any(not t.get(f) for f in _NEEDS.get(t.get("type"), ())):
+            continue
+        if t.get("type") == "keep_out":
+            t["provinces"] = [x for x in t.get("provinces") or [] if x[:3] in places]
+            if not t["provinces"]:
+                continue
+        if t.get("type") in _PARTNERED and t.get("toward") not in seats:
+            t["toward"] = other
+        if t.get("type") == "non_aggression":
+            t["toward"] = other
+        if t.get("against") is not None and t["against"] not in seats:
+            del t["against"]
+        if t not in out:
+            out.append(t)
+    return out

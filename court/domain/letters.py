@@ -40,3 +40,43 @@ def letter(content: dict, me: str, to: str, p: Personality) -> str:
     if kind == "threat":
         return f"{greet} Should you act so, " + "; ".join(_term(t, me) for t in content["then"]) + "."
     return greet
+
+
+def reply(say: str, content: dict | None, me: str, to: str, p: Personality) -> str:
+    """The court's answer to a free-text letter (milestone 5): the terms it restates for sealing, a refusal, or a nod."""
+    blunt = p.aggression >= 0.6
+    greet = f"{to.title()}," if blunt else f"To the court of {to.title()}, greetings."
+    if say == "restate":
+        body = "; ".join(_term(t, me) for t in content["terms"])
+        return (f"{greet} If I read you rightly, you propose, for {content.get('phase', 'this season')}: {body}. "
+                f"{'So be it: seal it.' if blunt else 'We agree: seal these terms and they bind us both.'}")
+    if say == "refuse":
+        return f"{greet} {'No. We decline.' if blunt else 'We have read your proposal, and must decline it.'}"
+    return f"{greet} {'Noted.' if blunt else ''} We have read your letter.".replace("  ", " ")
+
+
+def for_voice(gist: str, content: dict | None, places: dict[str, str]) -> str:
+    """The gist with the names of the places its terms use, so the voice can name them in full."""
+    terms = (content or {}).get("terms", []) + (content or {}).get("if", []) + (content or {}).get("then", [])
+    ids = {x[:3] for t in terms for x in [t.get("unit"), t.get("target"), t.get("supported"), *(t.get("provinces") or [])] if x}
+    named = [f"{i} = {places[i]}" for i in sorted(ids) if i in places]
+    if (content or {}).get("kind") == "answer":                # a bare "No." leaves a model room to invent
+        verb = "accepts" if content["answer"] == "accept" else "refuses"
+        gist += f"\nThis letter {verb} the proposal they sent, and offers nothing new."
+    return gist + ("\nPlaces named: " + ", ".join(named) if named else "")
+
+
+_PERSONA_SECTIONS =("your character", "the interests of your state", "oaths in force")
+
+
+def persona(briefing: str) -> str:
+    """What the voice may know of its ruler: character, the state's interests, the oaths in force. Never the secret
+    ambition, the scoring or the rules (sections are the briefing's `# ` headings)."""
+    keep, out = False, []
+    for line in briefing.splitlines():
+        if line.startswith("# "):
+            heading = line[2:].strip().lower()
+            keep = heading.startswith(_PERSONA_SECTIONS) and "secret" not in heading
+        if keep:
+            out.append(line)
+    return "\n".join(out).strip()
