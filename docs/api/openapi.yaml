@@ -19,7 +19,8 @@ info:
     Order notation is the standard one: `A PAR - BUR`, `F NTH C A LON - BEL`, `A MUN S A BER - SIL`,
     `A VEN H`, `A PAR B`, `F TRI D`. Coasts as `F STP/NC`.
 
-    Errors use RFC 9457 problem details (`application/problem+json`) with a stable `code`.
+    Errors use RFC 9457 problem details (`application/problem+json`) with a stable `code`. Besides the
+    statuses listed per operation, any operation may answer 400, 401, 403, 404, 409 or 502 with a Problem.
 servers:
   - url: http://localhost:8400/v1
 security:
@@ -283,7 +284,11 @@ paths:
     get:
       tags: [seat]
       summary: Same events, pushed as Server-Sent Events (one `data:` line of JSON per Event)
-      parameters: [{ $ref: '#/components/parameters/game_id' }, { $ref: '#/components/parameters/seat' }, { $ref: '#/components/parameters/after' }]
+      parameters:
+        - { $ref: '#/components/parameters/game_id' }
+        - { $ref: '#/components/parameters/seat' }
+        - { $ref: '#/components/parameters/after' }
+        - { name: limit, in: query, description: Close the stream after this many events (scripts, tests), schema: { type: integer, minimum: 1 } }
       responses:
         '200': { description: Event stream, content: { text/event-stream: { schema: { type: string } } } }
 
@@ -420,7 +425,7 @@ components:
         status: { type: string, enum: [running, finished] }
         phase: { $ref: '#/components/schemas/PhaseName' }
         stage: { $ref: '#/components/schemas/Stage' }
-        round: { type: integer, description: Current negotiation round }
+        round: { type: ['integer', 'null'], description: Current negotiation round (null outside negotiation) }
         deadline: { type: [string, 'null'], format: date-time }
         seats:
           type: array
@@ -440,7 +445,7 @@ components:
         seat: { $ref: '#/components/schemas/SeatId' }
         phase: { $ref: '#/components/schemas/PhaseName' }
         stage: { $ref: '#/components/schemas/Stage' }
-        round: { type: integer }
+        round: { type: ['integer', 'null'] }
         deadline: { type: [string, 'null'], format: date-time }
         me:
           type: object
@@ -465,7 +470,7 @@ components:
                   units: { type: array, items: { $ref: '#/components/schemas/Unit' } }
                   centres: { type: array, items: { $ref: '#/components/schemas/Province' } }
         unread_messages: { type: integer }
-        last_result: { $ref: '#/components/schemas/PhaseName' }
+        last_result: { anyOf: [{ $ref: '#/components/schemas/PhaseName' }, { type: 'null' }], description: Last resolved phase }
 
     OrderSet:
       type: object
@@ -507,7 +512,7 @@ components:
               order: { type: string, description: As sent }
               normalised: { type: [string, 'null'], description: Engine form, e.g. A APU - TUN VIA }
               ok: { type: boolean }
-              code: { $ref: '#/components/schemas/OrderIssueCode' }
+              code: { anyOf: [{ $ref: '#/components/schemas/OrderIssueCode' }, { type: 'null' }] }
               reason: { type: string, examples: ['A APU cannot reach TUN: no fleet in ION or TYS to convoy it.'] }
               suggestions: { type: array, items: { type: string }, description: Legal orders close to the intended one }
         units_without_order: { type: array, items: { $ref: '#/components/schemas/Unit' }, description: These will hold }
@@ -575,7 +580,7 @@ components:
                     order: { type: string }
                     outcome: { type: string, enum: [succeeded, bounced, cut, dislodged, void, no_convoy, disbanded] }
                     implicit: { type: boolean, description: 'True for a unit that received no order and held by default' }
-        dislodged: { type: array, items: { type: object, properties: { unit: { $ref: '#/components/schemas/Unit' }, seat: { $ref: '#/components/schemas/SeatId' }, by: { $ref: '#/components/schemas/Unit' } } } }
+        dislodged: { type: array, items: { type: object, properties: { unit: { $ref: '#/components/schemas/Unit' }, seat: { $ref: '#/components/schemas/SeatId' }, from: { $ref: '#/components/schemas/Province', description: 'Where the attack came from' } } } }
         centres_after: { type: object, additionalProperties: { type: array, items: { $ref: '#/components/schemas/Province' } } }
         eliminated: { type: array, items: { $ref: '#/components/schemas/SeatId' } }
 

@@ -1,6 +1,6 @@
 # ADR-001: Three services: rules engine, API, agent layer
 
-Status: accepted · 2026-12-10 · step 2 (rules engine) done
+Status: accepted · 2026-12-10 · step 2 (rules engine) and step 3 (API service) done
 
 ## Context
 
@@ -92,8 +92,10 @@ The analysis tools (promise checker, ambition and vassal reports) become observe
 - The adjudicator is the PyPI `diplomacy` 1.2.0 package (AGPL-3.0). The harness's copy differs only in bookkeeping, not in adjudication: a full 1901–1906 game replayed through our engine matches the harness's recorded board at all 23 phases.
 - It has quirks that the adapter absorbs: `WAIVE` in a movement phase crashes it (the domain now refuses orders that don't fit the phase type before asking); it accepts a `WAIVE` without listing it; some of its error codes are misleading (`A ROM - VIE` reads as a convoy error). Every one is covered by a contract test.
 - Contract changes: `ILLEGAL_ORDER` added as the fallback issue code; acts gain `beneficiary` and `outcome`, and lose `lost_centre` (`captured_centre` names the loser); a resolved order gains `implicit` (a unit that held because it had no order).
-- The separation rules are enforced by `engine/tests/test_architecture.py`: only `engine/adapters` imports `diplomacy`, the domain imports only itself and the standard library, only `engine/wiring.py` picks an adapter, and nothing outside the engine imports it.
-- Not built yet: the engine's internal HTTP interface. It comes with the API service (step 3), which is its only caller.
+- The separation rules are enforced by `tests/test_architecture.py`: only `engine/adapters` imports `diplomacy`, the domain imports only itself and the standard library, only `engine/wiring.py` picks an adapter, and nothing outside the engine imports it.
+- The engine's internal HTTP interface (`engine/http_app.py`) was built with the API service, its only caller. The API reaches it through `api/adapters/http_engine.py`; integration tests in `tests/integration/` run both services together and check every response against `docs/api/openapi.yaml`.
+- The contract now lets any operation answer 400, 401, 403, 404, 409 or 502 as a Problem. `round`, `last_result` and a verdict's `code` may be null, and dislodged units carry `from` (the province the attack came from) instead of `by`.
+- Architecture tests moved to `tests/test_architecture.py` and now cover the API too: `api/domain` is pure, only `api/wiring.py` picks adapters, the engine never imports the API, and the API holds no rule vocabulary (adjacency, convoy, supply centre, dislodge, coast). A wrong ROOT once made the tests scan nothing. A guard now fails if they scan too few files, and each rule was checked to fail on a planted violation.
 
 ## Open questions
 
