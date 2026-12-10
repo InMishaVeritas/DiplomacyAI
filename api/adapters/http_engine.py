@@ -63,6 +63,9 @@ class HttpEngineClient:
     def describe_map(self, map_name):
         return self._call("GET", f"/maps/{map_name}").json()
 
+    def map_image(self, map_name):
+        return self._call("GET", f"/maps/{map_name}/image").json()
+
     def judge(self, game_id, phase, commitments):
         return self._call("POST", f"/games/{game_id}/judge", {"phase": phase, "commitments": commitments}).json()["verdicts"]
 

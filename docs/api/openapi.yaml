@@ -44,6 +44,15 @@ paths:
         '200': { description: The map, content: { application/json: { schema: { $ref: '#/components/schemas/Map' } } } }
         '404': { $ref: '#/components/responses/Problem' }
 
+  /maps/{map_id}/image:
+    get:
+      tags: [shared]
+      summary: The map's picture as data, for clients to draw (province shapes, unit and supply-centre spots, labels)
+      parameters: [{ $ref: '#/components/parameters/map_id' }]
+      responses:
+        '200': { description: The picture, content: { application/json: { schema: { $ref: '#/components/schemas/MapImage' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+
   /games:
     post:
       tags: [admin]
@@ -750,6 +759,36 @@ components:
         request: { description: Body as received }
         status: { type: integer }
         response: { description: Body as returned (truncated when large) }
+
+    MapImage:
+      description: Everything in one coordinate space, inside view_box. Drawing only; rules come from the Map and the engine.
+      type: object
+      required: [id, view_box, shapes, units, centres, labels]
+      properties:
+        id: { type: string }
+        view_box: { type: array, items: { type: number }, minItems: 4, maxItems: 4, description: 'x, y, width, height' }
+        shapes:
+          type: array
+          items:
+            type: object
+            required: [province, kind, d]
+            properties:
+              province: { anyOf: [{ $ref: '#/components/schemas/Province' }, { type: 'null' }], description: Null for decoration }
+              kind: { type: string, enum: [land, coast, sea, impassable] }
+              d: { type: string, description: SVG path data, absolute }
+        units:
+          type: object
+          description: Where a unit is drawn, by province or coast (STP/SC)
+          additionalProperties: { type: array, items: { type: number }, minItems: 2, maxItems: 2 }
+        centres:
+          type: object
+          additionalProperties: { type: array, items: { type: number }, minItems: 2, maxItems: 2 }
+        labels:
+          type: array
+          items:
+            type: object
+            required: [text, x, y]
+            properties: { text: { type: string }, x: { type: number }, y: { type: number }, small: { type: boolean } }
 
     Map:
       type: object

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiplomacyAI: your court</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 id="title">DiplomacyAI</h1>
+  <div id="clock"></div>
+  <button id="ready" disabled>Ready</button>
+  <span id="status" role="status"></span>
+</header>
+
+<form id="login" hidden>
+  <p>Open the link printed when the game was created, or enter its game id and your seat key.</p>
+  <label>Game <input id="login-game" required autocomplete="off"></label>
+  <label>Seat key <input id="login-key" type="password" required autocomplete="off"></label>
+  <button>Enter</button>
+</form>
+
+<main id="game" hidden>
+  <section id="map-col">
+    <div class="row map-bar">
+      <h2>Europe</h2>
+      <label><input type="radio" name="map-show" value="draft" checked> my orders</label>
+      <label><input type="radio" name="map-show" value="last"> last phase, everyone</label>
+      <span class="small" id="map-hint">Click one of your units, then where it should go (lit up); click it again to hold. Ready saves your orders.
+        A supply centre (dot) changes hands only when a unit is still on it after the autumn moves.</span>
+    </div>
+    <svg id="map" role="img" aria-label="Map of Europe: provinces, units and orders"></svg>
+    <div class="row small" id="map-legend"></div>
+  </section>
+
+  <section id="court">
+    <h2>Your court</h2>
+    <details open><summary>Briefing</summary><div id="briefing"></div></details>
+    <div id="ambition"></div>
+    <h3>Powers</h3>
+    <table id="board"><thead><tr><th>Power</th><th>Centres</th><th>Units</th></tr></thead><tbody></tbody></table>
+    <h3>Promises</h3>
+    <ul id="commitments" class="plain"></ul>
+  </section>
+
+  <section id="letters-col">
+    <h2>Letters</h2>
+    <label>Show <select id="letters-with"><option value="">all correspondents</option></select></label>
+    <ol id="letters" class="plain"></ol>
+    <form id="compose">
+      <h3>Write</h3>
+      <label>To <select id="compose-to"></select></label>
+      <textarea id="compose-text" rows="3" maxlength="4000" placeholder="Your letter"></textarea>
+      <fieldset>
+        <legend>Terms (optional): what each side promises</legend>
+        <ul id="terms" class="plain"></ul>
+        <div class="row">
+          <select id="term-by"></select>
+          <select id="term-type">
+            <option value="non_aggression">will not attack</option>
+            <option value="keep_out">will keep out of</option>
+            <option value="hold">will hold</option>
+            <option value="move">will move</option>
+            <option value="support_hold">will support in place</option>
+            <option value="support_move">will support a move into</option>
+            <option value="alliance">allies with</option>
+          </select>
+          <input id="term-unit" placeholder="unit at (VEN)" size="9">
+          <input id="term-target" placeholder="target (TRI)" size="9">
+          <input id="term-supported" placeholder="supported (TYR)" size="10">
+          <input id="term-provinces" placeholder="provinces (TRI, TYR)" size="16">
+          <button type="button" id="term-add">Add term</button>
+        </div>
+        <label>For <select id="compose-phase"><option value="">this phase</option></select></label>
+      </fieldset>
+      <button>Send</button>
+    </form>
+  </section>
+
+  <section id="orders-col">
+    <h2>Orders</h2>
+    <p id="builds"></p>
+    <div id="orders"></div>
+    <div class="row">
+      <button id="check" type="button">Check</button>
+      <button id="whatif" type="button">What if?</button>
+      <button id="submit" type="button" title="Ready also saves them">Save</button>
+    </div>
+    <div id="order-feedback"></div>
+    <h3>Last phase</h3>
+    <div id="last-result"></div>
+    <h3>Chronicle</h3>
+    <ol id="events" class="plain small"></ol>
+  </section>
+</main>
+<script src="map.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

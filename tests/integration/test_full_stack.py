@@ -141,6 +141,8 @@ def test_fork_and_map(api, game):
     assert replay.get(f"/games/{forked['game_id']}").json()["phase"] == "S1901M"
     m = replay.get("/maps/standard").json()
     assert len([p for p in m["provinces"] if p["supply_centre"]]) == 34
+    picture = replay.get("/maps/standard/image")
+    assert picture.status_code == 200 and len(picture.json()["centres"]) == 34
 
 
 def test_a_promise_made_accepted_broken_and_judged(game):

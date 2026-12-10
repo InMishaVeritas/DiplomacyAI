@@ -104,6 +104,9 @@ class FakeEngine:
     def describe_map(self, map_name):
         return {"id": map_name, "provinces": [], "powers": []}
 
+    def map_image(self, map_name):
+        return {"id": map_name, "view_box": [0, 0, 10, 10], "shapes": [], "units": {}, "centres": {}, "labels": []}
+
     # --- ADR-002 ----------------------------------------------------------------------
     def judge(self, gid, phase, commitments):
         """Verdict 'broken' when the term's type is listed in self.broken_types, otherwise 'kept'."""

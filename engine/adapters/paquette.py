@@ -3,6 +3,9 @@
 The only module that imports `diplomacy`. It translates that package's vocabulary (error numbers, unit
 strings with '*', lowercase locations) into the domain's, and never lets one of its exceptions escape.
 """
+import re
+import xml.etree.ElementTree as ET
+
 from diplomacy import Game
 from diplomacy.utils.export import from_saved_game_format, to_saved_game_format
 from diplomacy.utils import errors as E
@@ -162,6 +165,38 @@ class PaquetteAdjudicator:
         powers = [{"power": pw, "home_centres": sorted(m.homes.get(pw, []))} for pw in m.powers]
         return {"id": m.name, "provinces": provinces, "powers": powers}
 
+    def map_image(self) -> dict:
+        """The map's picture from the package's SVG, as data for clients: province shapes (absolute paths), where
+        units and supply centres are drawn, and labels, all in one coordinate space. Old names resolve to ids."""
+        m = self._game.map
+        root = ET.parse(m.svg_path).getroot()
+        kinds = {p["id"]: p["kind"] for p in self.describe_map()["provinces"]}
+        layer = root.find(f".//{{{_SVG}}}g[@id='MapLayer']")
+        dx, dy = _translation(layer.get("transform", ""))
+        shapes = []
+        for path in layer.iter(f"{{{_SVG}}}path"):
+            raw = (path.get("id") or "").lstrip("_").upper()
+            province = raw if raw in kinds else m.aliases.get(raw)
+            province = province if province in kinds else None
+            cls = path.get("class", "")
+            kind = "impassable" if cls == "impassable" else kinds[province] if province else ("sea" if cls == "water" else "land")
+            shapes.append({"province": province, "kind": kind, "d": _shift_path(path.get("d", ""), dx, dy)})
+        units = {}
+        for place in root.iter(f"{{{_JDIP}}}PROVINCE"):
+            name = place.get("name", "").upper().replace("-", "/")
+            unit = place.find(f"{{{_JDIP}}}UNIT")
+            if unit is not None and (name[:3] in kinds):
+                units[name] = [float(unit.get("x")), float(unit.get("y"))]
+        centres = {}
+        for use in root.find(f".//{{{_SVG}}}g[@id='SupplyCenterLayer']"):
+            p = use.get("id", "").removeprefix("sc_").upper()
+            if p in kinds:
+                centres[p] = [float(use.get("x")) + float(use.get("width", 0)) / 2, float(use.get("y")) + float(use.get("height", 0)) / 2]
+        labels = [{"text": tx.text.strip(), "x": float(tx.get("x")), "y": float(tx.get("y")), "small": tx.get("class") == "labeltext18"}
+                  for tx in root.find(f".//{{{_SVG}}}g[@id='BriefLabelLayer']").iter(f"{{{_SVG}}}text") if (tx.text or "").strip()]
+        x, y, w, h = (float(v) for v in root.get("viewBox").split())
+        return {"id": m.name, "view_box": [x, y, w, h], "shapes": shapes, "units": units, "centres": centres, "labels": labels}
+
     # --- test and scenario set-up -------------------------------------------
     def place_units(self, units_by_power: dict[str, list[str]]) -> None:
         for power, units in units_by_power.items():
@@ -200,3 +235,27 @@ def _translate(errors: list, order_text: str) -> Rejected:
             code, template = known
             return Rejected(code, template.format(**fields))
     return Rejected(IssueCode.ILLEGAL_ORDER, _FALLBACK_REASON.format(**fields))
+
+
+_SVG, _JDIP = "http://www.w3.org/2000/svg", "svg.dtd"
+
+
+def _translation(transform: str) -> tuple[float, float]:
+    found = re.match(r"\s*translate\(\s*(-?[\d.]+)[\s,]+(-?[\d.]+)\s*\)", transform)
+    return (float(found.group(1)), float(found.group(2))) if found else (0.0, 0.0)
+
+
+def _shift_path(d: str, dx: float, dy: float) -> str:
+    """Move a path made of absolute M, C and z commands (the only ones the package's maps use)."""
+    if set(re.findall(r"[A-Za-z]", d)) - {"M", "C", "z", "Z"}:
+        raise ValueError("unsupported path command in map image")
+    out, pending = [], []
+    for token in re.findall(r"[MCzZ]|-?[\d.]+", d):
+        if token.isalpha():
+            out.append(token)
+            continue
+        pending.append(float(token))
+        if len(pending) == 2:
+            out.append(f"{pending[0] + dx:g} {pending[1] + dy:g}")
+            pending = []
+    return " ".join(out)

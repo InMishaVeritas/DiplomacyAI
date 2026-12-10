@@ -38,6 +38,9 @@ class Adjudicator(Protocol):
     def describe_map(self) -> dict:
         """Provinces (kind, supply centre, coasts, army and fleet adjacencies) and powers' home centres."""
 
+    def map_image(self) -> dict:
+        """The map's picture as data for clients: province shapes, unit and centre spots, labels."""
+
 
 class AdjudicatorFactory(Protocol):
     def new_game(self, map_name: str) -> Adjudicator: ...

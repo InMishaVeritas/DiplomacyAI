@@ -368,6 +368,9 @@ class GameService:
     def describe_map(self, map_name: str) -> dict:
         return self._engine(lambda: self.engine.describe_map(map_name))
 
+    def map_image(self, map_name: str) -> dict:
+        return self._engine(lambda: self.engine.map_image(map_name))
+
     # --- the clock ------------------------------------------------------------------------------
     def _progress(self, game_id: str, force: bool = False) -> None:
         for _ in range(MAX_STEPS):

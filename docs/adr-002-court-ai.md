@@ -135,3 +135,27 @@ The other six seats are court AIs. The aim is a game you can sit down and play.
     - the personality numbers and weights are a first guess, checked only by the integration test's coarse claims
     - threats and intents are not used yet
     - the acts endpoint's cursor is wrong when filtered by `by` or `against` (pre-existing); the court doesn't filter
+- **Milestone 4 (2026-12-10): human client v0, in progress.**
+  - **Page:** `client/` is a static page (HTML, CSS, one script, no build step) that talks only to `/v1` with the seat key, which it takes from the URL fragment. It shows:
+    - your court: briefing, secret ambition and grade, the board, your promises with their verdicts
+    - letters, with each proposal's terms in words and Accept/Refuse buttons
+    - a proposal builder alongside free text
+    - orders chosen from the API's legal orders, with check, what-if and submit
+    - the last phase's outcomes and a chronicle of events, by long-poll (a browser's `EventSource` cannot send the key)
+
+    Text from other seats is inserted as text, never as HTML.
+  - **Running it:** with `--client`, the API serves the page at `/play/`. `python -m court` plays every seat except the human ones. `./play.sh [SEAT] [END_YEAR]` starts everything and prints the link.
+  - **Tests:**
+    - every API call in the page must be an operation of the contract (a planted wrong path is caught)
+    - the page never talks to the engine
+    - a scripted human plays Italy against six courts through the same endpoints, and Austria answers its proposal
+    - a live smoke run on real ports: a human proposal answered, a what-if, a phase resolved, four promises judged
+  - **Map:** the real map of Europe, from the `diplomacy` package's `standard.svg` (jDip, GPL; the package is AGPLv3+).
+    - The engine's adapter, the only code that touches the package, turns the file into data: province shapes as absolute paths (old sea names such as GOL resolved by the package's aliases), unit spots including coasts, centre spots and labels, all in one coordinate space.
+    - The engine serves it at `/internal/v1/maps/{id}/image` (read once per map), and the API at `GET /v1/maps/{id}/image` (contract: `MapImage`).
+    - The page tints provinces by the owner of their centre and draws units, centres and orders as arrows: moves solid, supports dashed, holds as rings, failures in red. You can show your draft or the last phase for everyone.
+    - To order: click a unit, the places it can reach (from the API's legal orders) light up, click one. Clicking the unit again holds; in winter, clicking a home centre cycles the builds.
+
+    The briefing's Markdown is rendered as elements, never as HTML. Engine tests check that every province has a shape and a unit spot (coasts too), that every centre has a spot, and that shapes and spots share one space.
+  - **Launcher:** `./play.sh resume GAME_ID` carries on a game; it refuses to start when the ports are already in use.
+  - **Not yet tested:** the page in a real browser; there is no browser or JavaScript runtime here.

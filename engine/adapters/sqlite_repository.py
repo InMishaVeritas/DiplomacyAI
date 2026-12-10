@@ -21,6 +21,7 @@ class SqliteGameRepository:
         self._lock = threading.Lock()
         self._game_locks: defaultdict[str, threading.RLock] = defaultdict(threading.RLock)
         self._loaded: dict[str, RulesEngine] = {}
+        self._images: dict[str, dict] = {}
         self._db = sqlite3.connect(str(path), check_same_thread=False)
         self._db.execute("PRAGMA journal_mode=WAL")       # a crash may lose the last writes, never corrupt the file
         self._db.execute("PRAGMA synchronous=NORMAL")
@@ -79,3 +80,9 @@ class SqliteGameRepository:
 
     def describe_map(self, map_name: str) -> dict:
         return self._factory.new_game(map_name).describe_map()
+
+    def map_image(self, map_name: str) -> dict:
+        with self._lock:
+            if map_name not in self._images:                 # read once: it never changes
+                self._images[map_name] = self._factory.new_game(map_name).map_image()
+            return self._images[map_name]

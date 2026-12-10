@@ -170,3 +170,36 @@ def test_legal_orders_follow_the_phase(adj):
     adj.resolve()
     legal = adj.legal_orders("ITALY")
     assert "VEN" not in legal and "A TYR - MUN" in legal["TYR"]
+
+
+# --- the map's picture (for clients): shapes, unit places, centres, labels, in one coordinate space -------------
+
+@pytest.fixture(scope="module")
+def image():
+    return PaquetteAdjudicator.new_game("standard").map_image()
+
+
+def test_every_province_has_a_shape_and_a_place_for_a_unit(adj, image):
+    provinces = {p["id"] for p in adj.describe_map()["provinces"]}
+    assert {s["province"] for s in image["shapes"] if s["province"]} == provinces      # old names (GOL...) resolved
+    coasts = {c for p in adj.describe_map()["provinces"] for c in p["coasts"]}
+    assert set(image["units"]) == provinces | coasts                                   # a fleet on STP/SC has its own spot
+
+
+def test_centres_labels_and_frame(adj, image):
+    centres = {p["id"] for p in adj.describe_map()["provinces"] if p["supply_centre"]}
+    assert set(image["centres"]) == centres
+    assert {l["text"] for l in image["labels"]} >= {"VEN", "ADR", "SWI"}
+    x, y, w, h = image["view_box"]
+    for px, py in [*image["units"].values(), *image["centres"].values()]:
+        assert x <= px <= x + w and y <= py <= y + h
+
+
+def test_shapes_are_drawable_paths_in_the_same_space(image):
+    ven = next(s for s in image["shapes"] if s["province"] == "VEN")
+    assert ven["kind"] in ("land", "coast") and ven["d"].startswith("M ")
+    assert next(s for s in image["shapes"] if s["province"] == "ADR")["kind"] == "sea"
+    assert next(s for s in image["shapes"] if s["province"] == "SWI")["kind"] == "impassable"
+    first = [float(v) for v in ven["d"].split()[1:3]]
+    ux, uy = image["units"]["VEN"]
+    assert abs(first[0] - ux) < 120 and abs(first[1] - uy) < 120          # the shape was moved into the units' space

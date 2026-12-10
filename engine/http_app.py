@@ -22,6 +22,7 @@ class GameRepository(Protocol):
     def save(self, game_id: str, engine: RulesEngine) -> None: ...
     def editing(self, game_id: str) -> AbstractContextManager[RulesEngine]: ...
     def describe_map(self, map_name: str) -> dict: ...
+    def map_image(self, map_name: str) -> dict: ...
 
 
 class GameCreate(BaseModel):
@@ -153,5 +154,9 @@ def create_app(repo: GameRepository) -> FastAPI:
     @app.get(f"{P}/maps/{{map_name}}")
     def describe_map(map_name: str):
         return repo.describe_map(map_name)
+
+    @app.get(f"{P}/maps/{{map_name}}/image")
+    def map_image(map_name: str):
+        return repo.map_image(map_name)
 
     return app

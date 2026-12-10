@@ -77,6 +77,11 @@ def create_app(service: GameService, tick_seconds: float = 1.0) -> FastAPI:
         who(request)
         return service.describe_map(map_id)
 
+    @app.get(V + "/maps/{map_id}/image")
+    def get_map_image(map_id: str, request: Request):
+        who(request)
+        return service.map_image(map_id)
+
     @app.post(V + "/games", status_code=201)
     def create_game(request: Request, body: dict = Body(...)):
         return service.create_game(who(request), body)
