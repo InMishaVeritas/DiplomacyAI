@@ -24,6 +24,8 @@ class SqliteStore:
     def __init__(self, path: str):
         self._lock = threading.RLock()
         self._db = sqlite3.connect(path, check_same_thread=False)
+        self._db.execute("PRAGMA journal_mode=WAL")       # a crash may lose the last writes, never corrupt the file
+        self._db.execute("PRAGMA synchronous=NORMAL")
         self._db.executescript(_SCHEMA)
 
     def _run(self, sql: str, args=()) -> sqlite3.Cursor:

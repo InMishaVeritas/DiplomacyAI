@@ -5,7 +5,9 @@ Diplomacy rule: everything about the board comes from the engine, through the En
 """
 import hashlib
 import secrets
+import threading
 import uuid
+from collections import defaultdict
 from dataclasses import asdict
 from datetime import datetime
 from typing import Callable
@@ -64,6 +66,13 @@ class GameService:
         self.now = now
         self._admin_hash = _hash(admin_key) if admin_key else None
         self.warning_window = warning_window_seconds
+        self._locks_guard = threading.Lock()
+        self._locks: defaultdict[str, threading.RLock] = defaultdict(threading.RLock)
+
+    def _lock(self, game_id: str) -> threading.RLock:
+        """Changes to one game happen one at a time (read the record, change it, write it back)."""
+        with self._locks_guard:
+            return self._locks[game_id]
 
     # --- keys ---------------------------------------------------------------------------
     def authenticate(self, key: str) -> Principal:
@@ -138,13 +147,15 @@ class GameService:
 
     def close_stage(self, p: Principal, game_id: str) -> dict:
         require_admin(p)
-        self._running(game_id)
-        self._progress(game_id, force=True)
+        with self._lock(game_id):
+            self._running(game_id)
+            self._progress(game_id, force=True)
         return self.game(p, game_id)
 
     def tick(self) -> None:
         for game_id in self.store.running_games():
-            self._progress(game_id)
+            with self._lock(game_id):
+                self._progress(game_id)
 
     # --- one seat's view and orders --------------------------------------------------------
     def view(self, p: Principal, game_id: str, seat: str | None) -> dict:
@@ -171,10 +182,11 @@ class GameService:
 
     def submit(self, p: Principal, game_id: str, orders: list[str]) -> dict:
         seat = write_seat(p, game_id)
-        g = self._running(game_id)
-        if _clock_from_dict(g["clock"]).stage not in ("negotiation", "orders"):
-            raise WrongStage("Orders are closed for this phase")
-        stored, check = self.engine.submit(g["engine_id"], seat, orders)
+        with self._lock(game_id):                  # never between the stage check and an adjudication
+            g = self._running(game_id)
+            if _clock_from_dict(g["clock"]).stage not in ("negotiation", "orders"):
+                raise WrongStage("Orders are closed for this phase")
+            stored, check = self.engine.submit(g["engine_id"], seat, orders)
         if not stored:
             raise OrdersRefused(check)
         return check
@@ -187,14 +199,19 @@ class GameService:
 
     def ready(self, p: Principal, game_id: str, stage: str, round: int | None) -> None:
         seat = write_seat(p, game_id)
-        g = self._running(game_id)
-        g["clock"] = _clock_to_dict(stages.mark_ready(_clock_from_dict(g["clock"]), seat, stage, round))
-        self.store.put_game(game_id, g)
-        self._progress(game_id)
+        with self._lock(game_id):
+            g = self._running(game_id)
+            g["clock"] = _clock_to_dict(stages.mark_ready(_clock_from_dict(g["clock"]), seat, stage, round))
+            self.store.put_game(game_id, g)
+            self._progress(game_id)
 
     # --- messages and notes ---------------------------------------------------------------
     def send_message(self, p: Principal, game_id: str, body: dict) -> dict:
         sender = write_seat(p, game_id)
+        with self._lock(game_id):                  # stamped with the stage it was really sent in
+            return self._send_message(game_id, sender, body)
+
+    def _send_message(self, game_id: str, sender: str, body: dict) -> dict:
         g = self._running(game_id)
         c = _clock_from_dict(g["clock"])
         if c.stage != "negotiation":

@@ -94,3 +94,30 @@ def test_map_description(client):
     assert rom["supply_centre"] is True and rom["kind"] == "coast"
     assert "APU" in rom["army_adjacent"] and "TUS" in rom["fleet_adjacent"]
     assert {"power": "ITALY", "home_centres": ["NAP", "ROM", "VEN"]} in m["powers"]
+
+
+def test_concurrent_submissions_are_all_kept(tmp_path, monkeypatch):
+    """Seats submit at the same moment; none of their orders may be lost (each request loads and saves the game)."""
+    import threading
+    import time
+
+    from engine.adapters.sqlite_repository import SqliteGameRepository
+    slow_get = SqliteGameRepository.get
+
+    def get(self, game_id):
+        engine = slow_get(self, game_id)
+        time.sleep(0.02)                     # widen the window between load and save
+        return engine
+    monkeypatch.setattr(SqliteGameRepository, "get", get)
+    client = TestClient(make_engine_app(tmp_path / "race.db"))
+    powers = ["AUSTRIA", "ENGLAND", "FRANCE", "GERMANY", "ITALY", "RUSSIA", "TURKEY"]
+    gid = client.post(f"{P}/games", json={"seats": [{"seat": p, "power": p} for p in powers]}).json()["game_id"]
+    units = {p: client.get(f"{P}/games/{gid}/seats/{p}/view").json()["me"]["units"] for p in powers}
+    threads = [threading.Thread(target=client.put, args=(f"{P}/games/{gid}/seats/{p}/orders",),
+                                kwargs={"json": {"orders": [f"{units[p][0]} H"]}}) for p in powers]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    kept = {p: client.get(f"{P}/games/{gid}/seats/{p}/orders").json()["orders"] for p in powers}
+    assert kept == {p: [f"{units[p][0]} H"] for p in powers}

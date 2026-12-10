@@ -2,6 +2,7 @@
 
 Thin: translates HTTP to RulesEngine calls and back. No rule lives here.
 """
+from contextlib import AbstractContextManager
 from dataclasses import asdict
 from typing import Protocol
 
@@ -18,6 +19,7 @@ class GameRepository(Protocol):
     def add(self, engine: RulesEngine) -> str: ...
     def get(self, game_id: str) -> RulesEngine: ...
     def save(self, game_id: str, engine: RulesEngine) -> None: ...
+    def editing(self, game_id: str) -> AbstractContextManager[RulesEngine]: ...
     def describe_map(self, map_name: str) -> dict: ...
 
 
@@ -85,12 +87,11 @@ def create_app(repo: GameRepository) -> FastAPI:
 
     @app.put(f"{P}/games/{{game_id}}/seats/{{seat}}/orders")
     def submit(game_id: str, seat: str, body: Orders):
-        engine = repo.get(game_id)
-        try:
-            check = engine.submit(seat, body.orders)
-        except SubmitRefused as refused:
-            return JSONResponse(_check_json(refused.check), status_code=422)
-        repo.save(game_id, engine)
+        with repo.editing(game_id) as engine:
+            try:
+                check = engine.submit(seat, body.orders)
+            except SubmitRefused as refused:          # all or nothing: the game is unchanged
+                return JSONResponse(_check_json(refused.check), status_code=422)
         return _check_json(check)
 
     @app.get(f"{P}/games/{{game_id}}/seats/{{seat}}/orders")
@@ -99,9 +100,8 @@ def create_app(repo: GameRepository) -> FastAPI:
 
     @app.post(f"{P}/games/{{game_id}}/adjudicate")
     def adjudicate(game_id: str):
-        engine = repo.get(game_id)
-        result = engine.adjudicate()
-        repo.save(game_id, engine)
+        with repo.editing(game_id) as engine:
+            result = engine.adjudicate()
         return asdict(result)
 
     @app.get(f"{P}/games/{{game_id}}/acts")
