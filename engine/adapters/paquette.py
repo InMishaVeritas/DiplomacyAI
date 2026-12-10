@@ -178,7 +178,8 @@ def _outcomes(power: str, orders: list[str], before: Board, results: dict) -> li
 
 
 def _outcome(codes: list) -> str:
-    names = {_OUTCOMES.get(getattr(c, "message", str(c)), "void") for c in codes}
+    messages = [getattr(c, "message", str(c)) for c in codes]
+    names = {_OUTCOMES.get(m, "void") for m in messages if m}       # an empty result code means it happened
     return next((n for n in _OUTCOME_PRIORITY if n in names), "succeeded")
 
 

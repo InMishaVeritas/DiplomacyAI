@@ -148,3 +148,15 @@ def test_describe_map(adj):
     assert "BOT" in by_id["STP"]["fleet_adjacent"]
     assert "TUN" not in by_id["APU"]["army_adjacent"]
     assert len([p for p in m["provinces"] if p["supply_centre"]]) == 34
+
+
+def test_a_build_that_happens_is_reported_as_succeeded():
+    """Found in the first DeepSeek game: every build was reported 'void' although the units appeared."""
+    adj = PaquetteAdjudicator.new_game("standard")
+    adj.set_orders("AUSTRIA", ["A BUD - SER"])
+    adj.resolve()
+    adj.resolve()
+    adj.set_orders("AUSTRIA", ["A BUD B"])
+    r = adj.resolve()
+    assert r.orders["AUSTRIA"] == [OrderOutcome("A BUD B", "succeeded")]
+    assert "A BUD" in r.board_after.units["AUSTRIA"]
