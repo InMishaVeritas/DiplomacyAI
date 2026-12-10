@@ -116,3 +116,22 @@ The other six seats are court AIs. The aim is a game you can sit down and play.
   - **Engine:** `engine/domain/commitments.py` judges a term against a power's resolved orders. It is the Step 0 checker ported with its cases, minus "botched", since an invalid order can no longer be stored. `RulesEngine` keeps a record per resolved phase (board at the start, orders with default holds) and offers `judge` and `simulate`. Simulate ignores orders already stored, since they are private.
   - **API:** `api/domain/diplomacy.py` checks that content is coherent (a proposal binds only its parties; threats and intents are statements) and turns an acceptance into commitments. Only a recipient can answer, once, before the proposal expires. After each movement phase, the service asks the engine for verdicts on the commitments covering it (alliances and oaths are recorded only) and tells both parties.
   - **Test:** an end-to-end test, with every response checked against the contract, plays a proposal, an acceptance, a betrayal and its verdict.
+- **Milestone 3 (2026-12-10): court AI v0, no LLM.**
+  - **Placement:** a new top-level package, `court/`. It is the layer that knows the game, so it sits apart from the LLM layer (`agents/`), which stays free of game rules. Architecture tests enforce this:
+    - the court domain uses only the standard library
+    - the court never imports the engine
+    - neither layer imports the other
+  - **Domain:**
+    - `Personality`: risk, word, aggression, grudge half-life, target provinces
+    - `Ledger`: trust from verdicts and acts only, fading at the ruler's own rate
+    - `Geography`: the map as data, from the API
+    - `strategy`: greedy, valued orders bound by obligations drawn from the court's own commitments; breaking its word costs `3 × word²`
+    - `diplomacy`: offers mutual non-aggression to neighbours it doesn't mean to attack (a liar offers anyway); refuses hostile courts and, if honest, any proposal that costs its plan
+    - `letters`: templates, with tone following aggression
+  - **Data:** the Step 1 rulers as numbers live in `scenarios/courts.py`.
+  - **Result:** seven courts play the Step 1 scenario to 1906 on the real stack in about 13 s, and the run is reproducible. Choices don't depend on the order the API lists orders in, which varies between processes. Italy (word 0.3) is the only court that breaks promises; honest courts break none. The map moves (Russia 8 centres, Turkey 1), and the Step 1 report runs on the export.
+  - **Speed:** the engine keeps games loaded between calls; reads take the game's lock, as edits do, and a failed edit is dropped. Possible orders are computed once per phase. A full game went from 22 s to 13 s; the rest is test-client overhead.
+  - **Open:**
+    - the personality numbers and weights are a first guess, checked only by the integration test's coarse claims
+    - threats and intents are not used yet
+    - the acts endpoint's cursor is wrong when filtered by `by` or `against` (pre-existing); the court doesn't filter

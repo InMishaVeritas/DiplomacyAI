@@ -1,4 +1,5 @@
-"""Drive several seat agents until the game ends: one thread each, or in turns (tests, debugging)."""
+"""Drive several seats until the game ends: one thread each, or in turns (tests, debugging).
+Any object with step() and wait(seconds) will do: an LLM SeatAgent or a court AI seat."""
 import threading
 import time
 from typing import Callable

@@ -1,0 +1,135 @@
+{
+"seat": "ITALY",
+"phase": "S1901M",
+"me": {
+"power": "ITALY",
+"units": [
+"F NAP",
+"A ROM",
+"A VEN"
+],
+"centres": [
+"NAP",
+"ROM",
+"VEN"
+],
+"home_centres": [
+"NAP",
+"ROM",
+"VEN"
+],
+"builds_allowed": 0,
+"briefing": "",
+"orders_submitted": false
+},
+"public_briefing": "",
+"board": {
+"AUSTRIA": {
+"units": [
+"A BUD",
+"A VIE",
+"F TRI"
+],
+"centres": [
+"BUD",
+"TRI",
+"VIE"
+],
+"observed_at": "S1901M",
+"source": "direct",
+"reliability": "certain"
+},
+"ENGLAND": {
+"units": [
+"F EDI",
+"F LON",
+"A LVP"
+],
+"centres": [
+"EDI",
+"LON",
+"LVP"
+],
+"observed_at": "S1901M",
+"source": "direct",
+"reliability": "certain"
+},
+"FRANCE": {
+"units": [
+"F BRE",
+"A MAR",
+"A PAR"
+],
+"centres": [
+"BRE",
+"MAR",
+"PAR"
+],
+"observed_at": "S1901M",
+"source": "direct",
+"reliability": "certain"
+},
+"GERMANY": {
+"units": [
+"F KIE",
+"A BER",
+"A MUN"
+],
+"centres": [
+"BER",
+"KIE",
+"MUN"
+],
+"observed_at": "S1901M",
+"source": "direct",
+"reliability": "certain"
+},
+"ITALY": {
+"units": [
+"F NAP",
+"A ROM",
+"A VEN"
+],
+"centres": [
+"NAP",
+"ROM",
+"VEN"
+],
+"observed_at": "S1901M",
+"source": "direct",
+"reliability": "certain"
+},
+"RUSSIA": {
+"units": [
+"A WAR",
+"A MOS",
+"F SEV",
+"F STP/SC"
+],
+"centres": [
+"MOS",
+"SEV",
+"STP",
+"WAR"
+],
+"observed_at": "S1901M",
+"source": "direct",
+"reliability": "certain"
+},
+"TURKEY": {
+"units": [
+"F ANK",
+"A CON",
+"A SMY"
+],
+"centres": [
+"ANK",
+"CON",
+"SMY"
+],
+"observed_at": "S1901M",
+"source": "direct",
+"reliability": "certain"
+}
+}
+}

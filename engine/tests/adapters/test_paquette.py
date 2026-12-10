@@ -160,3 +160,13 @@ def test_a_build_that_happens_is_reported_as_succeeded():
     r = adj.resolve()
     assert r.orders["AUSTRIA"] == [OrderOutcome("A BUD B", "succeeded")]
     assert "A BUD" in r.board_after.units["AUSTRIA"]
+
+
+def test_legal_orders_follow_the_phase(adj):
+    """Possible orders are computed once per phase: after resolution they must be the new phase's."""
+    assert "A VEN - TRI" in adj.legal_orders("ITALY")["VEN"]
+    adj.set_orders("ITALY", ["A VEN - TYR"])
+    assert adj.legal_orders("ITALY")["VEN"] == adj.legal_orders("ITALY")["VEN"]       # setting orders changes nothing
+    adj.resolve()
+    legal = adj.legal_orders("ITALY")
+    assert "VEN" not in legal and "A TYR - MUN" in legal["TYR"]

@@ -53,6 +53,7 @@ _OUTCOME_PRIORITY = ["dislodged", "disbanded", "no_convoy", "void", "bounced", "
 class PaquetteAdjudicator:
     def __init__(self, game: Game):
         self._game = game
+        self._possible: tuple[str, dict] | None = None      # (phase, every possible order): costly, fixed per phase
 
     @classmethod
     def new_game(cls, map_name: str = "standard") -> "PaquetteAdjudicator":
@@ -92,7 +93,10 @@ class PaquetteAdjudicator:
         return _translate(errors, order_text)
 
     def legal_orders(self, power: str) -> dict[str, list[str]]:
-        possible = self._game.get_all_possible_orders()
+        phase = self._game.get_current_phase()
+        if self._possible is None or self._possible[0] != phase:
+            self._possible = (phase, self._game.get_all_possible_orders())
+        possible = self._possible[1]
         legal: dict[str, list[str]] = {}
         for loc in self._game.get_orderable_locations(power):
             legal.setdefault(loc[:3].upper(), []).extend(possible.get(loc, []))

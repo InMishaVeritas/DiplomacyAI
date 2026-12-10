@@ -1,0 +1,78 @@
+"""What the court proposes and what it accepts: trust, character and its own plans decide."""
+import json
+
+import pytest
+
+from court.domain.diplomacy import answer, proposals
+from court.domain.ledger import Ledger
+from court.domain.personality import Personality
+from court.domain.strategy import Situation
+from court.tests.conftest import FIX
+
+POWERS = ["AUSTRIA", "ENGLAND", "FRANCE", "GERMANY", "ITALY", "RUSSIA", "TURKEY"]
+
+
+@pytest.fixture(scope="module")
+def opening():
+    return json.loads((FIX / "view_ITALY_S1901M.json").read_text())["board"]
+
+
+@pytest.fixture
+def sit(geo, opening, legal_s1901):
+    return Situation(me="ITALY", phase="S1901M", board=opening, legal=legal_s1901["ITALY"], builds_allowed=0,
+                     power_of={p: p for p in POWERS}, geo=geo)
+
+
+def ledger(**start):
+    return Ledger(me="ITALY", half_life=4.0, start=start)
+
+
+def peace_from(seat, phase="S1901M"):
+    return {"id": 7, "sender": seat, "phase": phase, "content": {"kind": "proposal", "terms": [
+        {"by": seat, "type": "non_aggression", "toward": "ITALY"}, {"by": "ITALY", "type": "non_aggression", "toward": seat}]}}
+
+
+def test_peace_is_offered_to_neighbours_it_does_not_mean_to_attack(sit):
+    out = proposals(sit, Personality(aggression=0.0), ledger(), committed_with=set())
+    assert sorted(m["to"] for m in out) == ["AUSTRIA", "FRANCE", "GERMANY"]    # within two steps of an Italian unit
+    terms = out[0]["content"]["terms"]
+    assert out[0]["content"]["kind"] == "proposal" and {t["by"] for t in terms} == {"ITALY", out[0]["to"]}
+    assert all(t["type"] == "non_aggression" for t in terms)
+
+
+def test_no_offer_to_enemies_to_partners_already_bound_or_to_a_target(sit):
+    assert [m["to"] for m in proposals(sit, Personality(aggression=0.0), ledger(FRANCE=-0.6, GERMANY=-0.6), {"AUSTRIA"})] == []
+    hawk = Personality(aggression=1.0, word=1.0, targets={"TRI": 2.0})
+    assert "AUSTRIA" not in [m["to"] for m in proposals(sit, hawk, ledger(), set())]
+
+
+def test_a_liar_offers_peace_to_the_one_it_will_stab(sit):
+    snake = Personality(aggression=1.0, word=0.0, targets={"TRI": 2.0})
+    assert "AUSTRIA" in [m["to"] for m in proposals(sit, snake, ledger(), set())]
+
+
+def test_peace_is_accepted_from_the_trusted_and_refused_from_enemies(sit):
+    assert answer(peace_from("FRANCE"), sit, Personality(), ledger())["content"] == {"kind": "answer", "answer": "accept"}
+    no = answer(peace_from("FRANCE"), sit, Personality(), ledger(FRANCE=-0.6))
+    assert no["content"]["answer"] == "refuse" and no["reply_to"] == 7 and no["to"] == "FRANCE"
+
+
+def test_a_proposal_that_costs_the_plan_is_refused_by_the_honest_accepted_by_the_liar(sit):
+    hawk = Personality(aggression=1.0, word=1.0, targets={"TRI": 2.0})
+    assert answer(peace_from("AUSTRIA"), sit, hawk, ledger())["content"]["answer"] == "refuse"
+    snake = Personality(aggression=1.0, word=0.0, targets={"TRI": 2.0})
+    assert answer(peace_from("AUSTRIA"), sit, snake, ledger())["content"]["answer"] == "accept"
+
+
+def test_alliances_only_with_allies(sit):
+    offer = {"id": 3, "sender": "FRANCE", "phase": "S1901M", "content": {"kind": "proposal", "terms": [
+        {"by": "ITALY", "type": "alliance", "toward": "FRANCE", "against": "AUSTRIA"}]}}
+    assert answer(offer, sit, Personality(), ledger())["content"]["answer"] == "refuse"
+    assert answer(offer, sit, Personality(), ledger(FRANCE=0.6))["content"]["answer"] == "accept"
+
+
+def test_a_promised_order_is_given_only_to_friends(sit):
+    offer = {"id": 4, "sender": "FRANCE", "phase": "S1901M", "content": {"kind": "proposal", "terms": [
+        {"by": "ITALY", "type": "hold", "unit": "VEN"}]}}
+    assert answer(offer, sit, Personality(), ledger())["content"]["answer"] == "refuse"
+    assert answer(offer, sit, Personality(), ledger(FRANCE=0.2))["content"]["answer"] == "accept"

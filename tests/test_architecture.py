@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STDLIB = set(sys.stdlib_module_names)
-PROJECT_FOLDERS = ("engine", "api", "agents", "scenarios", "analysis", "tests", "step0", "step1")   # our code; not .venv, not harness
+PROJECT_FOLDERS = ("engine", "api", "agents", "court", "scenarios", "analysis", "tests", "step0", "step1")   # our code; not .venv, not harness
 
 
 def imports(path: Path) -> set[str]:
@@ -28,7 +28,7 @@ def sources(folder: str, *, tests: bool = False) -> list[Path]:
 def test_the_rules_scan_real_files():
     """Guard against vacuous passes (a wrong ROOT once made every rule here scan nothing)."""
     assert (ROOT / "pyproject.toml").exists(), ROOT
-    for folder in ("engine/domain", "engine", "api/domain", "api", "agents/domain", "agents"):
+    for folder in ("engine/domain", "engine", "api/domain", "api", "agents/domain", "agents", "court/domain", "court"):
         assert len(sources(folder)) >= 3, folder
 
 
@@ -54,7 +54,7 @@ def test_only_the_wiring_chooses_an_adapter():
 
 def test_nothing_outside_the_engine_imports_it():
     """Other services (agent layer, analysis) must go through the API, never import the engine."""
-    for folder in ("agents", "api", "analysis", "scenarios"):
+    for folder in ("agents", "api", "analysis", "scenarios", "court"):
         if (ROOT / folder).exists():
             for p in sources(folder, tests=True):
                 assert not any(m == "engine" or m.startswith("engine.") for m in imports(p)), str(p.relative_to(ROOT))
@@ -123,7 +123,30 @@ def test_every_test_folder_runs_by_default():
     import tomllib
     paths = tomllib.loads((ROOT / "pyproject.toml").read_text())["tool"]["pytest"]["ini_options"]["testpaths"]
     covered = [ROOT / p for p in paths]
-    for folder in ("engine", "api", "agents", "scenarios", "analysis"):
+    for folder in PROJECT_FOLDERS:
         for d in (ROOT / folder).rglob("tests") if (ROOT / folder).exists() else []:
             if d.is_dir():
                 assert any(d == c or c in d.parents for c in covered), f"{d.relative_to(ROOT)} is not in testpaths"
+
+
+# --- the court AI (ADR-002): the deterministic layer that knows the game; the LLM layer stays rule-free ---------
+
+def test_court_domain_depends_on_nothing_but_itself_and_the_standard_library():
+    for p in sources("court/domain"):
+        for m in imports(p):
+            assert m.startswith("court.domain") or m.split(".")[0] in STDLIB, f"{p.name} imports {m}"
+
+
+def test_only_the_court_wiring_chooses_an_adapter():
+    for p in sources("court"):
+        if p.name == "wiring.py" or "adapters" in p.parts:
+            continue
+        assert not any(m.startswith("court.adapters") for m in imports(p)), p.name
+
+
+def test_the_court_and_the_llm_layer_stay_apart():
+    """Game knowledge lives in the court; the LLM layer never reaches for it (and the court does not need the LLM layer)."""
+    for p in sources("agents", tests=True):
+        assert not any(m == "court" or m.startswith("court.") for m in imports(p)), str(p.relative_to(ROOT))
+    for p in sources("court"):
+        assert not any(m == "agents" or m.startswith("agents.") for m in imports(p)), str(p.relative_to(ROOT))

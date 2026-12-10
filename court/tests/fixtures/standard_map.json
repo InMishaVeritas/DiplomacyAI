@@ -1,0 +1,1372 @@
+{
+"id": "standard",
+"provinces": [
+{
+"id": "ADR",
+"name": "Adriatic Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"ALB",
+"APU",
+"ION",
+"TRI",
+"VEN"
+]
+},
+{
+"id": "AEG",
+"name": "Aegean Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"BUL",
+"CON",
+"EAS",
+"GRE",
+"ION",
+"SMY"
+]
+},
+{
+"id": "ALB",
+"name": "Albania",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"GRE",
+"SER",
+"TRI"
+],
+"fleet_adjacent": [
+"ADR",
+"GRE",
+"ION",
+"TRI"
+]
+},
+{
+"id": "ANK",
+"name": "Ankara",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"ARM",
+"CON",
+"SMY"
+],
+"fleet_adjacent": [
+"ARM",
+"BLA",
+"CON"
+]
+},
+{
+"id": "APU",
+"name": "Apulia",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"NAP",
+"ROM",
+"VEN"
+],
+"fleet_adjacent": [
+"ADR",
+"ION",
+"NAP",
+"VEN"
+]
+},
+{
+"id": "ARM",
+"name": "Armenia",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"ANK",
+"SEV",
+"SMY",
+"SYR"
+],
+"fleet_adjacent": [
+"ANK",
+"BLA",
+"SEV"
+]
+},
+{
+"id": "BAL",
+"name": "Baltic Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"BER",
+"BOT",
+"DEN",
+"KIE",
+"LVN",
+"PRU",
+"SWE"
+]
+},
+{
+"id": "BAR",
+"name": "Barents Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"NWG",
+"NWY",
+"STP"
+]
+},
+{
+"id": "BEL",
+"name": "Belgium",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"BUR",
+"HOL",
+"PIC",
+"RUH"
+],
+"fleet_adjacent": [
+"ENG",
+"HOL",
+"NTH",
+"PIC"
+]
+},
+{
+"id": "BER",
+"name": "Berlin",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"KIE",
+"MUN",
+"PRU",
+"SIL"
+],
+"fleet_adjacent": [
+"BAL",
+"KIE",
+"PRU"
+]
+},
+{
+"id": "BLA",
+"name": "Black Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"ANK",
+"ARM",
+"BUL",
+"CON",
+"RUM",
+"SEV"
+]
+},
+{
+"id": "BOH",
+"name": "Bohemia",
+"kind": "land",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"GAL",
+"MUN",
+"SIL",
+"TYR",
+"VIE"
+],
+"fleet_adjacent": []
+},
+{
+"id": "BOT",
+"name": "Gulf Of Bothnia",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"BAL",
+"FIN",
+"LVN",
+"STP",
+"SWE"
+]
+},
+{
+"id": "BRE",
+"name": "Brest",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"GAS",
+"PAR",
+"PIC"
+],
+"fleet_adjacent": [
+"ENG",
+"GAS",
+"MAO",
+"PIC"
+]
+},
+{
+"id": "BUD",
+"name": "Budapest",
+"kind": "land",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"GAL",
+"RUM",
+"SER",
+"TRI",
+"VIE"
+],
+"fleet_adjacent": []
+},
+{
+"id": "BUL",
+"name": "Bulgaria",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [
+"BUL/EC",
+"BUL/SC"
+],
+"army_adjacent": [
+"CON",
+"GRE",
+"RUM",
+"SER"
+],
+"fleet_adjacent": [
+"AEG",
+"BLA",
+"CON",
+"GRE",
+"RUM"
+]
+},
+{
+"id": "BUR",
+"name": "Burgundy",
+"kind": "land",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"BEL",
+"GAS",
+"MAR",
+"MUN",
+"PAR",
+"PIC",
+"RUH"
+],
+"fleet_adjacent": []
+},
+{
+"id": "CLY",
+"name": "Clyde",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"EDI",
+"LVP"
+],
+"fleet_adjacent": [
+"EDI",
+"LVP",
+"NAO",
+"NWG"
+]
+},
+{
+"id": "CON",
+"name": "Constantinople",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"ANK",
+"BUL",
+"SMY"
+],
+"fleet_adjacent": [
+"AEG",
+"ANK",
+"BLA",
+"BUL",
+"SMY"
+]
+},
+{
+"id": "DEN",
+"name": "Denmark",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"KIE",
+"SWE"
+],
+"fleet_adjacent": [
+"BAL",
+"HEL",
+"KIE",
+"NTH",
+"SKA",
+"SWE"
+]
+},
+{
+"id": "EAS",
+"name": "Eastern Mediterranean",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"AEG",
+"ION",
+"SMY",
+"SYR"
+]
+},
+{
+"id": "EDI",
+"name": "Edinburgh",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"CLY",
+"LVP",
+"YOR"
+],
+"fleet_adjacent": [
+"CLY",
+"NTH",
+"NWG",
+"YOR"
+]
+},
+{
+"id": "ENG",
+"name": "English Channel",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"BEL",
+"BRE",
+"IRI",
+"LON",
+"MAO",
+"NTH",
+"PIC",
+"WAL"
+]
+},
+{
+"id": "FIN",
+"name": "Finland",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"NWY",
+"STP",
+"SWE"
+],
+"fleet_adjacent": [
+"BOT",
+"STP",
+"SWE"
+]
+},
+{
+"id": "GAL",
+"name": "Galicia",
+"kind": "land",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"BOH",
+"BUD",
+"RUM",
+"SIL",
+"UKR",
+"VIE",
+"WAR"
+],
+"fleet_adjacent": []
+},
+{
+"id": "GAS",
+"name": "Gascony",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"BRE",
+"BUR",
+"MAR",
+"PAR",
+"SPA"
+],
+"fleet_adjacent": [
+"BRE",
+"MAO",
+"SPA"
+]
+},
+{
+"id": "GRE",
+"name": "Greece",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"ALB",
+"BUL",
+"SER"
+],
+"fleet_adjacent": [
+"AEG",
+"ALB",
+"BUL",
+"ION"
+]
+},
+{
+"id": "HEL",
+"name": "Helgoland Bight",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"DEN",
+"HOL",
+"KIE",
+"NTH"
+]
+},
+{
+"id": "HOL",
+"name": "Holland",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"BEL",
+"KIE",
+"RUH"
+],
+"fleet_adjacent": [
+"BEL",
+"HEL",
+"KIE",
+"NTH"
+]
+},
+{
+"id": "ION",
+"name": "Ionian Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"ADR",
+"AEG",
+"ALB",
+"APU",
+"EAS",
+"GRE",
+"NAP",
+"TUN",
+"TYS"
+]
+},
+{
+"id": "IRI",
+"name": "Irish Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"ENG",
+"LVP",
+"MAO",
+"NAO",
+"WAL"
+]
+},
+{
+"id": "KIE",
+"name": "Kiel",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"BER",
+"DEN",
+"HOL",
+"MUN",
+"RUH"
+],
+"fleet_adjacent": [
+"BAL",
+"BER",
+"DEN",
+"HEL",
+"HOL"
+]
+},
+{
+"id": "LON",
+"name": "London",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"WAL",
+"YOR"
+],
+"fleet_adjacent": [
+"ENG",
+"NTH",
+"WAL",
+"YOR"
+]
+},
+{
+"id": "LVN",
+"name": "Livonia",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"MOS",
+"PRU",
+"STP",
+"WAR"
+],
+"fleet_adjacent": [
+"BAL",
+"BOT",
+"PRU",
+"STP"
+]
+},
+{
+"id": "LVP",
+"name": "Liverpool",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"CLY",
+"EDI",
+"WAL",
+"YOR"
+],
+"fleet_adjacent": [
+"CLY",
+"IRI",
+"NAO",
+"WAL"
+]
+},
+{
+"id": "LYO",
+"name": "Gulf Of Lyon",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"MAR",
+"PIE",
+"SPA",
+"TUS",
+"TYS",
+"WES"
+]
+},
+{
+"id": "MAO",
+"name": "Mid-Atlantic Ocean",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"BRE",
+"ENG",
+"GAS",
+"IRI",
+"NAF",
+"NAO",
+"POR",
+"SPA",
+"WES"
+]
+},
+{
+"id": "MAR",
+"name": "Marseilles",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"BUR",
+"GAS",
+"PIE",
+"SPA"
+],
+"fleet_adjacent": [
+"LYO",
+"PIE",
+"SPA"
+]
+},
+{
+"id": "MOS",
+"name": "Moscow",
+"kind": "land",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"LVN",
+"SEV",
+"STP",
+"UKR",
+"WAR"
+],
+"fleet_adjacent": []
+},
+{
+"id": "MUN",
+"name": "Munich",
+"kind": "land",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"BER",
+"BOH",
+"BUR",
+"KIE",
+"RUH",
+"SIL",
+"TYR"
+],
+"fleet_adjacent": []
+},
+{
+"id": "NAF",
+"name": "North Africa",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"TUN"
+],
+"fleet_adjacent": [
+"MAO",
+"TUN",
+"WES"
+]
+},
+{
+"id": "NAO",
+"name": "North Atlantic Ocean",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"CLY",
+"IRI",
+"LVP",
+"MAO",
+"NWG"
+]
+},
+{
+"id": "NAP",
+"name": "Naples",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"APU",
+"ROM"
+],
+"fleet_adjacent": [
+"APU",
+"ION",
+"ROM",
+"TYS"
+]
+},
+{
+"id": "NTH",
+"name": "North Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"BEL",
+"DEN",
+"EDI",
+"ENG",
+"HEL",
+"HOL",
+"LON",
+"NWG",
+"NWY",
+"SKA",
+"YOR"
+]
+},
+{
+"id": "NWG",
+"name": "Norwegian Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"BAR",
+"CLY",
+"EDI",
+"NAO",
+"NTH",
+"NWY"
+]
+},
+{
+"id": "NWY",
+"name": "Norway",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"FIN",
+"STP",
+"SWE"
+],
+"fleet_adjacent": [
+"BAR",
+"NTH",
+"NWG",
+"SKA",
+"STP",
+"SWE"
+]
+},
+{
+"id": "PAR",
+"name": "Paris",
+"kind": "land",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"BRE",
+"BUR",
+"GAS",
+"PIC"
+],
+"fleet_adjacent": []
+},
+{
+"id": "PIC",
+"name": "Picardy",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"BEL",
+"BRE",
+"BUR",
+"PAR"
+],
+"fleet_adjacent": [
+"BEL",
+"BRE",
+"ENG"
+]
+},
+{
+"id": "PIE",
+"name": "Piedmont",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"MAR",
+"TUS",
+"TYR",
+"VEN"
+],
+"fleet_adjacent": [
+"LYO",
+"MAR",
+"TUS"
+]
+},
+{
+"id": "POR",
+"name": "Portugal",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"SPA"
+],
+"fleet_adjacent": [
+"MAO",
+"SPA"
+]
+},
+{
+"id": "PRU",
+"name": "Prussia",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"BER",
+"LVN",
+"SIL",
+"WAR"
+],
+"fleet_adjacent": [
+"BAL",
+"BER",
+"LVN"
+]
+},
+{
+"id": "ROM",
+"name": "Rome",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"APU",
+"NAP",
+"TUS",
+"VEN"
+],
+"fleet_adjacent": [
+"NAP",
+"TUS",
+"TYS"
+]
+},
+{
+"id": "RUH",
+"name": "Ruhr",
+"kind": "land",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"BEL",
+"BUR",
+"HOL",
+"KIE",
+"MUN"
+],
+"fleet_adjacent": []
+},
+{
+"id": "RUM",
+"name": "Rumania",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"BUD",
+"BUL",
+"GAL",
+"SER",
+"SEV",
+"UKR"
+],
+"fleet_adjacent": [
+"BLA",
+"BUL",
+"SEV"
+]
+},
+{
+"id": "SER",
+"name": "Serbia",
+"kind": "land",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"ALB",
+"BUD",
+"BUL",
+"GRE",
+"RUM",
+"TRI"
+],
+"fleet_adjacent": []
+},
+{
+"id": "SEV",
+"name": "Sevastopol",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"ARM",
+"MOS",
+"RUM",
+"UKR"
+],
+"fleet_adjacent": [
+"ARM",
+"BLA",
+"RUM"
+]
+},
+{
+"id": "SIL",
+"name": "Silesia",
+"kind": "land",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"BER",
+"BOH",
+"GAL",
+"MUN",
+"PRU",
+"WAR"
+],
+"fleet_adjacent": []
+},
+{
+"id": "SKA",
+"name": "Skagerrak",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"DEN",
+"NTH",
+"NWY",
+"SWE"
+]
+},
+{
+"id": "SMY",
+"name": "Smyrna",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"ANK",
+"ARM",
+"CON",
+"SYR"
+],
+"fleet_adjacent": [
+"AEG",
+"CON",
+"EAS",
+"SYR"
+]
+},
+{
+"id": "SPA",
+"name": "Spain",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [
+"SPA/NC",
+"SPA/SC"
+],
+"army_adjacent": [
+"GAS",
+"MAR",
+"POR"
+],
+"fleet_adjacent": [
+"GAS",
+"LYO",
+"MAO",
+"MAR",
+"POR",
+"WES"
+]
+},
+{
+"id": "STP",
+"name": "St Petersburg",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [
+"STP/NC",
+"STP/SC"
+],
+"army_adjacent": [
+"FIN",
+"LVN",
+"MOS",
+"NWY"
+],
+"fleet_adjacent": [
+"BAR",
+"BOT",
+"FIN",
+"LVN",
+"NWY"
+]
+},
+{
+"id": "SWE",
+"name": "Sweden",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"DEN",
+"FIN",
+"NWY"
+],
+"fleet_adjacent": [
+"BAL",
+"BOT",
+"DEN",
+"FIN",
+"NWY",
+"SKA"
+]
+},
+{
+"id": "SWI",
+"name": "Switzerland",
+"kind": "land",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": []
+},
+{
+"id": "SYR",
+"name": "Syria",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"ARM",
+"SMY"
+],
+"fleet_adjacent": [
+"EAS",
+"SMY"
+]
+},
+{
+"id": "TRI",
+"name": "Trieste",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"ALB",
+"BUD",
+"SER",
+"TYR",
+"VEN",
+"VIE"
+],
+"fleet_adjacent": [
+"ADR",
+"ALB",
+"VEN"
+]
+},
+{
+"id": "TUN",
+"name": "Tunis",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"NAF"
+],
+"fleet_adjacent": [
+"ION",
+"NAF",
+"TYS",
+"WES"
+]
+},
+{
+"id": "TUS",
+"name": "Tuscany",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"PIE",
+"ROM",
+"VEN"
+],
+"fleet_adjacent": [
+"LYO",
+"PIE",
+"ROM",
+"TYS"
+]
+},
+{
+"id": "TYR",
+"name": "Tyrolia",
+"kind": "land",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"BOH",
+"MUN",
+"PIE",
+"TRI",
+"VEN",
+"VIE"
+],
+"fleet_adjacent": []
+},
+{
+"id": "TYS",
+"name": "Tyrrhenian Sea",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"ION",
+"LYO",
+"NAP",
+"ROM",
+"TUN",
+"TUS",
+"WES"
+]
+},
+{
+"id": "UKR",
+"name": "Ukraine",
+"kind": "land",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"GAL",
+"MOS",
+"RUM",
+"SEV",
+"WAR"
+],
+"fleet_adjacent": []
+},
+{
+"id": "VEN",
+"name": "Venice",
+"kind": "coast",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"APU",
+"PIE",
+"ROM",
+"TRI",
+"TUS",
+"TYR"
+],
+"fleet_adjacent": [
+"ADR",
+"APU",
+"TRI"
+]
+},
+{
+"id": "VIE",
+"name": "Vienna",
+"kind": "land",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"BOH",
+"BUD",
+"GAL",
+"TRI",
+"TYR"
+],
+"fleet_adjacent": []
+},
+{
+"id": "WAL",
+"name": "Wales",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"LON",
+"LVP",
+"YOR"
+],
+"fleet_adjacent": [
+"ENG",
+"IRI",
+"LON",
+"LVP"
+]
+},
+{
+"id": "WAR",
+"name": "Warsaw",
+"kind": "land",
+"supply_centre": true,
+"coasts": [],
+"army_adjacent": [
+"GAL",
+"LVN",
+"MOS",
+"PRU",
+"SIL",
+"UKR"
+],
+"fleet_adjacent": []
+},
+{
+"id": "WES",
+"name": "Western Mediterranean",
+"kind": "sea",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [],
+"fleet_adjacent": [
+"LYO",
+"MAO",
+"NAF",
+"SPA",
+"TUN",
+"TYS"
+]
+},
+{
+"id": "YOR",
+"name": "Yorkshire",
+"kind": "coast",
+"supply_centre": false,
+"coasts": [],
+"army_adjacent": [
+"EDI",
+"LON",
+"LVP",
+"WAL"
+],
+"fleet_adjacent": [
+"EDI",
+"LON",
+"NTH"
+]
+}
+],
+"powers": [
+{
+"power": "AUSTRIA",
+"home_centres": [
+"BUD",
+"TRI",
+"VIE"
+]
+},
+{
+"power": "ENGLAND",
+"home_centres": [
+"EDI",
+"LON",
+"LVP"
+]
+},
+{
+"power": "FRANCE",
+"home_centres": [
+"BRE",
+"MAR",
+"PAR"
+]
+},
+{
+"power": "GERMANY",
+"home_centres": [
+"BER",
+"KIE",
+"MUN"
+]
+},
+{
+"power": "ITALY",
+"home_centres": [
+"NAP",
+"ROM",
+"VEN"
+]
+},
+{
+"power": "RUSSIA",
+"home_centres": [
+"MOS",
+"SEV",
+"STP",
+"WAR"
+]
+},
+{
+"power": "TURKEY",
+"home_centres": [
+"ANK",
+"CON",
+"SMY"
+]
+}
+]
+}

@@ -18,6 +18,7 @@ class GameRepository(Protocol):
     def create(self, map_name: str, seats: list[dict], public_briefing: str) -> tuple[str, RulesEngine]: ...
     def add(self, engine: RulesEngine) -> str: ...
     def get(self, game_id: str) -> RulesEngine: ...
+    def reading(self, game_id: str) -> AbstractContextManager[RulesEngine]: ...
     def save(self, game_id: str, engine: RulesEngine) -> None: ...
     def editing(self, game_id: str) -> AbstractContextManager[RulesEngine]: ...
     def describe_map(self, map_name: str) -> dict: ...
@@ -76,23 +77,28 @@ def create_app(repo: GameRepository) -> FastAPI:
 
     @app.get(f"{P}/games/{{game_id}}/status")
     def status(game_id: str):
-        return asdict(repo.get(game_id).status())
+        with repo.reading(game_id) as engine:
+            return asdict(engine.status())
 
     @app.get(f"{P}/games/{{game_id}}/phases")
     def phases(game_id: str):
-        return repo.get(game_id).phases()
+        with repo.reading(game_id) as engine:
+            return engine.phases()
 
     @app.get(f"{P}/games/{{game_id}}/seats/{{seat}}/view")
     def view(game_id: str, seat: str):
-        return asdict(repo.get(game_id).view(seat))
+        with repo.reading(game_id) as engine:
+            return asdict(engine.view(seat))
 
     @app.get(f"{P}/games/{{game_id}}/seats/{{seat}}/legal")
     def legal(game_id: str, seat: str):
-        return repo.get(game_id).legal_orders(seat)
+        with repo.reading(game_id) as engine:
+            return engine.legal_orders(seat)
 
     @app.post(f"{P}/games/{{game_id}}/seats/{{seat}}/check")
     def check(game_id: str, seat: str, body: Orders):
-        return _check_json(repo.get(game_id).check(seat, body.orders))
+        with repo.reading(game_id) as engine:
+            return _check_json(engine.check(seat, body.orders))
 
     @app.put(f"{P}/games/{{game_id}}/seats/{{seat}}/orders")
     def submit(game_id: str, seat: str, body: Orders):
@@ -105,7 +111,8 @@ def create_app(repo: GameRepository) -> FastAPI:
 
     @app.get(f"{P}/games/{{game_id}}/seats/{{seat}}/orders")
     def submitted(game_id: str, seat: str):
-        return {"orders": repo.get(game_id).submitted(seat)}
+        with repo.reading(game_id) as engine:
+            return {"orders": engine.submitted(seat)}
 
     @app.post(f"{P}/games/{{game_id}}/adjudicate")
     def adjudicate(game_id: str):
@@ -115,25 +122,31 @@ def create_app(repo: GameRepository) -> FastAPI:
 
     @app.get(f"{P}/games/{{game_id}}/acts")
     def acts(game_id: str):
-        return [asdict(a) for a in repo.get(game_id).acts()]
+        with repo.reading(game_id) as engine:
+            return [asdict(a) for a in engine.acts()]
 
     @app.get(f"{P}/games/{{game_id}}/seats/{{seat}}/ambition")
     def ambition(game_id: str, seat: str):
-        status = repo.get(game_id).ambition(seat)
+        with repo.reading(game_id) as engine:
+            status = engine.ambition(seat)
         return asdict(status) if status else None
 
     @app.post(f"{P}/games/{{game_id}}/fork", status_code=201)
     def fork(game_id: str, body: Fork):
-        return {"game_id": repo.add(repo.get(game_id).fork(body.phase))}
+        with repo.reading(game_id) as engine:
+            copy = engine.fork(body.phase)
+        return {"game_id": repo.add(copy)}
 
     @app.post(f"{P}/games/{{game_id}}/judge")
     def judge(game_id: str, body: Judge):
-        return {"verdicts": repo.get(game_id).judge(body.phase, body.commitments)}
+        with repo.reading(game_id) as engine:
+            return {"verdicts": engine.judge(body.phase, body.commitments)}
 
     @app.post(f"{P}/games/{{game_id}}/simulate")
     def simulate(game_id: str, body: Simulate):
         try:
-            return asdict(repo.get(game_id).simulate(body.orders))
+            with repo.reading(game_id) as engine:
+                return asdict(engine.simulate(body.orders))
         except SimulationRefused as refused:
             return JSONResponse({seat: _check_json(c) for seat, c in refused.checks.items()}, status_code=422)
 
