@@ -152,3 +152,23 @@ def test_whole_engine_survives_serialisation(engine):
     copy = engine_from_dict(json.loads(json.dumps(engine.to_dict())))
     assert copy.view("MILAN") == engine.view("MILAN")
     assert copy.acts() == engine.acts()
+
+
+def test_status(engine):
+    s = engine.status()
+    assert s.phase == "S1901M"
+    assert [(x.seat, x.power, x.eliminated, x.has_orders) for x in s.seats] == [("MILAN", "ITALY", False, True), ("VIENNA", "AUSTRIA", False, True)]
+    assert sorted(s.centres["AUSTRIA"]) == ["BUD", "TRI", "VIE"]
+
+
+def test_in_a_retreat_phase_only_dislodged_seats_have_orders():
+    e = new_engine(map_name="standard", seats=SEATS)
+    e.adjudicator.place_units({"ITALY": ["A TYR", "A VEN"], "AUSTRIA": ["A TRI"]})
+    e.submit("MILAN", ["A VEN - TRI", "A TYR S A VEN - TRI"])
+    e.adjudicate()
+    assert {x.seat: x.has_orders for x in e.status().seats} == {"MILAN": False, "VIENNA": True}
+
+
+def test_phases_played(engine):
+    engine.adjudicate()
+    assert engine.phases() == ["S1901M", "F1901M"]

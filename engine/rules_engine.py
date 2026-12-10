@@ -82,6 +82,21 @@ class AmbitionStatus:
     grades: dict[int, str]
 
 
+@dataclass(frozen=True)
+class SeatStatus:
+    seat: str
+    power: str
+    eliminated: bool
+    has_orders: bool
+
+
+@dataclass(frozen=True)
+class Status:
+    phase: str
+    seats: list[SeatStatus]
+    centres: dict[str, list[str]]
+
+
 @dataclass
 class _Snapshot:
     adjudicator: dict
@@ -136,6 +151,17 @@ class RulesEngine:
     def submitted(self, seat: str) -> list[str]:
         self._seat(seat)
         return list(self.submitted_orders.get(seat, []))
+
+    def status(self) -> Status:
+        board = self.adjudicator.board()
+        seats = [SeatStatus(seat=s.seat, power=s.power,
+                            eliminated=not board.units.get(s.power) and not board.centres.get(s.power),
+                            has_orders=bool(self.adjudicator.legal_orders(s.power))) for s in self.seats]
+        return Status(phase=board.phase, seats=seats, centres={p: list(c) for p, c in board.centres.items()})
+
+    def phases(self) -> list[str]:
+        """Phases started so far, oldest first (each has a snapshot to fork from)."""
+        return list(self.snapshots)
 
     def acts(self) -> list[Act]:
         return list(self.acts_log)

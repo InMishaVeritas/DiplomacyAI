@@ -35,6 +35,9 @@ class Adjudicator(Protocol):
     def snapshot(self) -> dict:
         """JSON-safe copy of the whole game state."""
 
+    def describe_map(self) -> dict:
+        """Provinces (kind, supply centre, coasts, army and fleet adjacencies) and powers' home centres."""
+
 
 class AdjudicatorFactory(Protocol):
     def new_game(self, map_name: str) -> Adjudicator: ...

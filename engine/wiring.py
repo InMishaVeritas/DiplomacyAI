@@ -1,5 +1,7 @@
 """Composition root: the only place that chooses the concrete adjudicator."""
 from engine.adapters.paquette import PaquetteAdjudicator
+from engine.adapters.sqlite_repository import SqliteGameRepository
+from engine.http_app import create_app
 from engine.rules_engine import RulesEngine
 
 
@@ -17,3 +19,7 @@ def new_engine(map_name: str, seats: list[dict], public_briefing: str = "") -> R
 
 def engine_from_dict(d: dict) -> RulesEngine:
     return RulesEngine.from_dict(PaquetteFactory(), d)
+
+
+def make_engine_app(db_path):
+    return create_app(SqliteGameRepository(db_path, PaquetteFactory()))

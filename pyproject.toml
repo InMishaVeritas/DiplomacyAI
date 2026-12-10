@@ -2,12 +2,12 @@
 name = "diplomacyai"
 version = "0.1.0"
 requires-python = ">=3.12"
-dependencies = ["diplomacy==1.2.0"]
+dependencies = ["diplomacy==1.2.0", "fastapi==0.166.0", "uvicorn", "httpx==0.29.0", "pyyaml"]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "jsonschema"]
 
 [tool.pytest.ini_options]
-testpaths = ["engine/tests"]
+testpaths = ["engine/tests", "api/tests", "tests"]
 addopts = "-q"
-filterwarnings = ["ignore::DeprecationWarning:diplomacy.*"]
+filterwarnings = ["ignore::DeprecationWarning:diplomacy.*", "ignore:Using `httpx` with `starlette.testclient`"]

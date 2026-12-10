@@ -139,6 +139,25 @@ class PaquetteAdjudicator:
     def from_snapshot(cls, snapshot: dict) -> "PaquetteAdjudicator":
         return cls(from_saved_game_format(snapshot))
 
+    def describe_map(self) -> dict:
+        m = self._game.map
+        kinds = {"LAND": "land", "WATER": "sea", "COAST": "coast", "PORT": "coast"}
+        bases = sorted({loc.upper()[:3] for loc in m.locs})
+        names = {code.upper(): full.title() for full, code in m.loc_name.items()}
+        provinces = []
+        for p in bases:
+            coasts = sorted(c for c in (x.upper() for x in m.find_coasts(p)) if "/" in c)
+            fleet_from = coasts or [p]
+            provinces.append({
+                "id": p, "name": names.get(p, p),
+                "kind": kinds.get(m.area_type(p), "land"), "supply_centre": p in m.scs, "coasts": coasts,
+                "army_adjacent": [d for d in bases if d != p and m.abuts("A", p, "-", d)],
+                "fleet_adjacent": sorted({d[:3] for src in fleet_from for d in self.provinces()
+                                          if d[:3] != p and m.abuts("F", src, "-", d)}),
+            })
+        powers = [{"power": pw, "home_centres": sorted(m.homes.get(pw, []))} for pw in m.powers]
+        return {"id": m.name, "provinces": provinces, "powers": powers}
+
     # --- test and scenario set-up -------------------------------------------
     def place_units(self, units_by_power: dict[str, list[str]]) -> None:
         for power, units in units_by_power.items():

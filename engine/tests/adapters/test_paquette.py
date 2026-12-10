@@ -136,3 +136,15 @@ def test_snapshot_restores_an_identical_game():
     assert copy.board() == adj.board()
     copy.set_orders("ITALY", ["A VEN - TYR"])
     assert adj.current_orders("ITALY") == []           # independent games
+
+
+def test_describe_map(adj):
+    m = adj.describe_map()
+    by_id = {p["id"]: p for p in m["provinces"]}
+    assert by_id["ION"]["kind"] == "sea" and by_id["ION"]["supply_centre"] is False
+    assert by_id["ION"]["name"] == "Ionian Sea"
+    assert by_id["MUN"]["kind"] == "land" and by_id["MUN"]["fleet_adjacent"] == []
+    assert by_id["STP"]["coasts"] == ["STP/NC", "STP/SC"]
+    assert "BOT" in by_id["STP"]["fleet_adjacent"]
+    assert "TUN" not in by_id["APU"]["army_adjacent"]
+    assert len([p for p in m["provinces"] if p["supply_centre"]]) == 34
