@@ -135,7 +135,7 @@ The other six seats are court AIs. The aim is a game you can sit down and play.
     - the personality numbers and weights are a first guess, checked only by the integration test's coarse claims
     - threats and intents are not used yet
     - the acts endpoint's cursor is wrong when filtered by `by` or `against` (pre-existing); the court doesn't filter
-- **Milestone 4 (2026-12-10): human client v0, in progress.**
+- **Milestone 4 (2026-12-10): human client v0.**
   - **Page:** `client/` is a static page (HTML, CSS, one script, no build step) that talks only to `/v1` with the seat key, which it takes from the URL fragment. It shows:
     - your court: briefing, secret ambition and grade, the board, your promises with their verdicts
     - letters, with each proposal's terms in words and Accept/Refuse buttons
@@ -158,4 +158,4 @@ The other six seats are court AIs. The aim is a game you can sit down and play.
 
     The briefing's Markdown is rendered as elements, never as HTML. Engine tests check that every province has a shape and a unit spot (coasts too), that every centre has a spot, and that shapes and spots share one space.
   - **Launcher:** `./play.sh resume GAME_ID` carries on a game; it refuses to start when the ports are already in use.
-  - **Not yet tested:** the page in a real browser; there is no browser or JavaScript runtime here.
+  - **Browser test (2026-12-10):** played by hand in a real browser; it works.
