@@ -1,0 +1,524 @@
+{
+ "model": "qwen2.5:7b",
+ "ear": [
+  {
+   "case": "deal",
+   "s": 3.02,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "ITALY",
+      "type": "non_aggression",
+      "toward": "AUSTRIA"
+     },
+     {
+      "by": "ITALY",
+      "type": "keep_out",
+      "provinces": [
+       "TRI"
+      ]
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 1,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "mutual peace",
+   "s": 2.99,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "ITALY",
+      "type": "non_aggression",
+      "toward": "FRANCE"
+     },
+     {
+      "by": "FRANCE",
+      "type": "non_aggression",
+      "toward": "ITALY"
+     }
+    ]
+   },
+   "error": null,
+   "exact": true,
+   "hit": 2,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "two keep-outs",
+   "s": 2.99,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "ITALY",
+      "type": "keep_out",
+      "provinces": [
+       "PIE"
+      ]
+     },
+     {
+      "by": "FRANCE",
+      "type": "keep_out",
+      "provinces": [
+       "MAR"
+      ]
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 0,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "hold for keep-out",
+   "s": 2.94,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "ITALY",
+      "type": "hold",
+      "unit": "VEN"
+     },
+     {
+      "by": "AUSTRIA",
+      "type": "keep_out",
+      "provinces": [
+       "TYR"
+      ]
+     }
+    ]
+   },
+   "error": null,
+   "exact": true,
+   "hit": 2,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "support hold",
+   "s": 3.08,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "ITALY",
+      "type": "support_hold",
+      "unit": "TRI",
+      "target": "VEN"
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 0,
+   "gold": 2,
+   "got": 1
+  },
+  {
+   "case": "support move + alliance",
+   "s": 3.54,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "AUSTRIA",
+      "type": "support_move",
+      "unit": "TYR",
+      "target": "MUN",
+      "supported": "VEN"
+     },
+     {
+      "by": "AUSTRIA",
+      "type": "alliance",
+      "toward": "ITALY",
+      "against": "GERMANY"
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 1,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "move + keep-out",
+   "s": 2.98,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "TURKEY",
+      "type": "move",
+      "unit": "CON",
+      "target": "BUL"
+     },
+     {
+      "by": "RUSSIA",
+      "type": "keep_out",
+      "provinces": [
+       "BLA"
+      ]
+     }
+    ]
+   },
+   "error": null,
+   "exact": true,
+   "hit": 2,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "alliance",
+   "s": 3.05,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "ENGLAND",
+      "type": "alliance",
+      "toward": "FRANCE",
+      "against": "GERMANY"
+     },
+     {
+      "by": "FRANCE",
+      "type": "alliance",
+      "toward": "ENGLAND",
+      "against": "GERMANY"
+     }
+    ]
+   },
+   "error": null,
+   "exact": true,
+   "hit": 2,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "entente (a player's letter)",
+   "s": 2.92,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "ITALY",
+      "type": "alliance",
+      "toward": "TURKEY",
+      "against": "AUSTRIA"
+     },
+     {
+      "by": "TURKEY",
+      "type": "non_aggression",
+      "toward": "ITALY"
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 1,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "vassal oath",
+   "s": 1.79,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "TURKEY",
+      "type": "vassal_oath",
+      "toward": "RUSSIA"
+     }
+    ]
+   },
+   "error": null,
+   "exact": true,
+   "hit": 1,
+   "gold": 1,
+   "got": 1
+  },
+  {
+   "case": "flowery",
+   "s": 2.86,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "FRANCE",
+      "type": "non_aggression",
+      "toward": "ENGLAND"
+     },
+     {
+      "by": "ENGLAND",
+      "type": "non_aggression",
+      "toward": "FRANCE"
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 2,
+   "gold": 4,
+   "got": 2
+  },
+  {
+   "case": "ids",
+   "s": 2.83,
+   "read": null,
+   "error": null,
+   "exact": false,
+   "hit": 0,
+   "gold": 2,
+   "got": 0
+  },
+  {
+   "case": "french",
+   "s": 3.17,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "ITALY",
+      "type": "non_aggression",
+      "toward": "AUSTRIA"
+     },
+     {
+      "by": "AUSTRIA",
+      "type": "non_aggression",
+      "toward": "ITALY"
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 1,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "greeting",
+   "s": 0.66,
+   "read": null,
+   "error": null,
+   "exact": true,
+   "hit": 0,
+   "gold": 0,
+   "got": 0
+  },
+  {
+   "case": "grievance",
+   "s": 0.7,
+   "read": null,
+   "error": null,
+   "exact": true,
+   "hit": 0,
+   "gold": 0,
+   "got": 0
+  },
+  {
+   "case": "plain answer",
+   "s": 0.68,
+   "read": null,
+   "error": null,
+   "exact": true,
+   "hit": 0,
+   "gold": 0,
+   "got": 0
+  },
+  {
+   "case": "threat",
+   "s": 3.12,
+   "read": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "RUSSIA",
+      "type": "move",
+      "target": "VIE"
+     },
+     {
+      "by": "AUSTRIA",
+      "type": "move",
+      "target": "GAL"
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 0,
+   "gold": 0,
+   "got": 2
+  }
+ ],
+ "voice": [
+  {
+   "case": "AUSTRIA→ITALY proposal",
+   "s": 1.54,
+   "chars": 172,
+   "gist": "Italy, I propose this, for S1901M: I will not move against you; Italy will not move against me. Agreed?",
+   "letter": "Italy, for Spring 1901, let us maintain our peace. I shall not threaten your territories, and you may rest assured that you need not concern yourself with my flank. Agreed?",
+   "back": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "AUSTRIA",
+      "type": "non_aggression",
+      "toward": "ITALY"
+     },
+     {
+      "by": "ITALY",
+      "type": "non_aggression",
+      "toward": "AUSTRIA"
+     }
+    ]
+   },
+   "error": null,
+   "exact": true,
+   "hit": 2,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "ENGLAND→FRANCE proposal",
+   "s": 1.66,
+   "chars": 155,
+   "gist": "To the court of France, greetings. I propose this, for S1901M: I will keep out of ENG; France will keep out of ENG. Do you accept these terms?",
+   "letter": "To the court of France, greetings. For spring 1901, I propose that England remain clear of French interests and vice versa. Would you agree to these terms?",
+   "back": {
+    "kind": "proposal",
+    "phase": "S1901M",
+    "terms": [
+     {
+      "by": "ENGLAND",
+      "type": "non_aggression",
+      "toward": "FRANCE"
+     },
+     {
+      "by": "FRANCE",
+      "type": "non_aggression",
+      "toward": "ENGLAND"
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 0,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "TURKEY→RUSSIA proposal",
+   "s": 1.53,
+   "chars": 175,
+   "gist": "Russia, I propose this, for F1901M: Russia will keep out of BLA, ARM; I will not move against you. Agreed?",
+   "letter": "Russia, for the autumn of 1901, I propose that you remain neutral in matters concerning Armenia and the Black Sea. In return, I pledge not to engage your forces there. Agreed?",
+   "back": {
+    "kind": "proposal",
+    "phase": "F1901M",
+    "terms": [
+     {
+      "by": "RUSSIA",
+      "type": "keep_out",
+      "provinces": [
+       "BLA"
+      ]
+     },
+     {
+      "by": "TURKEY",
+      "type": "non_aggression",
+      "toward": "RUSSIA"
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 1,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "GERMANY→AUSTRIA proposal",
+   "s": 1.66,
+   "chars": 218,
+   "gist": "Austria, I propose this, for S1902M: Austria will support the move into BOH; I will keep out of TYR. Agreed?",
+   "letter": "My dear Austrian colleague, in view of the upcoming spring of 1902, may I suggest that you support our advance into Bohemia while I refrain from engaging in Tyrolia? Your agreement would be greatly appreciated. Agreed?",
+   "back": {
+    "kind": "proposal",
+    "phase": "S1902M",
+    "terms": [
+     {
+      "by": "AUSTRIA",
+      "type": "support_move",
+      "unit": "TYR",
+      "target": "BOH",
+      "supported": "BOH"
+     },
+     {
+      "by": "GERMANY",
+      "type": "keep_out",
+      "provinces": [
+       "TYR"
+      ]
+     }
+    ]
+   },
+   "error": null,
+   "exact": false,
+   "hit": 1,
+   "gold": 2,
+   "got": 2
+  },
+  {
+   "case": "FRANCE→GERMANY answer",
+   "s": 1.51,
+   "chars": 214,
+   "gist": "Germany, No.",
+   "letter": "Germany, I regret to inform you that we cannot accept your recent proposition for an alliance or any other offer. We have our own strategies to secure our interests in this ever-changing landscape of Europe. F1901M",
+   "back": null,
+   "error": null,
+   "exact": true,
+   "hit": 0,
+   "gold": 0,
+   "got": 0
+  },
+  {
+   "case": "RUSSIA→ENGLAND answer",
+   "s": 1.4,
+   "chars": 140,
+   "gist": "To the court of England, greetings. We accept, and will hold to our word.",
+   "letter": "To the court of England, greetings. We accept, and will hold to our word. This spring 1901 we see mutual benefit in upholding our agreement.",
+   "back": null,
+   "error": null,
+   "exact": true,
+   "hit": 0,
+   "gold": 0,
+   "got": 0
+  }
+ ]
+}
