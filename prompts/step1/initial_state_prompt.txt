@@ -1,0 +1,21 @@
+OPENING ASSESSMENT
+Your Power: {power_name}
+
+The game is about to begin. Before any message is sent, decide how you see the other rulers and what you will pursue, in the light of your secret ambition, the interests of your state, your character and the oaths in force.
+
+TASK
+1. Set your opening relationship toward each other power, using only these labels: {allowed_labels_str}.
+2. Write 3 to 5 concrete goals for the first two years that serve your secret ambition. Do not copy the ambition word for word: say what you will do about it.
+
+RESPONSE FORMAT
+Return ONLY a JSON object with this structure:
+
+{{
+  "initial_relationships": {{
+    "POWER_NAME": "Neutral"
+  }},
+  "initial_goals": [
+    "goal 1",
+    "goal 2"
+  ]
+}}

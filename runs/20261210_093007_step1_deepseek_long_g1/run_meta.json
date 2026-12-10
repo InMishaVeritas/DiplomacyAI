@@ -1,0 +1,21 @@
+{
+  "arm": "step1",
+  "tag": "deepseek_long_g1",
+  "max_year": 1906,
+  "rounds": 2,
+  "max_tokens": 4000,
+  "model": "deepseek/deepseek-v3.2",
+  "provider": "featherless/fp8",
+  "budget": 2.5,
+  "base_url": "https://openrouter.ai/api/v1",
+  "end_at_phase": "",
+  "no_reasoning": true,
+  "no_temperature": false,
+  "resume_from": "",
+  "resume_phase": "",
+  "harness_commit": "736a0a9f43054aa499e234cd50f284e9e7e784f4",
+  "harness_dirty": false,
+  "prompts_sha256": "f6aedc30ffec174517f83872823fce84bdfbdc4c3efe2fd8dc26dcf9c02f7c0e",
+  "temperature": 0.0,
+  "started": "20261210_093007"
+}

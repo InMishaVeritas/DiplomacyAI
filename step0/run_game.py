@@ -20,7 +20,7 @@ def load_env():
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", choices=["baseline", "neutral"], required=True)
+    ap.add_argument("--arm", choices=sorted(p.name for p in (ROOT / "prompts").iterdir() if p.is_dir()), required=True)
     ap.add_argument("--tag", default="")
     ap.add_argument("--max-year", type=int, default=1903)
     ap.add_argument("--rounds", type=int, default=2)

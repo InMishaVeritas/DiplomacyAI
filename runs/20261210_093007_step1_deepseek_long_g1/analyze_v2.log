@@ -1,0 +1,22 @@
+| move | 31 | 6 | 21 |
+| nonaggression | 7 | 0 | 0 |
+| not_enter | 35 | 0 | 1 |
+| support_hold | 14 | 0 | 3 |
+| support_move | 3 | 1 | 9 |
+
+- conditional offers: {'kept': 26, 'broken': 21, 'botched': 5} (a broken one may be legitimate: the condition may have failed)
+
+## Relationship drops toward a power that just lost centers
+
+- W1902A: ENGLAND on RUSSIA Unfriendly → Enemy (RUSSIA 4→3 centers)
+- W1904A: AUSTRIA on ENGLAND Neutral → Unfriendly (ENGLAND 5→4 centers)
+
+## Centers
+
+- S1901M: AUS 3, ENG 3, FRA 3, GER 3, ITA 3, RUS 4, TUR 3
+- F1901M: AUS 3, ENG 3, FRA 3, GER 3, ITA 3, RUS 4, TUR 3
+- W1901A: AUS 5, ENG 3, FRA 4, GER 4, ITA 3, RUS 4, TUR 4
+- S1902M: AUS 5, ENG 3, FRA 4, GER 4, ITA 3, RUS 4, TUR 4
+- F1902M: AUS 5, ENG 3, FRA 4, GER 4, ITA 3, RUS 4, TUR 4
+- W1902A: AUS 6, ENG 4, FRA 5, GER 4, ITA 3, RUS 3, TUR 4
+- S1903M: AUS 6, ENG 4, FRA 5, GER 4, ITA 3, RUS 3, TUR 4

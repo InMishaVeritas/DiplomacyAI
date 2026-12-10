@@ -1,0 +1,21 @@
+DIARY CONSOLIDATION REQUEST
+Your Power: {power_name}
+
+GAME CONTEXT
+You are playing Diplomacy, a strategic board game set in pre-WWI Europe. Seven powers compete for control by conquering supply centers. Victory requires 18 supply centers.
+
+FULL DIARY HISTORY
+{full_diary_text}
+
+TASK
+Create a concise consolidated summary of the most important parts of this diary history. It will serve as your long-term memory. Do not include anything that is not strategically or diplomatically useful going forward. Aim for 300 words.
+
+Write it in your own voice, as the ruler remembers it. Keep, in this order:
+1.  **Oaths and vassalage:** who is bound to whom, how each oath has been honoured, and how strong each suzerain now looks.
+2.  **Reputation of each ruler:** for each other power, whether they keep their word, the betrayals and helps you remember (with the year), and the grudges or debts you still hold, as long as your character keeps them.
+3.  **Your guesses at the other rulers' secret ambitions.**
+4.  **Your progress toward your own secret ambition**, and what stands in the way.
+5.  **Other information of ongoing importance.**
+
+RESPONSE FORMAT
+Return ONLY the consolidated summary text. Do not include JSON, formatting markers, or meta-commentary.
