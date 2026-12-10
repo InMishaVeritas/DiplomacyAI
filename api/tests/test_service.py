@@ -114,8 +114,11 @@ def test_message_events_and_unread_count(svc):
     assert svc.view(seat["VIENNA"], gid, None)["unread_messages"] == 0
 
 
-def test_messages_only_during_negotiation_and_to_seats_that_exist(svc):
-    gid, seat, _ = new_game(svc, rules={"negotiation_rounds": 0})
+def test_with_rounds_messages_only_during_negotiation_and_to_seats_that_exist(svc):
+    gid, seat, _ = new_game(svc, rules={"negotiation_rounds": 1})
+    svc.ready(seat["MILAN"], gid, "negotiation", 1)
+    svc.ready(seat["VIENNA"], gid, "negotiation", 1)
+    assert svc.game(seat["MILAN"], gid)["stage"] == "orders"
     with pytest.raises(WrongStage):
         svc.send_message(seat["MILAN"], gid, {"to": "VIENNA", "text": "too late"})
     gid, seat, _ = new_game(svc)
@@ -143,7 +146,7 @@ def test_rounds_then_orders_then_adjudication(svc, engine):
     assert engine.adjudicated == [("e1", "S1901M")]
     g = svc.game(seat["MILAN"], gid)
     assert (g["phase"], g["stage"], g["round"]) == ("F1901M", "negotiation", 1)
-    types = [e["type"] for e in svc.events(seat["VIENNA"], gid)["events"]]
+    types = [e["type"] for e in svc.events(seat["VIENNA"], gid)["events"] if e["type"] != "seat_ready"]
     assert types == ["phase_started", "round_started", "stage_changed", "phase_resolved", "phase_started"]
 
 
@@ -240,7 +243,8 @@ def test_events_after_a_cursor(svc):
     svc.ready(seat["MILAN"], gid, "negotiation", 1)
     svc.ready(seat["VIENNA"], gid, "negotiation", 1)
     newer = svc.events(seat["MILAN"], gid, after=first["cursor"])
-    assert [e["type"] for e in newer["events"]] == ["round_started"]
+    assert [e["type"] for e in newer["events"]] == ["seat_ready", "seat_ready", "round_started"]
+    assert [e.get("seat") for e in newer["events"]] == ["MILAN", "VIENNA", None]
 
 
 def test_acts_drop_empty_fields(svc):

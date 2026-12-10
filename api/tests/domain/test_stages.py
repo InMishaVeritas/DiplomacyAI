@@ -3,7 +3,7 @@ from datetime import datetime, timedelta
 
 import pytest
 
-from api.domain.stages import AlreadyReady, Rules, WrongStage, advance, is_due, mark_ready, needs_warning, open_phase
+from api.domain.stages import AlreadyReady, Rules, WrongStage, advance, is_due, mark_ready, needs_warning, open_phase, unready
 
 T0 = datetime(2026, 12, 10, 12, 0, 0)
 SEATS = {"MILAN", "VIENNA"}
@@ -70,6 +70,11 @@ def test_advance_through_rounds_then_orders_then_adjudication():
     assert (step, c.stage, c.round, c.deadline) == ("orders_started", "orders", None, T0 + timedelta(seconds=140))
     c, step = advance(c, r, T0 + timedelta(seconds=30))
     assert (step, c.stage) == ("adjudicate", "resolved")
+
+
+def test_unready_takes_seats_back_out_of_the_ready_set():
+    c = mark_ready(mark_ready(open_phase("S1901M", rules(), T0), "MILAN", "negotiation", 1), "VIENNA", "negotiation", 1)
+    assert unready(c, {"MILAN", "PARIS"}).ready == frozenset({"VIENNA"})
 
 
 def test_advance_a_resolved_phase_is_an_error():

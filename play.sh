@@ -40,7 +40,7 @@ trap 'kill $PIDS 2>/dev/null' EXIT
 for i in $(seq 1 80); do curl -s -o /dev/null $API/docs && curl -s -o /dev/null http://127.0.0.1:8401/docs && break; sleep 0.25; done
 
 if [ -z "${F:-}" ]; then
-  F=$($PY -m scenarios.new_game --api $API --end-year "$END" --rounds 2 --label "play_$SEAT" --out "$D/games" | sed -n 's/.*keys in //p')
+  F=$($PY -m scenarios.new_game --api $API --end-year "$END" --rounds 0 --label "play_$SEAT" --out "$D/games" | sed -n 's/.*keys in //p')
   [ -n "$F" ] || { echo "the game was not created (see $D/api.log)"; exit 1; }
 fi
 LINK=$($PY -c "import json,sys,urllib.parse as u; g=json.load(open(sys.argv[1])); print('$API/play/#' + u.urlencode({'game': g['game_id'], 'key': g['seat_keys'][sys.argv[2]]}))" "$F" "$SEAT")

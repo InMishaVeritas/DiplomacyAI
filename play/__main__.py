@@ -44,7 +44,7 @@ if a.model != "off":
         print(f"{why}: courts write templates and leave free text unread", flush=True)
 
 http = httpx.Client(base_url=created["api"], timeout=a.wait + 15)
-courts = make_courts(http, created["game_id"], keys, COURTS, voice=voice, ear=ear)
+courts = make_courts(http, created["game_id"], keys, COURTS, voice=voice, ear=ear, voice_to=set(a.human))
 print(f"court AIs playing {', '.join(sorted(courts))} in game {created['game_id']}, language: "
       f"{a.model if voice else 'templates'}", flush=True)
 print(run_threads(courts, wait_seconds=a.wait), flush=True)

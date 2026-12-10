@@ -196,3 +196,24 @@ The other six seats are court AIs. The aim is a game you can sit down and play.
     - Seven courts share one Ollama queue: the median call took 21 s in the live run. Fine for negotiation rounds, slow for many letters.
     - A closing word ("Regards.") at the end of a line is not stripped.
     - Free text sent to several seats, or to all, is not read.
+- **Seasons instead of negotiation rounds (2026-12-10).**
+  - **Why:** in a played game, the six courts were ready within a second of each stage opening, and every stage then waited for the human. Three ready clicks per season (two rounds and orders), two of them closing nearly empty rounds, made the waiting.
+  - **Rule:** with `negotiation_rounds: 0` a phase is one stage. Seats send letters and orders together, say ready once, and the phase resolves when all are ready. `./play.sh` creates these games. Rounds are still available for parity runs with the Step 0/1 harness.
+  - **API:**
+    - Accepting a proposal in a season takes both parties out of the ready set, because their orders may predate the deal. In round mode nothing changes, since orders come after the talks.
+    - `GET /games/{id}` lists the ready seats, and a public `seat_ready` event wakes seats waiting on one.
+  - **Court:**
+    - It answers mail whenever it arrives and makes its offers once per movement season.
+    - It re-plans its orders whenever the deals covering the season change.
+    - It says ready once each of its offers is answered or its recipient is ready, so a court never waits on a human who has already said ready.
+  - **Voice for people only:** courts read each other's content, never the prose, so the voice writes only letters to human seats (`voice_to`). In the live run this took the model from 53 calls to 5 per year.
+  - **Client:** shows "Spring 1906", "Autumn 1906 retreats" and "Winter 1906 builds", accepts and refuses proposals during the season, labels the button "Ready: end Spring 1906", and lists who it is waiting for.
+  - **Tests:**
+    - the clock's `unready`
+    - service tests for seasons: one stage, the ready list, the event, and the reopening on accept only
+    - end to end: courts play seasons to the end, every offer is answered within its season, deals are judged, a free-text deal is sealed within the season and Austria re-plans and keeps it, and the voice writes only to the human
+  - **Live run** (real ports, qwen2.5:14b, scripted Italy):
+    - The next season opened 0.0–0.1 s after Italy said ready.
+    - The courts were ready 44 s into Spring 1901, mostly loading the model, and 8 s into Autumn.
+    - 5 model calls, none failed.
+  - **Not tested:** the client changes in a real browser (no JavaScript runtime here).

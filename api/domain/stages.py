@@ -1,5 +1,8 @@
 """The clock of one phase: negotiation rounds, then orders, then adjudication.
 
+With negotiation_rounds 0 a phase is one season-long stage ("orders"): seats talk and order at once, and the
+phase resolves when all are ready. Rounds remain for parity runs with the Step 0/1 harness.
+
 Pure: the current time is always passed in, never read. The API service decides what to do on each step
 (emit events, ask the engine to adjudicate); this module only says which step comes next and when.
 """
@@ -55,6 +58,11 @@ def mark_ready(clock: PhaseClock, seat: str, stage: str, round: int | None) -> P
     if seat in clock.ready:
         raise AlreadyReady(f"{seat} is already ready for this stage")
     return replace(clock, ready=clock.ready | {seat})
+
+
+def unready(clock: PhaseClock, seats: set[str]) -> PhaseClock:
+    """Take seats back out of the ready set: their stage is open to them again (a deal they just sealed)."""
+    return replace(clock, ready=clock.ready - set(seats))
 
 
 def is_due(clock: PhaseClock, expected: set[str], now: datetime) -> bool:

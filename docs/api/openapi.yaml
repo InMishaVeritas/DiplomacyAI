@@ -385,7 +385,14 @@ components:
       type: object
       properties:
         max_year: { type: integer, examples: [1906] }
-        negotiation_rounds: { type: integer, minimum: 0, default: 2 }
+        negotiation_rounds:
+          type: integer
+          minimum: 0
+          default: 2
+          description: |
+            0: seasons. Each phase is one stage (orders): seats send messages and orders at once and say ready once;
+            accepting a proposal takes both parties out of the ready set. 1 or more: that many negotiation rounds
+            (messages only), then an orders stage (parity with the Step 0/1 harness).
         deadlines:
           type: object
           description: Seconds per stage. 0 = wait until every seat is ready.
@@ -470,6 +477,7 @@ components:
         stage: { $ref: '#/components/schemas/Stage' }
         round: { type: ['integer', 'null'], description: Current negotiation round (null outside negotiation) }
         deadline: { type: [string, 'null'], format: date-time }
+        ready: { type: array, items: { $ref: '#/components/schemas/SeatId' }, description: Seats that said ready for the current stage }
         seats:
           type: array
           items:
@@ -737,12 +745,13 @@ components:
         at: { type: string, format: date-time }
         type:
           type: string
-          enum: [phase_started, stage_changed, round_started, message_received, deadline_soon, phase_resolved, game_finished, commitment_made, commitment_judged]
+          enum: [phase_started, stage_changed, round_started, seat_ready, message_received, deadline_soon, phase_resolved, game_finished, commitment_made, commitment_judged]
         phase: { $ref: '#/components/schemas/PhaseName' }
         stage: { $ref: '#/components/schemas/Stage' }
         round: { type: integer }
         message_id: { type: string }
         commitment_id: { type: string }
+        seat: { $ref: '#/components/schemas/SeatId', description: 'seat_ready: the seat that said ready' }
         verdict: { type: string, enum: [kept, broken, uncheckable] }
         deadline: { type: string, format: date-time }
 

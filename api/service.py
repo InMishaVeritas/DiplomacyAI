@@ -141,7 +141,7 @@ class GameService:
         c = _clock_from_dict(g["clock"])
         status = self.engine.status(g["engine_id"])
         return {"game_id": game_id, "label": g["label"], "map": g["map"], "status": g["status"], "phase": status["phase"],
-                "stage": c.stage, "round": c.round, "deadline": _iso(c.deadline),
+                "stage": c.stage, "round": c.round, "deadline": _iso(c.deadline), "ready": sorted(c.ready),
                 "seats": [{"seat": s["seat"], "power": s["power"], "eliminated": s["eliminated"]} for s in status["seats"]],
                 "rules": g["rules"], "forked_from": g["forked_from"]}
 
@@ -203,6 +203,7 @@ class GameService:
             g = self._running(game_id)
             g["clock"] = _clock_to_dict(stages.mark_ready(_clock_from_dict(g["clock"]), seat, stage, round))
             self.store.put_game(game_id, g)
+            self._event(game_id, None, "seat_ready", g, seat=seat)       # wakes seats waiting on this one
             self._progress(game_id)
 
     # --- messages and notes ---------------------------------------------------------------
@@ -214,7 +215,8 @@ class GameService:
     def _send_message(self, game_id: str, sender: str, body: dict) -> dict:
         g = self._running(game_id)
         c = _clock_from_dict(g["clock"])
-        if c.stage != "negotiation":
+        seasonal = g["rules"]["negotiation_rounds"] == 0           # one stage per season: talk while ordering
+        if c.stage != "negotiation" and not (seasonal and c.stage == "orders"):
             raise WrongStage("Messages can only be sent during negotiation")
         to = body.get("to")
         recipients = [to] if isinstance(to, str) else list(to or [])
@@ -242,6 +244,9 @@ class GameService:
                 cid = self.store.add_commitment(game_id, made | {"proposal": str(proposal["id"]), "accepted_by": sender, "verdicts": []})
                 for party in made["parties"]:
                     self._event(game_id, party, "commitment_made", g, commitment_id=cid)
+            if seasonal:                           # their orders may predate the deal: reopen them (rounds order after talks)
+                g["clock"] = _clock_to_dict(stages.unready(c, {proposal["sender"], sender}))
+                self.store.put_game(game_id, g)
         return self._message_out({"id": msg_id, "phase": c.phase, "round": c.round, "sender": sender, "to": recipients,
                                   "text": text, "content": content, "reply_to": body.get("reply_to"), "sent_at": sent_at})
 
@@ -479,11 +484,12 @@ class GameService:
     def _message_out(m: dict) -> dict:
         return m | {"id": str(m["id"])}
 
-    def _event(self, game_id: str, seat: str | None, kind: str, g: dict, **extra) -> None:
+    def _event(self, game_id: str, audience: str | None, kind: str, g: dict, **extra) -> None:
+        """Record an event for one seat (audience), or for everyone (None)."""
         c = _clock_from_dict(g["clock"])
         data = {"type": kind, "at": _iso(self.now()), "phase": c.phase, "stage": c.stage, "round": c.round,
                 "deadline": _iso(c.deadline)} | extra
-        self.store.add_event(game_id, seat, {k: v for k, v in data.items() if v is not None})
+        self.store.add_event(game_id, audience, {k: v for k, v in data.items() if v is not None})
 
     def _engine(self, call):
         try:

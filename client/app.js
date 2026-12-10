@@ -55,7 +55,7 @@ function contentBlock(m) {
   if (!c) return null;
   const box = el("div", { class: "terms" });
   if (c.kind === "proposal") {
-    box.append(el("div", {}, el("strong", {}, "Proposal"), c.phase ? ` for ${c.phase}` : "", c.until ? ` until ${c.until}` : ""));
+    box.append(el("div", {}, el("strong", {}, "Proposal"), c.phase ? ` for ${season(c.phase)}` : "", c.until ? ` until ${season(c.until)}` : ""));
     box.append(el("ul", {}, ...c.terms.map((t) => el("li", {}, termText(t)))));
     if (c.kind === "proposal" && m.sender !== S.view.seat && expired(m)) box.append(el("div", { class: "small" }, "Expired."));
     else if (canAnswer(m)) {
@@ -82,9 +82,24 @@ function expired(m) {
   return phaseBefore(c.until || c.phase || m.phase, S.view.phase) < 0;
 }
 
+/* S1906M → "Spring 1906", F1906R → "Autumn 1906 retreats", W1906A → "Winter 1906 builds". */
+function season(phase) {
+  if (!/^[SFW]\d{4}[MRA]$/.test(phase || "")) return phase || "";
+  return `${{ S: "Spring", F: "Autumn", W: "Winter" }[phase[0]]} ${phase.slice(1, 5)}${{ M: "", R: " retreats", A: " builds" }[phase[5]]}`;
+}
+
+/* Seasons (negotiation_rounds 0): one stage per season, where letters and orders go together. */
+function seasonal() {
+  return S.game.rules.negotiation_rounds === 0;
+}
+
+function talking() {
+  return S.view.stage === "negotiation" || (seasonal() && S.view.stage === "orders");
+}
+
 function canAnswer(m) {
   const me = S.view.seat;
-  if (m.sender === me || !(m.to.includes(me) || m.to.includes("ALL")) || S.view.stage !== "negotiation" || expired(m)) return false;
+  if (m.sender === me || !(m.to.includes(me) || m.to.includes("ALL")) || !talking() || expired(m)) return false;
   return !S.messages.some((x) => x.sender === me && String(x.reply_to) === String(m.id) && x.content && x.content.kind === "answer");
 }
 
@@ -99,11 +114,15 @@ function renderHeader() {
   $("title").textContent = `${title(v.seat)}, ${title(v.me.power)}`;
   const round = v.stage === "negotiation" && v.round ? `, round ${v.round} of ${g.rules.negotiation_rounds}` : "";
   const deadline = v.deadline ? `, until ${new Date(v.deadline).toLocaleTimeString()}` : "";
-  $("clock").textContent = g.status === "finished" ? "The game is over." : `${v.phase}: ${v.stage}${round}${deadline}`;
+  const stage = seasonal() ? "" : `: ${v.stage}${round}`;
+  const others = g.seats.filter((s) => !s.eliminated && s.seat !== v.seat);
+  const waiting = others.filter((s) => !(g.ready || []).includes(s.seat)).map((s) => title(s.seat));
+  const who = v.me.ready && waiting.length ? ` · waiting for ${waiting.join(", ")}` : "";
+  $("clock").textContent = g.status === "finished" ? "The game is over." : `${season(v.phase)}${stage}${deadline}${who}`;
   const ready = $("ready");
   ready.disabled = g.status !== "running" || !["negotiation", "orders"].includes(v.stage) || v.me.ready;
   ready.classList.toggle("is-ready", !!v.me.ready);
-  ready.textContent = v.me.ready ? "Waiting for the others" : v.stage === "orders" ? "Ready: resolve" : "Ready: next round";
+  ready.textContent = v.me.ready ? "Waiting for the others" : v.stage === "orders" ? `Ready: end ${season(v.phase)}` : "Ready: next round";
 }
 
 /* The briefing's Markdown subset (# headings, - lists, paragraphs, **bold**) as DOM nodes: never as HTML. */
@@ -134,8 +153,8 @@ function renderCourt(ambitions) {
       el("td", {}, title(power)), el("td", {}, `${b.centres.length}: ${b.centres.join(" ")}`), el("td", {}, b.units.join(", "))));
   $("board").tBodies[0].replaceChildren(...rows);
   $("commitments").replaceChildren(...(S.commitments.length ? S.commitments.map((c) => el("li", {},
-    termText(c.term), el("span", { class: "small" }, ` (${c.from_phase}${c.until_phase !== c.from_phase ? "–" + c.until_phase : ""}) `),
-    ...c.verdicts.map((v) => el("span", { class: `verdict-${v.verdict}` }, ` ${v.phase}: ${v.verdict}`)))) : [el("li", { class: "small" }, "None yet.")]));
+    termText(c.term), el("span", { class: "small" }, ` (${season(c.from_phase)}${c.until_phase !== c.from_phase ? " – " + season(c.until_phase) : ""}) `),
+    ...c.verdicts.map((v) => el("span", { class: `verdict-${v.verdict}` }, ` ${season(v.phase)}: ${v.verdict}`)))) : [el("li", { class: "small" }, "None yet.")]));
 }
 
 function renderLetters() {
@@ -145,7 +164,7 @@ function renderLetters() {
   withSel.value = keep;
   const shown = S.messages.filter((m) => !keep || m.sender === keep || m.to.includes(keep) || (m.to.includes("ALL") && m.sender === keep));
   $("letters").replaceChildren(...shown.slice().reverse().map((m) => el("li", { class: m.sender === me ? "mine" : "" },
-    el("div", { class: "meta" }, `#${m.id} · ${m.phase}${m.round ? " r" + m.round : ""} · ${title(m.sender)} → ${m.to.map(title).join(", ")}`),
+    el("div", { class: "meta" }, `#${m.id} · ${season(m.phase)}${m.round ? " r" + m.round : ""} ·${title(m.sender)} → ${m.to.map(title).join(", ")}`),
     m.text ? el("div", { class: "text" }, m.text) : null, contentBlock(m))));
   const to = $("compose-to"), keepTo = to.value;
   to.replaceChildren(...others.map((s) => el("option", { value: s }, title(s))), el("option", { value: "ALL" }, "Everyone (public)"));
@@ -164,7 +183,7 @@ function renderTermForm() {
   const phases = $("compose-phase");
   if (!phases.dataset.phase || phases.dataset.phase !== S.view.phase) {
     phases.dataset.phase = S.view.phase;
-    phases.replaceChildren(el("option", { value: "" }, `this phase (${S.view.phase})`));
+    phases.replaceChildren(el("option", { value: "" }, `this season (${season(S.view.phase)})`));
   }
 }
 
@@ -275,10 +294,11 @@ function showResult(result, box, heading) {
 
 function renderEvent(e) {
   const words = {
-    phase_started: `${e.phase} begins`, stage_changed: `${e.phase}: ${e.stage}`, round_started: `Round ${e.round}`,
-    message_received: `A letter arrived (#${e.message_id})`, deadline_soon: "The deadline is near", phase_resolved: `${e.phase} resolved`,
+    phase_started: `${season(e.phase)} begins`, stage_changed: `${season(e.phase)}: ${e.stage}`, round_started: `Round ${e.round}`,
+    message_received: `A letter arrived (#${e.message_id})`, deadline_soon: "The deadline is near", phase_resolved: `${season(e.phase)} resolved`,
     game_finished: "The game is over", commitment_made: `A bargain was struck (#${e.commitment_id})`,
-    commitment_judged: `Promise #${e.commitment_id}: ${e.verdict} (${e.phase})`,
+    commitment_judged: `Promise #${e.commitment_id}: ${e.verdict} (${season(e.phase)})`,
+    seat_ready: `${title(e.seat || "")} is ready`,
   };
   $("events").prepend(el("li", {}, `${new Date(e.at).toLocaleTimeString()}  ${words[e.type] || e.type}`));
 }
@@ -303,7 +323,7 @@ async function refresh() {
   if (view.last_result && $("last-result").dataset.phase !== view.last_result) {
     $("last-result").dataset.phase = view.last_result;
     S.lastResult = await api("GET", G(`/phases/${view.last_result}/result`));
-    showResult(S.lastResult, $("last-result"), view.last_result);
+    showResult(S.lastResult, $("last-result"), season(view.last_result));
     if (phaseChanged && view.stage !== "orders") setMapShows("last");
   }
   drawMap();
