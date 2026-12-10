@@ -1,6 +1,6 @@
 # ADR-001: Three services: rules engine, API, agent layer
 
-Status: accepted · 2026-12-10 · step 2 (rules engine) and step 3 (API service) done
+Status: accepted · 2026-12-10 · steps 2 (rules engine), 3 (API service) and 4 (agent layer) done
 
 ## Context
 
@@ -102,3 +102,14 @@ The analysis tools (promise checker, ambition and vassal reports) become observe
 - Negotiation: fixed rounds (parity with the harness) or a free window with a deadline? v1 does rounds; a free window is a setting to add later.
 - Should a seat be told that another seat has finished its orders? v1: no, only that the stage has closed.
 - Sealed notes: published only at game end, or also readable by the observer during the game (useful for the intent judge)? v1: readable by the observer at any time, by other seats never.
+
+## Findings while building the agent layer (2026-12-10)
+
+- `agents/domain` holds the policy and is pure (standard library only): a diary with compaction, a generic tool loop, a budget meter, and `SeatAgent`. The agent negotiates in each round, stores its orders through tools, reflects on each result and writes each diary entry as a sealed note, so the end-of-game reveal works through the API. It knows no rule: options come from `list_legal_orders`, and a refused set comes back with the reasons and suggestions from `check_orders`/`submit_orders`.
+- Adapters: `agents/adapters/openrouter.py` (one model, one pinned provider, no fallback; retries on 429, 5xx, transport errors and empty replies, honouring Retry-After; one log line per attempt with its cost; budget cap checked before and after each call) and `agents/adapters/http_api.py` (/v1 with one seat's key). The prompts are text files in `agents/prompts/`.
+- A model failure after its retries no longer means silent holds: the seat records the failure, marks itself ready, and the API's result shows it as `defaulted`.
+- The Step 1 personas and ambitions are now a scenario (`scenarios/step1.py`) that the admin sends through the API when creating a game. Its ambition conditions are checked against the old `step1/ambitions.py` grading on 400 random boards.
+- Concurrency bug found by the first threaded run: the API service and the engine both loaded a game, changed it and saved it back with nothing in between. Simultaneous ready marks or order submissions were lost, and the game stalled. Both now serialise changes per game: a lock per game in `GameService`, and `editing()` in the engine repository. Each fix has a test that failed first. One process per database file is assumed.
+- SQLite runs with WAL and `synchronous=NORMAL` in both stores: commits went from ~9 ms to well under 1 ms, and a crash can lose only the last writes.
+- Architecture tests now also cover the agent layer: a pure domain, adapters chosen only in its wiring, no import of `api` or `engine` (scenarios included), and no rule vocabulary in its code or prompts.
+- Run: `python -m engine`, `python -m api` (admin key in `DIPLOMACYAI_ADMIN_KEY`), `python -m scenarios.new_game` (writes keys to `data/games/`, mode 600), then `python -m agents --game data/games/<id>.json --budget …`.

@@ -1,0 +1,14 @@
+# Negotiation, round {round} of {rounds}
+{situation}
+
+# Your diary
+{diary}
+
+# Letters since your last turn
+{letters}
+
+# Orders you have stored for this phase: {orders}
+
+Send the letters you want to send now with send_message: to one ruler, several, or ALL. You may also look at your options, check orders or store tentative ones; you can change them until the orders stage closes. After the last round, letters close and orders are given.
+
+When you are done, answer with a short private note for your diary: what was proposed, promised or threatened, by whom, and what you intend.

@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 STDLIB = set(sys.stdlib_module_names)
-PROJECT_FOLDERS = ("engine", "api", "agents", "analysis", "tests", "step0", "step1")   # our code; not .venv, not harness
+PROJECT_FOLDERS = ("engine", "api", "agents", "scenarios", "analysis", "tests", "step0", "step1")   # our code; not .venv, not harness
 
 
 def imports(path: Path) -> set[str]:
@@ -28,7 +28,7 @@ def sources(folder: str, *, tests: bool = False) -> list[Path]:
 def test_the_rules_scan_real_files():
     """Guard against vacuous passes (a wrong ROOT once made every rule here scan nothing)."""
     assert (ROOT / "pyproject.toml").exists(), ROOT
-    for folder in ("engine/domain", "engine", "api/domain", "api"):
+    for folder in ("engine/domain", "engine", "api/domain", "api", "agents/domain", "agents"):
         assert len(sources(folder)) >= 3, folder
 
 
@@ -54,7 +54,7 @@ def test_only_the_wiring_chooses_an_adapter():
 
 def test_nothing_outside_the_engine_imports_it():
     """Other services (agent layer, analysis) must go through the API, never import the engine."""
-    for folder in ("agents", "api", "analysis"):
+    for folder in ("agents", "api", "analysis", "scenarios"):
         if (ROOT / folder).exists():
             for p in sources(folder, tests=True):
                 assert not any(m == "engine" or m.startswith("engine.") for m in imports(p)), str(p.relative_to(ROOT))
@@ -78,9 +78,41 @@ def test_the_engine_never_imports_the_api():
         assert not any(m == "api" or m.startswith("api.") for m in imports(p)), str(p.relative_to(ROOT))
 
 
+RULE_WORDS = re.compile(r"\b(adjacen\w*|convoy\w*|supply.?centre|dislodg\w*|coast\w*)\b", re.I)
+
+
+def rule_vocabulary(paths) -> list[str]:
+    return [f"{p.relative_to(ROOT)}: {line.strip()}" for p in paths for line in p.read_text().splitlines()
+            if RULE_WORDS.search(line) and not line.strip().startswith("#")]
+
+
 def test_no_game_rule_vocabulary_in_the_api():
     """The API knows seats, stages and messages, never units or provinces: those words belong to the engine."""
-    rule_words = re.compile(r"\b(adjacen\w*|convoy\w*|supply.?centre|dislodg\w*|coast\w*)\b", re.I)
-    for p in sources("api"):
-        hits = [line.strip() for line in p.read_text().splitlines() if rule_words.search(line) and not line.strip().startswith("#")]
-        assert hits == [], f"{p.relative_to(ROOT)}: {hits[:3]}"
+    assert rule_vocabulary(sources("api")) == []
+
+
+def test_no_game_rule_vocabulary_in_the_agent_layer_or_its_prompts():
+    """The agents learn the rules only from the API's answers (legal orders, refusal reasons)."""
+    prompts = sorted((ROOT / "agents" / "prompts").glob("*.txt"))
+    assert len(prompts) >= 5
+    assert rule_vocabulary(sources("agents") + prompts) == []
+
+
+def test_agent_domain_depends_on_nothing_but_itself_and_the_standard_library():
+    for p in sources("agents/domain"):
+        for m in imports(p):
+            assert m.startswith("agents.domain") or m.split(".")[0] in STDLIB, f"{p.name} imports {m}"
+
+
+def test_only_the_agent_wiring_chooses_an_adapter():
+    for p in sources("agents"):
+        if p.name in ("wiring.py", "__main__.py") or "adapters" in p.parts:
+            continue
+        assert not any(m.startswith("agents.adapters") for m in imports(p)), p.name
+
+
+def test_the_agent_layer_and_scenarios_are_api_clients_only():
+    for folder in ("agents", "scenarios"):
+        for p in sources(folder, tests=True):
+            bad = [m for m in imports(p) if m.split(".")[0] in ("api", "engine")]
+            assert bad == [], f"{p.relative_to(ROOT)} imports {bad}"

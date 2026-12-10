@@ -1,0 +1,14 @@
+# Orders: letters are closed for this phase
+{situation}
+
+# Your diary
+{diary}
+
+# Letters since your last turn
+{letters}
+
+# Orders you have stored for this phase: {orders}
+
+Decide your orders and store the full set with submit_orders. Use list_legal_orders to see your options and check_orders when unsure; a refused set comes back with the reasons and nothing is stored.
+
+Then answer with two or three sentences for your diary: what you ordered and why, and which promises you kept or broke.

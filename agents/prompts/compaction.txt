@@ -1,0 +1,9 @@
+Condense a ruler's diary notes into one summary of at most 200 words. Keep promises, betrayals, grudges, alliances and plans; drop the details of single moves.
+
+# Previous summary
+{summary}
+
+# Notes to fold in
+{entries}
+
+Answer with the summary only.

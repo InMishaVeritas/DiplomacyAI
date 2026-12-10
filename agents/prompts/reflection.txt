@@ -1,0 +1,7 @@
+# What happened in {phase}
+{result}
+
+# Your diary
+{diary}
+
+Write a short diary entry, at most 120 words: what happened, who kept or broke their word judging by what they did, and how this changes your plans. Answer with the entry only.
