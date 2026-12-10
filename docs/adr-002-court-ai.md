@@ -1,0 +1,110 @@
+# ADR-002: Deterministic court AI; the LLM as posture, voice and ear
+
+Status: accepted (direction) · 2026-12-10 · replaces the LLM-plays-everything agent of ADR-001 step 4
+
+## Context
+
+ADR-001 rebuilt the harness into three services (rules engine, API, agent layer). The agent layer kept the Step 0/1 habit of letting the LLM do everything: strategy, orders, memory and letters, through tool loops.
+
+The step 5 game (DeepSeek V3.2, 2026-12-10) worked mechanically but showed the limits of that approach:
+
+- 1,665 model calls and 8.8M input tokens per game (445 calls and 1.9M tokens in the old harness). DeepSeek used one tool per reply, so every letter and every check cost a round trip that resent the whole conversation.
+- The game depends on a paid API: the second game was lost when the OpenRouter credit ran out.
+- It can't be self-hosted. An RTX 5070 (12 GB) runs 7–14B models, which are weak at long-range strategy and multi-step tool use.
+- What the LLM did well was language: letters in character, reading intentions, judgement at turning points. What it did badly is what code does better: legal and coherent orders, remembering promises, staying consistent for six years.
+
+The brief already asked for the split this ADR adopts. Pillar 3: the engine decides, the LLMs interpret. Pillar 7: the LLM is used only where language or intention are irreducible. Agents: "the LLM sets a posture; a deterministic AI translates it into orders."
+
+## Decisions
+
+### 1. The LLM sets posture, writes and reads. Nothing else.
+
+| Role | When | Input → output (schema-constrained) |
+|---|---|---|
+| Posture | each winter, and on big events (betrayal, lost centre, new offer from a human) | ledger summary, board summary, persona → `{stance per ruler, targets, keep or break each open promise, one line of intent}` |
+| Voice | each letter a seat sends | structured proposal or answer, persona, recipient's standing → letter text |
+| Ear | each free-text letter written by a human | text → structured proposals and answers (or "none") |
+| Narrator (later) | per seat, per phase | facts the seat learned → subjective chronicle |
+
+It never chooses orders, never holds memory, and never runs the negotiation logic. Every output follows a JSON schema enforced by the server. **The game is fully playable with the LLM switched off**: posture falls back to rules and the voice to templates. That keeps tests fast and free, and makes the LLM's contribution measurable.
+
+### 2. Each AI seat is a deterministic court AI
+
+Inside the agent layer, `agents/domain` holds pure code with no LLM:
+
+- **Personality as numbers**, taken from the scenario's characters: risk, grudge half-life, word (how readily a promise is broken), ambition weights, and the state's interests as province weights.
+- **Memory as facts**: a trust ledger per ruler, built from promise verdicts (decision 4) and acts (attacks, support given, centres taken), with grudges that decay at the personality's rate, plus the oaths in force. Nothing to compact and nothing to forget.
+- **Diplomacy logic**: which proposals to make, accept, refuse or counter, given posture, trust and personality.
+- **Strategy**: posture to orders. Each unit gets a task (defend a threatened centre, take a target, support an ally, honour or betray a promise). Supports are coordinated, and a few candidate order sets are compared with the what-if endpoint (decision 5) against the most likely orders of the others.
+
+The strategy holds no adjudication rule. It uses the API's legal orders, the map description and what-if results. The aim is play that is **in character and readable**, not strong: a human should be able to tell cautious Venice from opportunist Milan. Strength comes later.
+
+### 3. Structured diplomacy between seats
+
+A message gains an optional typed `content` alongside its `text`. Vocabulary v0, aligned with the promise kinds the Step 0 checker already verifies:
+
+- **Proposals**, each holding terms for one or more phases. Terms are commitments by either side:
+  - move, support move, support hold, hold
+  - keep out of provinces
+  - non-aggression
+  - alliance against a ruler
+  - vassal oath and its release
+- **Answers**: accept, refuse, or counter (a new proposal referring to the earlier one).
+- **Statements**: a threat ("if you enter X, I will …") and a claim about intent. Lies are allowed in both.
+
+AI seats read `content`. The text comes from the voice, or from a template when the LLM is off. A human seat composes proposals with a builder in the client, writes free text (the ear turns it into `content`), or both. An accepted proposal becomes a set of **commitments**. Nothing enforces them (pillar 2).
+
+### 4. The engine judges commitments
+
+Whether a commitment was kept depends on order semantics (did that unit enter that province?), which is rule knowledge. So the Step 0 checker's logic moves into the engine domain and is tested against its existing cases. After each adjudication, the API sends the phase's commitments to the engine and records the verdicts (kept, broken, botched) as facts. Those facts are visible only to the parties to the commitment, and to observers. They feed every seat's trust ledger.
+
+### 5. What-if adjudication
+
+The engine gets `simulate(orders for every seat)`, which returns the outcome without changing the game. The API exposes it to seats (`POST /games/{id}/orders/simulate`). The board is public in v1, so this leaks nothing; with fog of war it will run on the seat's own view.
+
+### 6. The human seat comes first (Step 2)
+
+A minimal web client for one seat, a static page in `client/` that talks only to `/v1` with the seat key:
+
+- the board, as a list at first and a map later
+- incoming letters, with each proposal's structure shown
+- a proposal builder and free text
+- order selection from the API's legal orders, with check and ready
+- live events
+
+The other six seats are court AIs. The aim is a game you can sit down and play.
+
+### 7. Models
+
+- The LLM runs locally through Ollama (already installed), behind an OpenAI-compatible adapter. The OpenRouter adapter is kept for comparisons.
+- Candidate models are 7–9B, chosen by a short benchmark on the voice, ear and posture tasks. Fixed seeds and temperature make games reproducible.
+- About 100–200 short calls per game are expected.
+
+## Order of work (each test-first)
+
+1. **Contract:** message `content` (proposals, answers, statements); commitment verdicts; `orders/simulate`.
+2. **Engine:** simulate; commitment judging (the checker's cases ported as tests).
+3. **Court AI v0, no LLM:**
+   - personality numbers from the Step 1 characters, trust ledger
+   - rule-based posture, diplomacy and strategy v0
+   - template letters
+
+   Done when a 7-AI game runs to 1906 in the test suite in seconds, and the Step 1 report runs on it.
+4. **Human client v0:** one human seat against six court AIs, playable end to end.
+5. **Voice and ear** on a local model; benchmark 2–3 candidates.
+6. **Posture** on the local model, compared with rule-based posture in AI-only games.
+7. Then playtests, the narrator, and Step 3 (Italy map).
+
+## Consequences
+
+- The LLM agent of ADR-001 step 4 is retired once the court AI plays full games: tool loops, the diary as memory, the LLM choosing orders. The model adapters and the stance idea carry over.
+- Kept: the engine, the API, scenarios, ambition grading, the exporter and the reports. The promise checker moves into the engine.
+- Step 5's parity check is closed with one valid game. Its findings (call volume, promise behaviour) are the reason for this ADR, and the old DeepSeek runs remain the reference for "LLM plays everything".
+- The hardest new part is the strategy. It is allowed to be simple and characterful first.
+- The API grows (message content, simulate, verdicts), but the separation holds: rules in the engine, the conversation in the API, character and decisions in the agents, language in the LLM.
+
+## Open questions
+
+- The personality scale: which numbers, in what ranges, and how each maps to a decision. To settle with the first court AI tests.
+- Client technology: plain HTML and JavaScript to start (no build step), served by its own small static server, with CORS on the API.
+- How a human's free-text promise that the ear misreads gets corrected. The client could show the parsed structure for confirmation before sending.
