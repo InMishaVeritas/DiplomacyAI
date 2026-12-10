@@ -1,0 +1,661 @@
+openapi: 3.1.0
+info:
+  title: DiplomacyAI game API
+  version: 1.0.0-draft
+  description: |
+    The single entry point to a game. Engine, agent layer, human client and analysis tools
+    all go through it (docs/adr-001-architecture.md).
+
+    Roles, given by the bearer key:
+    - **seat**: one key per seat. Reads only its own view, inbox and notes; acts only as itself.
+    - **observer**: reads everything, read-only (analysis tools, spectators).
+    - **admin**: creates and forks games, forces a stage to close.
+
+    A phase goes through stages: `negotiation` (rounds 1..N, movement phases only), then `orders`,
+    then `resolved`. A stage closes when every active seat has declared itself ready, or at its deadline.
+    A seat that has not submitted orders when `orders` closes has its units hold; the result says so
+    (`defaulted: true`), it is never silent.
+
+    Order notation is the standard one: `A PAR - BUR`, `F NTH C A LON - BEL`, `A MUN S A BER - SIL`,
+    `A VEN H`, `A PAR B`, `F TRI D`. Coasts as `F STP/NC`.
+
+    Errors use RFC 9457 problem details (`application/problem+json`) with a stable `code`.
+servers:
+  - url: http://localhost:8400/v1
+security:
+  - bearer: []
+
+tags:
+  - name: games
+  - name: seat
+    description: Called by a seat about itself. An observer may add `?seat=` to read any seat.
+  - name: shared
+    description: Same answer for every role.
+  - name: admin
+
+paths:
+  /maps/{map_id}:
+    get:
+      tags: [shared]
+      summary: Map description (provinces, adjacencies, supply centres, home centres)
+      parameters: [{ $ref: '#/components/parameters/map_id' }]
+      responses:
+        '200': { description: The map, content: { application/json: { schema: { $ref: '#/components/schemas/Map' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+
+  /games:
+    post:
+      tags: [admin]
+      summary: Create a game. Returns one key per seat and an observer key.
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/GameCreate' } } }
+      responses:
+        '201': { description: Created, content: { application/json: { schema: { $ref: '#/components/schemas/GameCreated' } } } }
+        '400': { $ref: '#/components/responses/Problem' }
+        '403': { $ref: '#/components/responses/Problem' }
+
+  /games/{game_id}:
+    get:
+      tags: [shared]
+      summary: Public state of the game (phase, stage, deadlines, seats, status)
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      responses:
+        '200': { description: The game, content: { application/json: { schema: { $ref: '#/components/schemas/Game' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+
+  /games/{game_id}/fork:
+    post:
+      tags: [admin]
+      summary: New game started from the snapshot taken at the start of a past phase (replays)
+      description: Agent memory is not part of the engine state; the agent layer restores its own memory for that phase.
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [from_phase]
+              properties:
+                from_phase: { $ref: '#/components/schemas/PhaseName' }
+                rules: { $ref: '#/components/schemas/Rules' }
+      responses:
+        '201': { description: Forked, content: { application/json: { schema: { $ref: '#/components/schemas/GameCreated' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+
+  /games/{game_id}/close-stage:
+    post:
+      tags: [admin]
+      summary: Close the current stage now, as if its deadline had passed
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      responses:
+        '200': { description: Stage closed, content: { application/json: { schema: { $ref: '#/components/schemas/Game' } } } }
+
+  /games/{game_id}/view:
+    get:
+      tags: [seat]
+      summary: What this seat knows now
+      parameters: [{ $ref: '#/components/parameters/game_id' }, { $ref: '#/components/parameters/seat' }]
+      responses:
+        '200': { description: The view, content: { application/json: { schema: { $ref: '#/components/schemas/View' } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+
+  /games/{game_id}/orders/legal:
+    get:
+      tags: [seat]
+      summary: Legal orders for each of this seat's units (or builds/disbands) in the current phase
+      description: Supports and convoys for other powers' units are listed too, so a seat can keep a promise of support.
+      parameters: [{ $ref: '#/components/parameters/game_id' }, { $ref: '#/components/parameters/seat' }]
+      responses:
+        '200':
+          description: Legal orders by location
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [phase, orders]
+                properties:
+                  phase: { $ref: '#/components/schemas/PhaseName' }
+                  orders:
+                    type: object
+                    additionalProperties: { type: array, items: { type: string } }
+                    examples: [{ PAR: ['A PAR H', 'A PAR - BUR', 'A PAR - GAS', 'A PAR S A MAR - BUR'] }]
+                  builds_allowed: { type: integer, description: 'Adjustment phases: positive = builds, negative = disbands owed' }
+
+  /games/{game_id}/orders/check:
+    post:
+      tags: [seat]
+      summary: Dry run. Checks a set of orders without submitting it.
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/OrderSet' } } }
+      responses:
+        '200': { description: One verdict per order, content: { application/json: { schema: { $ref: '#/components/schemas/OrderCheck' } } } }
+        '409': { $ref: '#/components/responses/Problem' }
+
+  /games/{game_id}/orders:
+    get:
+      tags: [seat]
+      summary: The order set this seat has submitted for the current phase
+      parameters: [{ $ref: '#/components/parameters/game_id' }, { $ref: '#/components/parameters/seat' }]
+      responses:
+        '200': { description: Current orders, content: { application/json: { schema: { $ref: '#/components/schemas/OrderCheck' } } } }
+    put:
+      tags: [seat]
+      summary: Submit (or replace) this seat's whole order set
+      description: |
+        Allowed while the stage is `orders` (or `negotiation`, to prepare). Invalid orders are refused
+        with the whole set (422) and nothing is stored, so a seat never ends up with a half-valid set.
+        Submitting does not mark the seat ready.
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/OrderSet' } } }
+      responses:
+        '200': { description: Stored, content: { application/json: { schema: { $ref: '#/components/schemas/OrderCheck' } } } }
+        '409': { $ref: '#/components/responses/Problem' }
+        '422': { description: At least one order is invalid; nothing stored, content: { application/json: { schema: { $ref: '#/components/schemas/OrderCheck' } } } }
+
+  /games/{game_id}/ready:
+    post:
+      tags: [seat]
+      summary: Declare this seat done with the current stage (or negotiation round)
+      description: Can't be undone for that stage. Other seats only learn when the stage closes.
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [stage]
+              properties:
+                stage: { $ref: '#/components/schemas/Stage' }
+                round: { type: integer, minimum: 1, description: Required when stage is negotiation }
+      responses:
+        '204': { description: Noted }
+        '409': { $ref: '#/components/responses/Problem' }
+
+  /games/{game_id}/messages:
+    get:
+      tags: [seat]
+      summary: Messages this seat sent or received (an observer sees all)
+      parameters:
+        - { $ref: '#/components/parameters/game_id' }
+        - { $ref: '#/components/parameters/seat' }
+        - { name: phase, in: query, schema: { $ref: '#/components/schemas/PhaseName' } }
+        - { name: with, in: query, description: Only the conversation with this seat, schema: { $ref: '#/components/schemas/SeatId' } }
+        - { $ref: '#/components/parameters/after' }
+      responses:
+        '200':
+          description: Messages, oldest first
+          content:
+            application/json:
+              schema: { type: object, required: [messages], properties: { messages: { type: array, items: { $ref: '#/components/schemas/Message' } }, cursor: { type: string } } }
+    post:
+      tags: [seat]
+      summary: Send a message. Free text; truthful or not; delivered unaltered and recorded.
+      description: Only during a negotiation stage. One message per call.
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/MessageCreate' } } }
+      responses:
+        '201': { description: Sent, content: { application/json: { schema: { $ref: '#/components/schemas/Message' } } } }
+        '409': { $ref: '#/components/responses/Problem' }
+
+  /games/{game_id}/notes:
+    get:
+      tags: [seat]
+      summary: Sealed notes of this seat (an observer may read any seat's)
+      parameters: [{ $ref: '#/components/parameters/game_id' }, { $ref: '#/components/parameters/seat' }, { $ref: '#/components/parameters/after' }]
+      responses:
+        '200':
+          description: Notes, oldest first
+          content: { application/json: { schema: { type: object, required: [notes], properties: { notes: { type: array, items: { $ref: '#/components/schemas/Note' } } } } } }
+    post:
+      tags: [seat]
+      summary: Store a sealed note (diary, intent, reasoning)
+      description: |
+        Never shown to other seats. Readable by observers (analysis, intent judge) and revealed to everyone
+        when the game ends (the brief's reveal of the private journals). The engine never reads them.
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      requestBody:
+        required: true
+        content: { application/json: { schema: { $ref: '#/components/schemas/NoteCreate' } } }
+      responses:
+        '201': { description: Stored, content: { application/json: { schema: { $ref: '#/components/schemas/Note' } } } }
+
+  /games/{game_id}/phases:
+    get:
+      tags: [shared]
+      summary: Names of the phases played so far, oldest first
+      parameters: [{ $ref: '#/components/parameters/game_id' }]
+      responses:
+        '200': { description: Phases, content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/PhaseName' } } } } }
+
+  /games/{game_id}/phases/{phase}/result:
+    get:
+      tags: [shared]
+      summary: Result of a resolved phase (v1, public as in Diplomacy; later filtered per seat)
+      parameters: [{ $ref: '#/components/parameters/game_id' }, { name: phase, in: path, required: true, schema: { $ref: '#/components/schemas/PhaseName' } }]
+      responses:
+        '200': { description: The result, content: { application/json: { schema: { $ref: '#/components/schemas/PhaseResult' } } } }
+        '404': { $ref: '#/components/responses/Problem' }
+
+  /games/{game_id}/acts:
+    get:
+      tags: [shared]
+      summary: Registry of notable acts, as recorded by the engine
+      parameters: [{ $ref: '#/components/parameters/game_id' }, { name: by, in: query, schema: { $ref: '#/components/schemas/SeatId' } }, { name: against, in: query, schema: { $ref: '#/components/schemas/SeatId' } }, { $ref: '#/components/parameters/after' }]
+      responses:
+        '200':
+          description: Acts, oldest first
+          content: { application/json: { schema: { type: object, required: [acts], properties: { acts: { type: array, items: { $ref: '#/components/schemas/Act' } }, cursor: { type: string } } } } }
+
+  /games/{game_id}/ambitions:
+    get:
+      tags: [seat]
+      summary: This seat's secret ambition and its current grade (an observer sees all)
+      parameters: [{ $ref: '#/components/parameters/game_id' }, { $ref: '#/components/parameters/seat' }]
+      responses:
+        '200':
+          description: Ambitions with their grade at the end of each winter so far
+          content: { application/json: { schema: { type: array, items: { $ref: '#/components/schemas/AmbitionStatus' } } } }
+
+  /games/{game_id}/events:
+    get:
+      tags: [seat]
+      summary: Events for this seat after a cursor. Long-poll with `wait`.
+      parameters:
+        - { $ref: '#/components/parameters/game_id' }
+        - { $ref: '#/components/parameters/seat' }
+        - { $ref: '#/components/parameters/after' }
+        - { name: wait, in: query, description: Seconds to wait if there is nothing new, schema: { type: integer, minimum: 0, maximum: 60, default: 0 } }
+      responses:
+        '200':
+          description: Events, oldest first
+          content: { application/json: { schema: { type: object, required: [events, cursor], properties: { events: { type: array, items: { $ref: '#/components/schemas/Event' } }, cursor: { type: string } } } } }
+
+  /games/{game_id}/events/stream:
+    get:
+      tags: [seat]
+      summary: Same events, pushed as Server-Sent Events (one `data:` line of JSON per Event)
+      parameters: [{ $ref: '#/components/parameters/game_id' }, { $ref: '#/components/parameters/seat' }, { $ref: '#/components/parameters/after' }]
+      responses:
+        '200': { description: Event stream, content: { text/event-stream: { schema: { type: string } } } }
+
+  /games/{game_id}/log:
+    get:
+      tags: [shared]
+      summary: Every API call made in this game (observer and admin only)
+      parameters: [{ $ref: '#/components/parameters/game_id' }, { $ref: '#/components/parameters/after' }]
+      responses:
+        '200':
+          description: Log entries, oldest first
+          content: { application/json: { schema: { type: object, required: [entries], properties: { entries: { type: array, items: { $ref: '#/components/schemas/LogEntry' } }, cursor: { type: string } } } } }
+        '403': { $ref: '#/components/responses/Problem' }
+
+components:
+  securitySchemes:
+    bearer: { type: http, scheme: bearer, description: 'Seat, observer or admin key' }
+
+  parameters:
+    game_id: { name: game_id, in: path, required: true, schema: { type: string } }
+    map_id: { name: map_id, in: path, required: true, schema: { type: string, examples: [standard] } }
+    seat:
+      name: seat
+      in: query
+      description: Observers only. Seat keys may omit it or must give their own seat.
+      schema: { $ref: '#/components/schemas/SeatId' }
+    after: { name: after, in: query, description: Opaque cursor from a previous answer, schema: { type: string } }
+
+  responses:
+    Problem:
+      description: Error
+      content: { application/problem+json: { schema: { $ref: '#/components/schemas/Problem' } } }
+
+  schemas:
+    SeatId: { type: string, pattern: '^[A-Z_]+$', examples: [ITALY] }
+    Province: { type: string, pattern: '^[A-Z]{3}(/(NC|SC|EC|WC))?$', examples: [VEN, STP/NC] }
+    PhaseName: { type: string, pattern: '^[SFW][0-9]{4}[MRA]$', examples: [S1901M, F1904R, W1906A] }
+    Stage: { type: string, enum: [negotiation, orders, resolved] }
+    Unit: { type: string, pattern: '^[AF] [A-Z]{3}(/(NC|SC|EC|WC))?$', examples: [A VEN, F STP/SC] }
+
+    Fact:
+      description: Wrapper for anything a seat knows about the board. v1 is always direct and current; Step 4 adds delays and sources.
+      type: object
+      required: [observed_at, source]
+      properties:
+        observed_at: { $ref: '#/components/schemas/PhaseName' }
+        source: { type: string, enum: [direct, report, rumour], default: direct }
+        reliability: { type: string, enum: [certain, likely, doubtful], default: certain }
+
+    Rules:
+      type: object
+      properties:
+        max_year: { type: integer, examples: [1906] }
+        negotiation_rounds: { type: integer, minimum: 0, default: 2 }
+        deadlines:
+          type: object
+          description: Seconds per stage. 0 = wait until every seat is ready.
+          properties:
+            negotiation_round: { type: integer, default: 0 }
+            orders: { type: integer, default: 0 }
+        victory_centres: { type: integer, default: 18 }
+
+    Condition:
+      description: A board condition the engine can check, for ambitions and later treaty clauses.
+      type: object
+      required: [type]
+      properties:
+        type:
+          type: string
+          enum: [hold_all, hold_at_least, centres_at_least, centres_vs, max_centres_any, held_every_winter, all_of, any_of]
+        provinces: { type: array, items: { $ref: '#/components/schemas/Province' } }
+        n: { type: integer }
+        other: { $ref: '#/components/schemas/SeatId' }
+        op: { type: string, enum: ['>', '>=', '<', '<='] }
+        conditions: { type: array, items: { $ref: '#/components/schemas/Condition' } }
+      examples:
+        - { type: all_of, conditions: [{ type: hold_all, provinces: [ROM, NAP, VEN, TUN] }, { type: centres_vs, other: AUSTRIA, op: '>=' }] }
+
+    Ambition:
+      type: object
+      required: [kind, text, full]
+      properties:
+        kind: { type: string, examples: [Liberty] }
+        text: { type: string, description: What the seat is told }
+        full: { $ref: '#/components/schemas/Condition' }
+        partial: { $ref: '#/components/schemas/Condition' }
+        checked_at: { type: string, enum: [game_end], default: game_end }
+
+    AmbitionStatus:
+      type: object
+      required: [seat, ambition, grades]
+      properties:
+        seat: { $ref: '#/components/schemas/SeatId' }
+        ambition: { $ref: '#/components/schemas/Ambition' }
+        grades:
+          type: array
+          description: Grade if the game ended after each winter played so far
+          items: { type: object, properties: { year: { type: integer }, grade: { type: string, enum: [full, partial, failed] } } }
+
+    SeatSetup:
+      type: object
+      required: [seat, power]
+      properties:
+        seat: { $ref: '#/components/schemas/SeatId' }
+        power: { type: string, description: Power on the map this seat controls, examples: [ITALY] }
+        briefing: { type: string, description: 'Private text given to this seat in its view (oaths in force, scenario facts). Not persona: the agent layer owns persona.' }
+        ambition: { $ref: '#/components/schemas/Ambition' }
+
+    GameCreate:
+      type: object
+      required: [map, seats]
+      properties:
+        map: { type: string, default: standard }
+        seats: { type: array, items: { $ref: '#/components/schemas/SeatSetup' } }
+        public_briefing: { type: string, description: 'Known to every seat, e.g. "Italy is the sworn vassal of Austria."' }
+        rules: { $ref: '#/components/schemas/Rules' }
+        label: { type: string, description: Free tag for analysis, e.g. step1_parity_g1 }
+
+    GameCreated:
+      type: object
+      required: [game_id, seat_keys, observer_key]
+      properties:
+        game_id: { type: string }
+        seat_keys: { type: object, additionalProperties: { type: string } }
+        observer_key: { type: string }
+
+    Game:
+      type: object
+      required: [game_id, map, status, phase, stage, seats]
+      properties:
+        game_id: { type: string }
+        label: { type: string }
+        map: { type: string }
+        status: { type: string, enum: [running, finished] }
+        phase: { $ref: '#/components/schemas/PhaseName' }
+        stage: { $ref: '#/components/schemas/Stage' }
+        round: { type: integer, description: Current negotiation round }
+        deadline: { type: [string, 'null'], format: date-time }
+        seats:
+          type: array
+          items:
+            type: object
+            properties:
+              seat: { $ref: '#/components/schemas/SeatId' }
+              power: { type: string }
+              eliminated: { type: boolean }
+        rules: { $ref: '#/components/schemas/Rules' }
+        forked_from: { type: [object, 'null'], properties: { game_id: { type: string }, phase: { $ref: '#/components/schemas/PhaseName' } } }
+
+    View:
+      type: object
+      required: [seat, phase, stage, board, me]
+      properties:
+        seat: { $ref: '#/components/schemas/SeatId' }
+        phase: { $ref: '#/components/schemas/PhaseName' }
+        stage: { $ref: '#/components/schemas/Stage' }
+        round: { type: integer }
+        deadline: { type: [string, 'null'], format: date-time }
+        me:
+          type: object
+          properties:
+            power: { type: string }
+            units: { type: array, items: { $ref: '#/components/schemas/Unit' } }
+            centres: { type: array, items: { $ref: '#/components/schemas/Province' } }
+            home_centres: { type: array, items: { $ref: '#/components/schemas/Province' } }
+            builds_allowed: { type: integer }
+            briefing: { type: string }
+            orders_submitted: { type: boolean }
+            ready: { type: boolean }
+        public_briefing: { type: string }
+        board:
+          description: Every power's units and centres, as this seat knows them.
+          type: object
+          additionalProperties:
+            allOf:
+              - { $ref: '#/components/schemas/Fact' }
+              - type: object
+                properties:
+                  units: { type: array, items: { $ref: '#/components/schemas/Unit' } }
+                  centres: { type: array, items: { $ref: '#/components/schemas/Province' } }
+        unread_messages: { type: integer }
+        last_result: { $ref: '#/components/schemas/PhaseName' }
+
+    OrderSet:
+      type: object
+      required: [orders]
+      properties:
+        orders: { type: array, items: { type: string }, examples: [['A VEN H', 'F ROM - TYS', 'A NAP - APU']] }
+
+    OrderIssueCode:
+      type: string
+      enum:
+        - BAD_SYNTAX
+        - UNKNOWN_PROVINCE
+        - NO_SUCH_UNIT
+        - NOT_YOUR_UNIT
+        - DUPLICATE_UNIT
+        - NOT_ADJACENT
+        - NO_CONVOY_PATH
+        - COAST_REQUIRED
+        - WRONG_UNIT_TYPE
+        - SUPPORT_UNREACHABLE
+        - WRONG_PHASE_TYPE
+        - BUILD_NOT_ALLOWED
+        - TOO_MANY_ADJUSTMENTS
+        - RETREAT_NOT_ALLOWED
+        - ILLEGAL_ORDER
+
+    OrderCheck:
+      type: object
+      required: [phase, valid, verdicts]
+      properties:
+        phase: { $ref: '#/components/schemas/PhaseName' }
+        valid: { type: boolean, description: True when every order is valid }
+        verdicts:
+          type: array
+          items:
+            type: object
+            required: [order, ok]
+            properties:
+              order: { type: string, description: As sent }
+              normalised: { type: [string, 'null'], description: Engine form, e.g. A APU - TUN VIA }
+              ok: { type: boolean }
+              code: { $ref: '#/components/schemas/OrderIssueCode' }
+              reason: { type: string, examples: ['A APU cannot reach TUN: no fleet in ION or TYS to convoy it.'] }
+              suggestions: { type: array, items: { type: string }, description: Legal orders close to the intended one }
+        units_without_order: { type: array, items: { $ref: '#/components/schemas/Unit' }, description: These will hold }
+
+    MessageCreate:
+      type: object
+      required: [to, text]
+      properties:
+        to:
+          description: One seat, several seats, or "ALL" for a public message
+          oneOf:
+            - { $ref: '#/components/schemas/SeatId' }
+            - { type: array, items: { $ref: '#/components/schemas/SeatId' }, minItems: 1 }
+        text: { type: string, maxLength: 4000 }
+        reply_to: { type: string }
+
+    Message:
+      type: object
+      required: [id, phase, round, sender, to, text, sent_at]
+      properties:
+        id: { type: string }
+        phase: { $ref: '#/components/schemas/PhaseName' }
+        round: { type: integer }
+        sender: { $ref: '#/components/schemas/SeatId' }
+        to: { type: array, items: { type: string }, description: 'Seats, or ["ALL"]' }
+        text: { type: string }
+        reply_to: { type: [string, 'null'] }
+        sent_at: { type: string, format: date-time }
+
+    NoteCreate:
+      type: object
+      required: [kind, text]
+      properties:
+        kind: { type: string, enum: [diary, intent, reasoning, other] }
+        text: { type: string }
+
+    Note:
+      allOf:
+        - { $ref: '#/components/schemas/NoteCreate' }
+        - type: object
+          required: [id, seat, phase, written_at]
+          properties:
+            id: { type: string }
+            seat: { $ref: '#/components/schemas/SeatId' }
+            phase: { $ref: '#/components/schemas/PhaseName' }
+            written_at: { type: string, format: date-time }
+
+    PhaseResult:
+      type: object
+      required: [phase, orders, centres_after]
+      properties:
+        phase: { $ref: '#/components/schemas/PhaseName' }
+        orders:
+          description: Per seat, every order as executed and its outcome
+          type: object
+          additionalProperties:
+            type: object
+            properties:
+              defaulted: { type: boolean, description: True if the seat submitted nothing and its units held }
+              orders:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    order: { type: string }
+                    outcome: { type: string, enum: [succeeded, bounced, cut, dislodged, void, no_convoy, disbanded] }
+                    implicit: { type: boolean, description: 'True for a unit that received no order and held by default' }
+        dislodged: { type: array, items: { type: object, properties: { unit: { $ref: '#/components/schemas/Unit' }, seat: { $ref: '#/components/schemas/SeatId' }, by: { $ref: '#/components/schemas/Unit' } } } }
+        centres_after: { type: object, additionalProperties: { type: array, items: { $ref: '#/components/schemas/Province' } } }
+        eliminated: { type: array, items: { $ref: '#/components/schemas/SeatId' } }
+
+    Act:
+      description: An observable fact recorded by the engine. Promises are never acts; breaking one is judged by the seats.
+      type: object
+      required: [id, phase, type, by]
+      properties:
+        id: { type: string }
+        phase: { $ref: '#/components/schemas/PhaseName' }
+        type:
+          type: string
+          enum: [moved_into_territory, attacked_unit, supported_foreign_unit, dislodged_unit, captured_centre, eliminated]
+          description: Later types (treaties, Step 5) include clause_breached, tribute_unpaid, hostage_executed.
+        by: { $ref: '#/components/schemas/SeatId' }
+        against: { $ref: '#/components/schemas/SeatId', description: 'Who it was done against, if anyone (absent for a neutral centre or a supported hold)' }
+        beneficiary: { $ref: '#/components/schemas/SeatId', description: 'supported_foreign_unit: whose unit was supported' }
+        province: { $ref: '#/components/schemas/Province' }
+        order: { type: string }
+        outcome: { type: string, description: 'Outcome of the order behind the act, e.g. bounced: a failed attack is still an attack' }
+
+    Event:
+      type: object
+      required: [id, type, at]
+      properties:
+        id: { type: string }
+        at: { type: string, format: date-time }
+        type:
+          type: string
+          enum: [phase_started, stage_changed, round_started, message_received, deadline_soon, phase_resolved, game_finished]
+        phase: { $ref: '#/components/schemas/PhaseName' }
+        stage: { $ref: '#/components/schemas/Stage' }
+        round: { type: integer }
+        message_id: { type: string }
+        deadline: { type: string, format: date-time }
+
+    LogEntry:
+      type: object
+      required: [id, at, role, method, path, status]
+      properties:
+        id: { type: string }
+        at: { type: string, format: date-time }
+        role: { type: string, enum: [seat, observer, admin] }
+        seat: { $ref: '#/components/schemas/SeatId' }
+        method: { type: string }
+        path: { type: string }
+        request: { description: Body as received }
+        status: { type: integer }
+        response: { description: Body as returned (truncated when large) }
+
+    Map:
+      type: object
+      required: [id, provinces, powers]
+      properties:
+        id: { type: string }
+        provinces:
+          type: array
+          items:
+            type: object
+            required: [id, name, kind]
+            properties:
+              id: { $ref: '#/components/schemas/Province' }
+              name: { type: string }
+              kind: { type: string, enum: [land, coast, sea] }
+              supply_centre: { type: boolean }
+              coasts: { type: array, items: { type: string } }
+              army_adjacent: { type: array, items: { $ref: '#/components/schemas/Province' } }
+              fleet_adjacent: { type: array, items: { $ref: '#/components/schemas/Province' } }
+        powers:
+          type: array
+          items: { type: object, properties: { power: { type: string }, home_centres: { type: array, items: { $ref: '#/components/schemas/Province' } } } }
+
+    Problem:
+      type: object
+      required: [type, title, status, code]
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        code:
+          type: string
+          enum: [UNAUTHORIZED, FORBIDDEN_SEAT, NOT_FOUND, WRONG_STAGE, GAME_FINISHED, ALREADY_READY, INVALID_REQUEST, ENGINE_ERROR]
+        detail: { type: string }

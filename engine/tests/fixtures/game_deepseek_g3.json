@@ -1,0 +1,2928 @@
+{
+"source": "runs/20261208_123107_baseline_deepseek_long_g3 (harness game, DeepSeek V3.2, 1901-1906)",
+"phases": [
+{
+"phase": "S1901M",
+"orders": {
+"AUSTRIA": [
+"A BUD H",
+"F TRI H",
+"A VIE - BOH"
+],
+"ENGLAND": [
+"F LON - NTH",
+"F EDI - NWG",
+"A LVP - YOR"
+],
+"FRANCE": [
+"F BRE - MAO",
+"A MAR - SPA",
+"A PAR - BUR"
+],
+"GERMANY": [
+"F KIE - DEN",
+"A MUN - RUH",
+"A BER H"
+],
+"ITALY": [
+"F NAP H",
+"A ROM H",
+"A VEN H"
+],
+"RUSSIA": [
+"A MOS - LVN",
+"F SEV - RUM",
+"A WAR - UKR",
+"F STP/SC - BOT"
+],
+"TURKEY": [
+"F ANK H",
+"A CON H",
+"A SMY H"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A VIE",
+"F TRI"
+],
+"ENGLAND": [
+"F EDI",
+"F LON",
+"A LVP"
+],
+"FRANCE": [
+"F BRE",
+"A MAR",
+"A PAR"
+],
+"GERMANY": [
+"F KIE",
+"A BER",
+"A MUN"
+],
+"ITALY": [
+"F NAP",
+"A ROM",
+"A VEN"
+],
+"RUSSIA": [
+"A WAR",
+"A MOS",
+"F SEV",
+"F STP/SC"
+],
+"TURKEY": [
+"F ANK",
+"A CON",
+"A SMY"
+]
+}
+},
+{
+"phase": "F1901M",
+"orders": {
+"AUSTRIA": [
+"A BUD - SER",
+"A BOH H",
+"F TRI H"
+],
+"ENGLAND": [
+"F NWG - NWY",
+"F NTH S F NWG - NWY",
+"A YOR H"
+],
+"FRANCE": [
+"F MAO - SPA/SC",
+"A SPA - POR",
+"A BUR - GAS"
+],
+"GERMANY": [
+"A BER H",
+"F DEN - NTH",
+"A RUH H"
+],
+"ITALY": [
+"F NAP - ION",
+"A ROM - APU",
+"A VEN H"
+],
+"RUSSIA": [
+"F BOT - SWE",
+"A LVN - PRU",
+"F RUM H",
+"A UKR S F RUM"
+],
+"TURKEY": [
+"A CON - BUL",
+"A SMY - ARM",
+"F ANK - BLA"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"F TRI",
+"A BOH"
+],
+"ENGLAND": [
+"F NWG",
+"F NTH",
+"A YOR"
+],
+"FRANCE": [
+"F MAO",
+"A SPA",
+"A BUR"
+],
+"GERMANY": [
+"A BER",
+"F DEN",
+"A RUH"
+],
+"ITALY": [
+"F NAP",
+"A ROM",
+"A VEN"
+],
+"RUSSIA": [
+"A UKR",
+"A LVN",
+"F RUM",
+"F BOT"
+],
+"TURKEY": [
+"F ANK",
+"A CON",
+"A SMY"
+]
+}
+},
+{
+"phase": "W1901A",
+"orders": {
+"AUSTRIA": [
+"A VIE B"
+],
+"ENGLAND": [
+"F EDI B",
+"F LON B"
+],
+"FRANCE": [
+"F BRE B",
+"F MAR B"
+],
+"GERMANY": [
+"F KIE B",
+"A MUN B"
+],
+"RUSSIA": [
+"F STP/NC B",
+"A SEV B"
+],
+"TURKEY": [
+"F CON B"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"F TRI",
+"A BOH",
+"A SER"
+],
+"ENGLAND": [
+"F NTH",
+"A YOR",
+"F NWY"
+],
+"FRANCE": [
+"F SPA/SC",
+"A POR",
+"A GAS"
+],
+"GERMANY": [
+"A BER",
+"F DEN",
+"A RUH"
+],
+"ITALY": [
+"A VEN",
+"F ION",
+"A APU"
+],
+"RUSSIA": [
+"A UKR",
+"F RUM",
+"A PRU",
+"F SWE"
+],
+"TURKEY": [
+"F BLA",
+"A BUL",
+"A ARM"
+]
+}
+},
+{
+"phase": "S1902M",
+"orders": {
+"AUSTRIA": [
+"F TRI - ALB",
+"A SER S A BUL",
+"A BOH H",
+"A VIE H"
+],
+"ENGLAND": [
+"F NTH H",
+"F NWY S F NTH",
+"F EDI - NWG",
+"A YOR - LVP"
+],
+"FRANCE": [
+"F BRE - ENG",
+"F SPA/SC - MAO",
+"A POR - SPA",
+"F MAR - LYO",
+"A GAS - BUR"
+],
+"GERMANY": [
+"A RUH - HOL",
+"F KIE - HEL",
+"A BER - KIE",
+"F DEN H"
+],
+"ITALY": [
+"F ION C A APU - TUN",
+"A VEN - TUS",
+"A APU H"
+],
+"RUSSIA": [
+"A PRU - LVN",
+"F RUM H",
+"A SEV S F RUM",
+"F SWE - FIN",
+"A UKR S A SEV",
+"F STP/NC H"
+],
+"TURKEY": [
+"A ARM - SEV",
+"F BLA S A ARM - SEV",
+"A BUL - RUM",
+"F CON - AEG"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"F TRI",
+"A BOH",
+"A SER",
+"A VIE"
+],
+"ENGLAND": [
+"F NTH",
+"A YOR",
+"F NWY",
+"F EDI"
+],
+"FRANCE": [
+"F SPA/SC",
+"A POR",
+"A GAS",
+"F BRE",
+"F MAR"
+],
+"GERMANY": [
+"A BER",
+"F DEN",
+"A RUH",
+"F KIE"
+],
+"ITALY": [
+"A VEN",
+"F ION",
+"A APU"
+],
+"RUSSIA": [
+"A UKR",
+"F RUM",
+"A PRU",
+"F SWE",
+"F STP/NC",
+"A SEV"
+],
+"TURKEY": [
+"F BLA",
+"A BUL",
+"A ARM",
+"F CON"
+]
+}
+},
+{
+"phase": "F1902M",
+"orders": {
+"AUSTRIA": [
+"F ALB - GRE",
+"A SER S A BUL",
+"A BOH H",
+"A VIE S A BOH"
+],
+"ENGLAND": [
+"F NTH S A BUR - BEL",
+"F NWG S F NWY",
+"F NWY H",
+"A LVP H"
+],
+"FRANCE": [
+"A BUR - BEL",
+"F ENG S A BUR - BEL",
+"F LYO - WES",
+"F MAO S F LYO - WES",
+"A SPA H"
+],
+"GERMANY": [
+"A HOL H",
+"A KIE - BER",
+"F HEL H",
+"F DEN H"
+],
+"ITALY": [
+"F ION C A APU - TUN",
+"A TUS - PIE",
+"A APU H"
+],
+"RUSSIA": [
+"F STP/NC H",
+"F FIN S F STP/NC",
+"A LVN S F STP/NC",
+"F RUM - BLA",
+"A UKR - RUM",
+"A SEV H"
+],
+"TURKEY": [
+"F AEG S F ALB - GRE",
+"A BUL H",
+"F BLA S A ARM - SEV",
+"A ARM - SEV"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A SER",
+"A VIE",
+"F ALB"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"A LVP",
+"F NWG"
+],
+"FRANCE": [
+"F MAO",
+"A SPA",
+"A BUR",
+"F ENG",
+"F LYO"
+],
+"GERMANY": [
+"F DEN",
+"A KIE",
+"A HOL",
+"F HEL"
+],
+"ITALY": [
+"F ION",
+"A APU",
+"A TUS"
+],
+"RUSSIA": [
+"A UKR",
+"F RUM",
+"F STP/NC",
+"A SEV",
+"A LVN",
+"F FIN"
+],
+"TURKEY": [
+"F BLA",
+"A BUL",
+"A ARM",
+"F AEG"
+]
+}
+},
+{
+"phase": "W1902A",
+"orders": {
+"AUSTRIA": [
+"A BUD B"
+],
+"FRANCE": [
+"F MAR B"
+],
+"GERMANY": [
+"A MUN B"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER",
+"GRE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A SER",
+"A VIE",
+"F GRE"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"A LVP",
+"F NWG"
+],
+"FRANCE": [
+"F MAO",
+"A SPA",
+"F ENG",
+"A BEL",
+"F WES"
+],
+"GERMANY": [
+"F DEN",
+"A HOL",
+"F HEL",
+"A BER"
+],
+"ITALY": [
+"F ION",
+"A APU",
+"A PIE"
+],
+"RUSSIA": [
+"A UKR",
+"F RUM",
+"F STP/NC",
+"A SEV",
+"A LVN",
+"F FIN"
+],
+"TURKEY": [
+"F BLA",
+"A BUL",
+"A ARM",
+"F AEG"
+]
+}
+},
+{
+"phase": "S1903M",
+"orders": {
+"AUSTRIA": [
+"A SER - BUL",
+"F GRE H",
+"A BOH H",
+"A VIE S A BOH",
+"A BUD H"
+],
+"ENGLAND": [
+"F NTH H",
+"F NWY S F NTH",
+"F NWG S F NTH",
+"A LVP H"
+],
+"FRANCE": [
+"A BEL - HOL",
+"F ENG H",
+"F MAO H",
+"F MAR H",
+"A SPA H",
+"F WES - TUN"
+],
+"GERMANY": [
+"A HOL H",
+"F HEL S A HOL",
+"F DEN H",
+"A MUN - RUH",
+"A BER H"
+],
+"ITALY": [
+"F ION C A APU - TUN",
+"A PIE H",
+"A APU H"
+],
+"RUSSIA": [
+"F FIN H",
+"A LVN H",
+"F RUM - BLA",
+"A SEV H",
+"A UKR - GAL",
+"F STP/NC H"
+],
+"TURKEY": [
+"F AEG H",
+"A ARM H",
+"F BLA H",
+"A BUL H"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER",
+"GRE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A SER",
+"A VIE",
+"F GRE",
+"A BUD"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"A LVP",
+"F NWG"
+],
+"FRANCE": [
+"F MAO",
+"A SPA",
+"F ENG",
+"A BEL",
+"F WES",
+"F MAR"
+],
+"GERMANY": [
+"F DEN",
+"A HOL",
+"F HEL",
+"A BER",
+"A MUN"
+],
+"ITALY": [
+"F ION",
+"A APU",
+"A PIE"
+],
+"RUSSIA": [
+"A UKR",
+"F RUM",
+"F STP/NC",
+"A SEV",
+"A LVN",
+"F FIN"
+],
+"TURKEY": [
+"F BLA",
+"A BUL",
+"A ARM",
+"F AEG"
+]
+}
+},
+{
+"phase": "F1903M",
+"orders": {
+"AUSTRIA": [
+"A BOH S A VIE",
+"A BUD H",
+"F GRE H",
+"A SER S A BUL",
+"A VIE H"
+],
+"ENGLAND": [
+"F NTH S A BEL - HOL",
+"F NWY S F NTH",
+"F NWG S F NWY",
+"A LVP - WAL"
+],
+"FRANCE": [
+"A BEL - HOL",
+"F TUN H",
+"F MAR S A SPA",
+"A SPA H",
+"F MAO - BRE",
+"F ENG S F DEN - NTH"
+],
+"GERMANY": [
+"A BER - KIE",
+"F DEN S F HEL",
+"F HEL S F DEN",
+"A HOL H",
+"A RUH S A HOL"
+],
+"ITALY": [
+"A PIE - VEN",
+"A APU S A PIE - VEN",
+"F ION - ADR"
+],
+"RUSSIA": [
+"F FIN S F STP/NC",
+"F STP/NC H",
+"A LVN - WAR",
+"F RUM - BLA",
+"A GAL S A BOH",
+"A SEV H"
+],
+"TURKEY": [
+"A BUL H",
+"F AEG S F GRE",
+"A ARM - SEV",
+"F BLA S A ARM - SEV"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER",
+"GRE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A SER",
+"A VIE",
+"F GRE",
+"A BUD"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"A LVP",
+"F NWG"
+],
+"FRANCE": [
+"F MAO",
+"A SPA",
+"F ENG",
+"A BEL",
+"F MAR",
+"F TUN"
+],
+"GERMANY": [
+"F DEN",
+"A HOL",
+"F HEL",
+"A BER",
+"A RUH"
+],
+"ITALY": [
+"F ION",
+"A APU",
+"A PIE"
+],
+"RUSSIA": [
+"F RUM",
+"F STP/NC",
+"A SEV",
+"A LVN",
+"F FIN",
+"A GAL"
+],
+"TURKEY": [
+"F BLA",
+"A BUL",
+"A ARM",
+"F AEG"
+]
+}
+},
+{
+"phase": "W1903A",
+"orders": {
+"FRANCE": [
+"A PAR B"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER",
+"GRE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A SER",
+"A VIE",
+"F GRE",
+"A BUD"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A WAL"
+],
+"FRANCE": [
+"A SPA",
+"F ENG",
+"A BEL",
+"F MAR",
+"F TUN",
+"F BRE"
+],
+"GERMANY": [
+"F DEN",
+"A HOL",
+"F HEL",
+"A RUH",
+"A KIE"
+],
+"ITALY": [
+"A APU",
+"F ADR",
+"A VEN"
+],
+"RUSSIA": [
+"F RUM",
+"F STP/NC",
+"A SEV",
+"F FIN",
+"A GAL",
+"A WAR"
+],
+"TURKEY": [
+"F BLA",
+"A BUL",
+"A ARM",
+"F AEG"
+]
+}
+},
+{
+"phase": "S1904M",
+"orders": {
+"AUSTRIA": [
+"A SER - RUM",
+"A BUD S A SER - RUM",
+"A VIE S A BOH",
+"A BOH H",
+"F GRE H"
+],
+"ENGLAND": [
+"F NTH S A BEL - HOL",
+"F NWY S F NWG",
+"F NWG S F NTH",
+"A WAL - LON"
+],
+"FRANCE": [
+"A BEL H",
+"F ENG S A BEL",
+"F BRE - ENG",
+"A PAR - BUR",
+"A SPA H",
+"F MAR S A SPA",
+"F TUN H"
+],
+"GERMANY": [
+"F DEN H",
+"F HEL S F DEN",
+"A HOL H",
+"A KIE - BER",
+"A RUH S A HOL"
+],
+"ITALY": [
+"A VEN - TRI",
+"F ADR - ALB",
+"A APU H"
+],
+"RUSSIA": [
+"F FIN - BOT",
+"A GAL - VIE",
+"F RUM - BLA",
+"F STP/NC H",
+"A SEV H",
+"A WAR H"
+],
+"TURKEY": [
+"A BUL S A SER - RUM",
+"F BLA S A SER - RUM",
+"A ARM - SEV",
+"F AEG H"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER",
+"GRE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A SER",
+"A VIE",
+"F GRE",
+"A BUD"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A WAL"
+],
+"FRANCE": [
+"A SPA",
+"F ENG",
+"A BEL",
+"F MAR",
+"F TUN",
+"F BRE",
+"A PAR"
+],
+"GERMANY": [
+"F DEN",
+"A HOL",
+"F HEL",
+"A RUH",
+"A KIE"
+],
+"ITALY": [
+"A APU",
+"F ADR",
+"A VEN"
+],
+"RUSSIA": [
+"F RUM",
+"F STP/NC",
+"A SEV",
+"F FIN",
+"A GAL",
+"A WAR"
+],
+"TURKEY": [
+"F BLA",
+"A BUL",
+"A ARM",
+"F AEG"
+]
+}
+},
+{
+"phase": "F1904M",
+"orders": {
+"AUSTRIA": [
+"A RUM S A ARM - SEV",
+"F GRE - BUL/SC",
+"A VIE - TRI",
+"A BUD S A VIE - TRI",
+"A BOH H"
+],
+"ENGLAND": [
+"F NTH S A BEL - HOL",
+"F NWY S F NTH",
+"F NWG H",
+"A LON H"
+],
+"FRANCE": [
+"A BEL - HOL",
+"F BRE - ENG",
+"F MAR H",
+"A SPA S F MAR",
+"F TUN H",
+"A BUR S A HOL - RUH",
+"F ENG S F DEN - NTH"
+],
+"GERMANY": [
+"A BER - KIE",
+"F DEN - BAL",
+"A HOL H",
+"A RUH S A HOL",
+"F HEL - NTH"
+],
+"ITALY": [
+"A TRI S A GAL - VIE",
+"F ALB - GRE",
+"A APU - VEN"
+],
+"RUSSIA": [
+"A GAL - VIE",
+"A WAR - SIL",
+"A SEV - RUM",
+"F BOT - LVN",
+"F STP/NC H"
+],
+"TURKEY": [
+"A ARM - SEV",
+"F BLA S A RUM",
+"A BUL - CON",
+"F AEG S F GRE - BUL"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER",
+"GRE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A VIE",
+"F GRE",
+"A BUD",
+"A RUM"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A LON"
+],
+"FRANCE": [
+"A SPA",
+"F ENG",
+"A BEL",
+"F MAR",
+"F TUN",
+"F BRE",
+"A BUR"
+],
+"GERMANY": [
+"F DEN",
+"A HOL",
+"F HEL",
+"A RUH",
+"A BER"
+],
+"ITALY": [
+"A APU",
+"F ALB",
+"A TRI"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SEV",
+"A GAL",
+"A WAR",
+"F BOT"
+],
+"TURKEY": [
+"F BLA",
+"A BUL",
+"A ARM",
+"F AEG"
+]
+}
+},
+{
+"phase": "F1904R",
+"orders": {
+"ITALY": [
+"A TRI R TYR"
+],
+"RUSSIA": [
+"A SEV R UKR"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"VIE",
+"SER",
+"GRE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN"
+],
+"RUSSIA": [
+"MOS",
+"SEV",
+"STP",
+"WAR",
+"RUM",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"BUL"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A BUD",
+"A RUM",
+"A TRI",
+"F BUL/SC"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A LON"
+],
+"FRANCE": [
+"A SPA",
+"F ENG",
+"A BEL",
+"F MAR",
+"F TUN",
+"F BRE",
+"A BUR"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F BAL",
+"A KIE"
+],
+"ITALY": [
+"A VEN",
+"F GRE",
+"*A TRI"
+],
+"RUSSIA": [
+"F STP/NC",
+"A VIE",
+"A SIL",
+"F LVN",
+"*A SEV"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A CON",
+"A SEV"
+]
+}
+},
+{
+"phase": "W1904A",
+"orders": {
+"ITALY": [
+"F NAP B"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"SER",
+"RUM",
+"BUL"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"GRE"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE",
+"VIE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A BUD",
+"A RUM",
+"A TRI",
+"F BUL/SC"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A LON"
+],
+"FRANCE": [
+"A SPA",
+"F ENG",
+"A BEL",
+"F MAR",
+"F TUN",
+"F BRE",
+"A BUR"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F BAL",
+"A KIE"
+],
+"ITALY": [
+"A VEN",
+"F GRE",
+"A TYR"
+],
+"RUSSIA": [
+"F STP/NC",
+"A VIE",
+"A SIL",
+"F LVN",
+"A UKR"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A CON",
+"A SEV"
+]
+}
+},
+{
+"phase": "S1905M",
+"orders": {
+"AUSTRIA": [
+"F BUL/SC - GRE",
+"A RUM S A SEV",
+"A TRI S A BOH - VIE",
+"A BOH - VIE",
+"A BUD S A BOH - VIE"
+],
+"ENGLAND": [
+"F NTH S A BEL - HOL",
+"F NWY S F NTH",
+"F NWG S F NWY",
+"A LON - YOR"
+],
+"FRANCE": [
+"A BEL - HOL",
+"A BUR H",
+"F BRE H",
+"F MAR S A SPA",
+"A SPA H",
+"F TUN H",
+"F ENG - NTH"
+],
+"GERMANY": [
+"F BAL - DEN",
+"F HEL H",
+"A HOL H",
+"A KIE H",
+"A RUH H"
+],
+"ITALY": [
+"A TYR - TRI",
+"A VEN S A TYR - TRI",
+"F GRE S F NAP - ION",
+"F NAP - ION"
+],
+"RUSSIA": [
+"F STP/NC H",
+"F LVN H",
+"A UKR - SEV",
+"A VIE - BUD",
+"A SIL S A VIE - BOH"
+],
+"TURKEY": [
+"F AEG S F BUL/SC - GRE",
+"F BLA S A RUM",
+"A CON - SMY",
+"A SEV H"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"SER",
+"RUM",
+"BUL"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"GRE"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE",
+"VIE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BOH",
+"A BUD",
+"A RUM",
+"A TRI",
+"F BUL/SC"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A LON"
+],
+"FRANCE": [
+"A SPA",
+"F ENG",
+"A BEL",
+"F MAR",
+"F TUN",
+"F BRE",
+"A BUR"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F BAL",
+"A KIE"
+],
+"ITALY": [
+"A VEN",
+"F GRE",
+"A TYR",
+"F NAP"
+],
+"RUSSIA": [
+"F STP/NC",
+"A VIE",
+"A SIL",
+"F LVN",
+"A UKR"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A CON",
+"A SEV"
+]
+}
+},
+{
+"phase": "S1905R",
+"orders": {
+"AUSTRIA": [
+"A TRI R SER"
+],
+"ITALY": [
+"F GRE R ALB"
+],
+"RUSSIA": [
+"A VIE R GAL"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"SER",
+"RUM",
+"BUL"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"GRE"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE",
+"VIE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A RUM",
+"A VIE",
+"F GRE",
+"*A TRI"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A YOR"
+],
+"FRANCE": [
+"A SPA",
+"F ENG",
+"A BEL",
+"F MAR",
+"F TUN",
+"F BRE",
+"A BUR"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"A KIE",
+"F DEN"
+],
+"ITALY": [
+"A VEN",
+"A TRI",
+"F ION",
+"*F GRE"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SIL",
+"F LVN",
+"A UKR",
+"*A VIE"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A SEV",
+"A SMY"
+]
+}
+},
+{
+"phase": "F1905M",
+"orders": {
+"AUSTRIA": [
+"A VIE - TRI",
+"A BUD S A VIE - TRI",
+"A RUM S A SEV",
+"F GRE H",
+"A SER S A BUD"
+],
+"ENGLAND": [
+"F NTH H",
+"F NWY S F NTH",
+"F NWG S F NTH",
+"A YOR - LON"
+],
+"FRANCE": [
+"A BEL H",
+"A BUR S A BEL",
+"F BRE S F ENG - MAO",
+"F ENG - MAO",
+"F MAR H",
+"A SPA S F MAR",
+"F TUN - NAF"
+],
+"GERMANY": [
+"A KIE - BER",
+"A HOL H",
+"F HEL S A HOL",
+"A RUH - BUR",
+"F DEN S F HEL - NTH"
+],
+"ITALY": [
+"F ALB - GRE",
+"F ION H",
+"A TRI S A GAL - BUD",
+"A VEN - TYR"
+],
+"RUSSIA": [
+"A GAL - BUD",
+"F LVN H",
+"F STP/NC H",
+"A SIL S A VIE - BOH",
+"A UKR H"
+],
+"TURKEY": [
+"F AEG S F GRE",
+"F BLA S A RUM",
+"A SEV H",
+"A SMY - ARM"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"TRI",
+"SER",
+"RUM",
+"BUL"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"GRE"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE",
+"VIE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A RUM",
+"A VIE",
+"F GRE",
+"A SER"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A YOR"
+],
+"FRANCE": [
+"A SPA",
+"F ENG",
+"A BEL",
+"F MAR",
+"F TUN",
+"F BRE",
+"A BUR"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"A KIE",
+"F DEN"
+],
+"ITALY": [
+"A VEN",
+"A TRI",
+"F ION",
+"F ALB"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SIL",
+"F LVN",
+"A UKR",
+"A GAL"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A SEV",
+"A SMY"
+]
+}
+},
+{
+"phase": "W1905A",
+"orders": {
+"RUSSIA": [
+"A GAL D",
+"F LVN D",
+"A SIL D",
+"F STP/NC D",
+"A UKR D"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"SER",
+"RUM",
+"BUL",
+"GRE",
+"VIE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"TRI"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A RUM",
+"A VIE",
+"F GRE",
+"A SER"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A LON"
+],
+"FRANCE": [
+"A SPA",
+"A BEL",
+"F MAR",
+"F BRE",
+"A BUR",
+"F MAO",
+"F NAF"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F DEN",
+"A BER"
+],
+"ITALY": [
+"A TRI",
+"F ION",
+"F ALB",
+"A TYR"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SIL",
+"F LVN",
+"A UKR",
+"A GAL"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A SEV",
+"A ARM"
+]
+}
+},
+{
+"phase": "S1906M",
+"orders": {
+"AUSTRIA": [
+"A VIE - TRI",
+"A BUD S A VIE - TRI",
+"A SER H",
+"A RUM H",
+"F GRE H"
+],
+"ENGLAND": [
+"A LON H",
+"F NTH H",
+"F NWG S F NWY - NTH",
+"F NWY S F NTH"
+],
+"FRANCE": [
+"A BEL H",
+"A BUR S A BEL",
+"F BRE H",
+"F NAF - TUN",
+"F MAR S A SPA",
+"A SPA - POR",
+"F MAO H"
+],
+"GERMANY": [
+"A BER H",
+"F DEN S F HEL - NTH",
+"F HEL - NTH",
+"A HOL S A BEL - RUH",
+"A RUH H"
+],
+"ITALY": [
+"A TYR - VIE",
+"F ION H",
+"F ALB S F ION",
+"A TRI H"
+],
+"RUSSIA": [
+"F LVN H",
+"A SIL S A VIE - BOH",
+"F STP/NC H",
+"A UKR H"
+],
+"TURKEY": [
+"F AEG S F GRE",
+"F BLA S A RUM",
+"A SEV H",
+"A ARM S A SEV"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"SER",
+"RUM",
+"BUL",
+"GRE",
+"VIE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"TRI"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A RUM",
+"A VIE",
+"F GRE",
+"A SER"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A LON"
+],
+"FRANCE": [
+"A SPA",
+"A BEL",
+"F MAR",
+"F BRE",
+"A BUR",
+"F MAO",
+"F NAF"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F DEN",
+"A BER"
+],
+"ITALY": [
+"A TRI",
+"F ION",
+"F ALB",
+"A TYR"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SIL",
+"F LVN",
+"A UKR"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A SEV",
+"A ARM"
+]
+}
+},
+{
+"phase": "S1906R",
+"orders": {
+"ITALY": [
+"A TRI R VEN"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"SER",
+"RUM",
+"BUL",
+"GRE",
+"VIE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"TRI"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A RUM",
+"F GRE",
+"A SER",
+"A TRI"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A LON"
+],
+"FRANCE": [
+"A BEL",
+"F MAR",
+"F BRE",
+"A BUR",
+"F MAO",
+"A POR",
+"F TUN"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F DEN",
+"A BER"
+],
+"ITALY": [
+"F ION",
+"F ALB",
+"A VIE",
+"*A TRI"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SIL",
+"F LVN",
+"A UKR"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A SEV",
+"A ARM"
+]
+}
+},
+{
+"phase": "F1906M",
+"orders": {
+"AUSTRIA": [
+"A TRI - VEN",
+"A RUM H",
+"F GRE H",
+"A BUD H",
+"A SER H"
+],
+"ENGLAND": [
+"A LON - YOR",
+"F NTH H",
+"F NWY S F NTH",
+"F NWG S F NTH"
+],
+"FRANCE": [
+"A BEL H",
+"A BUR S A BEL",
+"F BRE - GAS",
+"F MAO - WES",
+"F MAR S A POR - SPA",
+"A POR - SPA",
+"F TUN S F MAO - WES"
+],
+"GERMANY": [
+"A BER H",
+"F DEN S F HEL - NTH",
+"F HEL - NTH",
+"A HOL S A BEL - RUH",
+"A RUH H"
+],
+"ITALY": [
+"F ALB - TRI",
+"A VIE S F ALB - TRI",
+"A VEN S F ALB - TRI",
+"F ION H"
+],
+"RUSSIA": [
+"F STP/NC H",
+"F LVN - PRU",
+"A SIL S F LVN - PRU",
+"A UKR - GAL"
+],
+"TURKEY": [
+"F AEG - ION",
+"F BLA S A RUM",
+"A SEV H",
+"A ARM H"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"SER",
+"RUM",
+"BUL",
+"GRE",
+"VIE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"TRI"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A RUM",
+"F GRE",
+"A SER",
+"A TRI"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A LON"
+],
+"FRANCE": [
+"A BEL",
+"F MAR",
+"F BRE",
+"A BUR",
+"F MAO",
+"A POR",
+"F TUN"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F DEN",
+"A BER"
+],
+"ITALY": [
+"F ION",
+"F ALB",
+"A VIE",
+"A VEN"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SIL",
+"F LVN",
+"A UKR"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A SEV",
+"A ARM"
+]
+}
+},
+{
+"phase": "F1906R",
+"orders": {
+"AUSTRIA": [
+"A TRI R TYR"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"SER",
+"RUM",
+"BUL",
+"GRE",
+"VIE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"TRI"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A RUM",
+"F GRE",
+"A SER",
+"*A TRI"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A YOR"
+],
+"FRANCE": [
+"A BEL",
+"F MAR",
+"A BUR",
+"F TUN",
+"F GAS",
+"F WES",
+"A SPA"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F DEN",
+"A BER"
+],
+"ITALY": [
+"F ION",
+"A VIE",
+"A VEN",
+"F TRI"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SIL",
+"F PRU",
+"A GAL"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A SEV",
+"A ARM"
+]
+}
+},
+{
+"phase": "W1906A",
+"orders": {
+"ITALY": [
+"A ROM B"
+]
+},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"SER",
+"RUM",
+"BUL",
+"GRE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"TRI",
+"VIE"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A RUM",
+"F GRE",
+"A SER",
+"A TYR"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A YOR"
+],
+"FRANCE": [
+"A BEL",
+"F MAR",
+"A BUR",
+"F TUN",
+"F GAS",
+"F WES",
+"A SPA"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F DEN",
+"A BER"
+],
+"ITALY": [
+"F ION",
+"A VIE",
+"A VEN",
+"F TRI"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SIL",
+"F PRU",
+"A GAL"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A SEV",
+"A ARM"
+]
+}
+},
+{
+"phase": "S1907M",
+"orders": {},
+"centres": {
+"AUSTRIA": [
+"BUD",
+"SER",
+"RUM",
+"BUL",
+"GRE"
+],
+"ENGLAND": [
+"EDI",
+"LON",
+"LVP",
+"NWY"
+],
+"FRANCE": [
+"BRE",
+"MAR",
+"PAR",
+"POR",
+"SPA",
+"BEL",
+"TUN"
+],
+"GERMANY": [
+"BER",
+"KIE",
+"MUN",
+"DEN",
+"HOL"
+],
+"ITALY": [
+"NAP",
+"ROM",
+"VEN",
+"TRI",
+"VIE"
+],
+"RUSSIA": [
+"MOS",
+"STP",
+"WAR",
+"SWE"
+],
+"TURKEY": [
+"ANK",
+"CON",
+"SMY",
+"SEV"
+]
+},
+"units": {
+"AUSTRIA": [
+"A BUD",
+"A RUM",
+"F GRE",
+"A SER",
+"A TYR"
+],
+"ENGLAND": [
+"F NTH",
+"F NWY",
+"F NWG",
+"A YOR"
+],
+"FRANCE": [
+"A BEL",
+"F MAR",
+"A BUR",
+"F TUN",
+"F GAS",
+"F WES",
+"A SPA"
+],
+"GERMANY": [
+"A HOL",
+"F HEL",
+"A RUH",
+"F DEN",
+"A BER"
+],
+"ITALY": [
+"F ION",
+"A VIE",
+"A VEN",
+"F TRI",
+"A ROM"
+],
+"RUSSIA": [
+"F STP/NC",
+"A SIL",
+"F PRU",
+"A GAL"
+],
+"TURKEY": [
+"F BLA",
+"F AEG",
+"A SEV",
+"A ARM"
+]
+}
+}
+]
+}
