@@ -105,9 +105,9 @@ def well_formed(terms: list, sender: str, sit: Situation) -> list[dict]:
             if not t["provinces"]:
                 continue
         if t.get("type") in _PARTNERED and t.get("toward") not in seats:
-            t["toward"] = other
-        if t.get("type") == "non_aggression":
-            t["toward"] = other
+            t["toward"] = other                            # no partner named: the deal's other party
+        if t.get("type") == "non_aggression" and t["toward"] != other:
+            continue                                       # peace with a third seat is not this deal: drop, never redirect
         if t.get("against") is not None and t["against"] not in seats:
             del t["against"]
         if t not in out:

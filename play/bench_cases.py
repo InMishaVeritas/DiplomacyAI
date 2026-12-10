@@ -26,7 +26,10 @@ EAR = [
      [t("TURKEY", "move", unit="CON", target="BUL"), t("RUSSIA", "keep_out", provinces=["BLA"])]),
     ("alliance", "ENGLAND", "FRANCE", "Join me against Germany: we stand together, you and I, until the Kaiser falls.",
      [t("ENGLAND", "alliance", toward="FRANCE", against="GERMANY"), t("FRANCE", "alliance", toward="ENGLAND", against="GERMANY")]),
-    ("vassal oath", "TURKEY", "RUSSIA", "Take me as your vassal: I swear to serve you as my suzerain.",
+    ("entente (a player's letter)", "ITALY", "TURKEY",
+     "I propose a secret entente, when you attack austria, I will. Send me a message before the atack",
+     [t("ITALY", "alliance", toward="TURKEY", against="AUSTRIA"), t("TURKEY", "alliance", toward="ITALY", against="AUSTRIA")]),
+    ("vassal oath","TURKEY", "RUSSIA", "Take me as your vassal: I swear to serve you as my suzerain.",
      [t("TURKEY", "vassal_oath", toward="RUSSIA")]),
     ("flowery", "FRANCE", "ENGLAND",
      "Most gracious cousin, may the Channel remain a sea of peace between us: let neither of our fleets sail into it "

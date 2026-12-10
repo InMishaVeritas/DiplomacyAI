@@ -104,6 +104,13 @@ def test_a_letter_that_proposes_nothing_is_acknowledged(sit):
     assert consider_letter(None, LETTER, sit, Personality(), ledger())["say"] == "acknowledge"
 
 
+def test_a_term_about_a_third_seat_is_dropped_never_redirected(sit):
+    """A misread "neither of us attacks Austria" must not become "neither of us attacks the other"."""
+    read = read_as({"by": "FRANCE", "type": "non_aggression", "toward": "AUSTRIA"},
+                   {"by": "ITALY", "type": "non_aggression", "toward": "AUSTRIA"})
+    assert consider_letter(read, LETTER, sit, Personality(), ledger())["say"] == "acknowledge"
+
+
 def test_terms_the_court_cannot_check_are_dropped_before_it_decides(sit):
     read = read_as({"by": "GERMANY", "type": "hold", "unit": "KIE"},               # a third seat cannot be bound here
                    {"by": "ITALY", "type": "keep_out", "provinces": ["XXX"]},      # no such place

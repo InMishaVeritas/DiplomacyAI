@@ -19,6 +19,7 @@ Every other field is "" (or [] for "provinces").
 How to read:
 - "I will ..." or "I offer ..." binds the writer, {sender}. "You will ...", "swear that ...", "stay out of ..." asked of the reader binds {me}.
 - A mutual promise ("let us not attack each other", "no war between us") is two terms, one for each ruler.
+- non_aggression is only ever between {sender} and {me}. Acting together against a third ruler ("attack X together", "an entente against X", "when you attack X, I will too") is an alliance for each of them, with that ruler in "against".
 - A place the letter names in words is given by its id from the list (the Adriatic Sea is ADR).
 - Do not invent terms the letter does not state, and do not drop any it does.
 
@@ -27,4 +28,6 @@ Examples (other rulers, other places):
   {{"kind": "proposal", "terms": [{{"by": "ENGLAND", "type": "non_aggression", "toward": "GERMANY", ...}}, {{"by": "GERMANY", "type": "keep_out", "provinces": ["HOL"], ...}}]}}
 - From RUSSIA to TURKEY: "My fleet in Sevastopol will support your army in Armenia where it stands." →
   {{"kind": "proposal", "terms": [{{"by": "RUSSIA", "type": "support_hold", "unit": "SEV", "target": "ARM", ...}}]}}
+- From AUSTRIA to RUSSIA: "Let us fall on the Sultan together this year." →
+  {{"kind": "proposal", "terms": [{{"by": "AUSTRIA", "type": "alliance", "toward": "RUSSIA", "against": "TURKEY", ...}}, {{"by": "RUSSIA", "type": "alliance", "toward": "AUSTRIA", "against": "TURKEY", ...}}]}}
 - From ENGLAND to GERMANY: "If you build a fleet in Kiel, I will take Denmark." → {{"kind": "none", "terms": []}}
