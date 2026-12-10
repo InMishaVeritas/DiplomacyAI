@@ -217,3 +217,41 @@ The other six seats are court AIs. The aim is a game you can sit down and play.
     - The courts were ready 44 s into Spring 1901, mostly loading the model, and 8 s into Autumn.
     - 5 model calls, none failed.
   - **Not tested:** the client changes in a real browser (no JavaScript runtime here).
+- **Milestone 6: posture on the local model (2026-12-10).**
+  - **Posture** (`court/domain/posture.py`) sits between the ledger and the decisions:
+    - a stance toward each ruler
+    - up to four target places for the year
+    - keep or break for each open promise
+    - an intent in a sentence
+  - **Rules posture:** with no counsel, or when the counsel fails, the posture is the ledger and the character, and the court plays exactly as before.
+  - **When:** a court takes counsel at the start, each winter, and on an alarm, never twice in one season. Alarms are a promise to it broken, a centre lost, and a new offer from a person.
+  - **The court holds the model:**
+    - a stance moves at most two levels from what the ledger says
+    - targets are real places the court does not already hold
+    - only promises the court actually made can be broken
+    - the intent is cut to 300 characters
+  - **What the posture changes:**
+    - Proposals, answers and the reading of free text use the judged stances.
+    - Targets weigh on the orders.
+    - A promise marked "break" no longer binds the orders.
+    - A new posture makes the court plan its season again.
+  - **Reveal:** each model posture is sealed in the court's journal (note kind `intent`), revealed at the end.
+  - **Counsel:**
+    - `agents/domain/counsel.py` reads the whole briefing, the secret ambition included. Nothing it writes reaches a letter.
+    - The prompt (`agents/prompts/posture.txt`) holds no game rule.
+  - **Running it:** `./play.sh` uses the model posture by default. `POSTURE=rules` keeps the model for letters only.
+  - **API:** `PUT /orders` and `POST /ready` take an optional `phase`, refused with 409 once that phase is over. The first comparison showed courts in threads submitting orders planned for a season that had already ended. Courts now send it and plan again on a 409.
+  - **Tests:**
+    - the posture domain: bounds, the rules posture, targets drawing armies, a broken promise unbinding the orders
+    - the counsel's schema
+    - end to end with a scripted counsel: when counsel is taken, Turkey accepting an alliance its ledger alone would refuse, the sealed notes, a failing counsel falling back to rules
+    - the phase guard in the service and in the adapter
+  - **Comparison** (`docs/bench/posture.md`, qwen2.5:14b, seven courts to 1904):
+    - Model courts refuse a third of their offers (rules: 7 of 135), make half as many, and fight across 11 pairs of rulers instead of 6.
+    - Stances follow deeds over the years.
+    - No promise was broken.
+    - 28 calls, none failed, after two fixes from the first run: targets that were the court's own centres, and timeouts in the winter queue.
+  - **Open:**
+    - The median counsel call waits 76 s. Seven courts take counsel at once in winter, and one GPU serves them in turn. In a game with a person, that is about 2 minutes of waiting each winter.
+    - Plans repeat word for word from year to year.
+    - Not yet played by a person.

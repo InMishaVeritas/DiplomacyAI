@@ -9,6 +9,7 @@ from agents.adapters.http_api import HttpGameApi
 from agents.adapters.ollama import OllamaJsonModel
 from agents.adapters.openrouter import OpenRouterLlm
 from agents.domain.budget import CostMeter
+from agents.domain.counsel import Counsel
 from agents.domain.language import Ear, Voice
 from agents.domain.seat import Prompts, SeatAgent, Settings
 
@@ -48,6 +49,15 @@ def ollama_language(model: str, base_url: str = "http://127.0.0.1:11434", log_pa
     voice = Voice(OllamaJsonModel(http, model, log=log, label="voice", **options), (folder / "voice.txt").read_text())
     ear = Ear(OllamaJsonModel(http, model, log=log, label="ear", **options), (folder / "ear.txt").read_text())
     return voice, ear
+
+
+def ollama_counsel(model: str, base_url: str = "http://127.0.0.1:11434", log_path: Path | None = None,
+                   folder: Path = PROMPTS_DIR, **options) -> Counsel:
+    """The counsel (ADR-002, milestone 6) on a local Ollama model, every call logged to log_path."""
+    log = JsonlLog(log_path) if log_path else (lambda _: None)
+    options.setdefault("timeout", 300.0)                # every court takes counsel in winter: the calls queue
+    model_port = OllamaJsonModel(httpx.Client(base_url=base_url), model, log=log, label="posture", **options)
+    return Counsel(model_port, (folder / "posture.txt").read_text())
 
 
 def openrouter_factory(api_key: str, model: str, provider: str | None, meter: CostMeter, out_dir: Path, **options):

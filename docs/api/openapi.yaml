@@ -172,7 +172,9 @@ paths:
     post:
       tags: [seat]
       summary: Declare this seat done with the current stage (or negotiation round)
-      description: Can't be undone for that stage. Other seats only learn when the stage closes.
+      description: |
+        The seat can't take it back, but in seasons (negotiation_rounds 0) accepting a proposal takes both parties
+        out of the ready set. Every seat sees who is ready (`Game.ready`, event `seat_ready`).
       parameters: [{ $ref: '#/components/parameters/game_id' }]
       requestBody:
         required: true
@@ -184,6 +186,7 @@ paths:
               properties:
                 stage: { $ref: '#/components/schemas/Stage' }
                 round: { type: integer, minimum: 1, description: Required when stage is negotiation }
+                phase: { $ref: '#/components/schemas/PhaseName', description: 'Optional guard: refused (409) unless this is the current phase' }
       responses:
         '204': { description: Noted }
         '409': { $ref: '#/components/responses/Problem' }
@@ -528,6 +531,7 @@ components:
       required: [orders]
       properties:
         orders: { type: array, items: { type: string }, examples: [['A VEN H', 'F ROM - TYS', 'A NAP - APU']] }
+        phase: { $ref: '#/components/schemas/PhaseName', description: 'Optional guard: refused (409) unless this is the current phase' }
 
     OrderIssueCode:
       type: string

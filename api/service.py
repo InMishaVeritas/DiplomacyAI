@@ -53,6 +53,12 @@ def _clock_to_dict(c: PhaseClock) -> dict:
     return asdict(c) | {"ready": sorted(c.ready), "deadline": _iso(c.deadline)}
 
 
+def _same_phase(clock: PhaseClock, phase: str | None) -> None:
+    """A write that names its phase is refused once that phase is over (the seat planned on a stale view)."""
+    if phase is not None and phase != clock.phase:
+        raise WrongStage(f"This was meant for {phase}; the game is now in {clock.phase}")
+
+
 def _clock_from_dict(d: dict) -> PhaseClock:
     return PhaseClock(**(d | {"ready": frozenset(d["ready"]),
                               "deadline": datetime.fromisoformat(d["deadline"]) if d["deadline"] else None}))
@@ -180,11 +186,13 @@ class GameService:
         g = self._running(game_id)
         return self.engine.check(g["engine_id"], seat, orders)
 
-    def submit(self, p: Principal, game_id: str, orders: list[str]) -> dict:
+    def submit(self, p: Principal, game_id: str, orders: list[str], phase: str | None = None) -> dict:
         seat = write_seat(p, game_id)
         with self._lock(game_id):                  # never between the stage check and an adjudication
             g = self._running(game_id)
-            if _clock_from_dict(g["clock"]).stage not in ("negotiation", "orders"):
+            c = _clock_from_dict(g["clock"])
+            _same_phase(c, phase)
+            if c.stage not in ("negotiation", "orders"):
                 raise WrongStage("Orders are closed for this phase")
             stored, check = self.engine.submit(g["engine_id"], seat, orders)
         if not stored:
@@ -197,10 +205,11 @@ class GameService:
         submitted = self.engine.submitted(engine_id, seat)
         return self.engine.check(engine_id, seat, submitted) | {"orders": submitted}
 
-    def ready(self, p: Principal, game_id: str, stage: str, round: int | None) -> None:
+    def ready(self, p: Principal, game_id: str, stage: str, round: int | None, phase: str | None = None) -> None:
         seat = write_seat(p, game_id)
         with self._lock(game_id):
             g = self._running(game_id)
+            _same_phase(_clock_from_dict(g["clock"]), phase)
             g["clock"] = _clock_to_dict(stages.mark_ready(_clock_from_dict(g["clock"]), seat, stage, round))
             self.store.put_game(game_id, g)
             self._event(game_id, None, "seat_ready", g, seat=seat)       # wakes seats waiting on this one

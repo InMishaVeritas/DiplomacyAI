@@ -73,6 +73,20 @@ def test_a_refusal_reopens_nothing(game):
     assert svc.game(seat["ITALY"], gid)["ready"] == ["ITALY"]
 
 
+def test_orders_and_ready_meant_for_a_past_season_are_refused(game):
+    """A seat that planned in Spring must not order or say ready in Autumn: the season it names must be the current one."""
+    svc, gid, seat = game
+    svc.submit(seat["ITALY"], gid, ["A ROM H"], phase="S1901M")
+    for p in seat.values():
+        svc.ready(p, gid, "orders", None, phase="S1901M")
+    assert svc.game(seat["ITALY"], gid)["phase"] != "S1901M"
+    with pytest.raises(WrongStage):
+        svc.submit(seat["ITALY"], gid, ["A ROM H"], phase="S1901M")
+    with pytest.raises(WrongStage):
+        svc.ready(seat["ITALY"], gid, "orders", None, phase="S1901M")
+    assert svc.game(seat["ITALY"], gid)["ready"] == []
+
+
 def test_negotiation_ready_is_refused_in_a_season(game):
     svc, gid, seat = game
     with pytest.raises(WrongStage):

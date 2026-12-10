@@ -117,13 +117,13 @@ def create_app(service: GameService, tick_seconds: float = 1.0) -> FastAPI:
 
     @app.put(V + "/games/{game_id}/orders")
     def put_orders(game_id: str, request: Request, body: dict = Body(...)):
-        return service.submit(who(request), game_id, _orders(body))
+        return service.submit(who(request), game_id, _orders(body), body.get("phase"))
 
     @app.post(V + "/games/{game_id}/ready", status_code=204)
     def ready(game_id: str, request: Request, body: dict = Body(...)):
         if body.get("stage") not in ("negotiation", "orders", "resolved"):
             raise InvalidRequest("stage must be negotiation or orders")
-        service.ready(who(request), game_id, body["stage"], body.get("round"))
+        service.ready(who(request), game_id, body["stage"], body.get("round"), body.get("phase"))
         return Response(status_code=204)
 
     @app.get(V + "/games/{game_id}/messages")

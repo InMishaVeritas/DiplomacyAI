@@ -31,12 +31,12 @@ class HttpGameApi:
     def legal(self):
         return self._game("GET", "/orders/legal").json()
 
-    def submit(self, orders):
-        r = self._game("PUT", "/orders", ok=(200, 422), json={"orders": orders})
+    def submit(self, orders, phase=None):
+        r = self._game("PUT", "/orders", ok=(200, 422), json={"orders": orders} | ({"phase": phase} if phase else {}))
         return r.status_code == 200, r.json()
 
-    def ready(self, stage, round):
-        self._game("POST", "/ready", json={"stage": stage} | ({"round": round} if round else {}))
+    def ready(self, stage, round, phase=None):
+        self._game("POST", "/ready", json={"stage": stage} | ({"round": round} if round else {}) | ({"phase": phase} if phase else {}))
 
     def send(self, to, text, content=None, reply_to=None):
         body = {"to": to, "text": text} | ({"content": content} if content else {}) | ({"reply_to": reply_to} if reply_to else {})
@@ -53,6 +53,9 @@ class HttpGameApi:
 
     def map(self, map_id):
         return self._call("GET", f"/maps/{map_id}").json()
+
+    def write_note(self, kind, text):
+        return self._game("POST", "/notes", json={"kind": kind, "text": text}).json()
 
     def events(self, after, wait):
         return self._game("GET", "/events", params={"wait": wait} | ({"after": after} if after else {})).json()

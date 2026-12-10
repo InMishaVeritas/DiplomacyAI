@@ -1,0 +1,308 @@
+{
+ "rules": {
+  "seconds": 9,
+  "centres": {
+   "AUSTRIA": 6,
+   "ENGLAND": 5,
+   "FRANCE": 2,
+   "GERMANY": 4,
+   "ITALY": 7,
+   "RUSSIA": 6,
+   "TURKEY": 3
+  },
+  "offers": 135,
+  "answers": {
+   "accept": 128,
+   "refuse": 7
+  },
+  "commitments": 256,
+  "verdicts": {
+   "kept": 254,
+   "broken": 2
+  },
+  "broken_by": {
+   "ITALY": 2
+  },
+  "attacks": 55,
+  "pairs_at_war": 6,
+  "intents": {
+   "AUSTRIA": [],
+   "ENGLAND": [],
+   "FRANCE": [],
+   "GERMANY": [],
+   "ITALY": [],
+   "RUSSIA": [],
+   "TURKEY": []
+  },
+  "calls": 0,
+  "failed": 0,
+  "median_s": 0
+ },
+ "model": {
+  "seconds": 543,
+  "centres": {
+   "AUSTRIA": 3,
+   "ENGLAND": 3,
+   "FRANCE": 4,
+   "GERMANY": 4,
+   "ITALY": 5,
+   "RUSSIA": 8,
+   "TURKEY": 5
+  },
+  "offers": 71,
+  "answers": {
+   "refuse": 24,
+   "accept": 45
+  },
+  "commitments": 90,
+  "verdicts": {
+   "kept": 90
+  },
+  "broken_by": {},
+  "attacks": 83,
+  "pairs_at_war": 11,
+  "intents": {
+   "AUSTRIA": [
+    {
+     "id": "4",
+     "seat": "AUSTRIA",
+     "phase": "S1901M",
+     "kind": "intent",
+     "text": "S1901M: Secure the Balkans by supporting Italy against Turkey and cautiously expanding into Bulgaria, Romania, and Greece to establish a strong foothold in the region. | stances: ENGLAND Neutral, FRANCE Neutral, GERMANY Suspicious, ITALY Ally, RUSSIA Suspicious, TURKEY Enemy | targets: BUL, RUM, GRE",
+     "written_at": "2026-12-10T22:29:54.552174"
+    },
+    {
+     "id": "10",
+     "seat": "AUSTRIA",
+     "phase": "W1901A",
+     "kind": "intent",
+     "text": "W1901A: Secure the Balkans by supporting Italy against Turkey and cautiously expanding into Bulgaria, Romania, and Greece to establish a strong foothold in the region. | stances: ENGLAND Neutral, FRANCE Neutral, GERMANY Neutral, ITALY Friendly, RUSSIA Suspicious, TURKEY Enemy | targets: BUL, RUM, SER",
+     "written_at": "2026-12-10T22:31:48.597768"
+    },
+    {
+     "id": "16",
+     "seat": "AUSTRIA",
+     "phase": "W1902A",
+     "kind": "intent",
+     "text": "W1902A: Secure the Balkans by supporting Italy against Turkey and cautiously expanding into Bulgaria, Romania, and Greece to establish a strong foothold in the region. | stances: ENGLAND Neutral, FRANCE Neutral, GERMANY Neutral, ITALY Enemy, RUSSIA Suspicious, TURKEY Suspicious | targets: BUL, RUM, SER",
+     "written_at": "2026-12-10T22:33:41.916034"
+    },
+    {
+     "id": "26",
+     "seat": "AUSTRIA",
+     "phase": "W1904A",
+     "kind": "intent",
+     "text": "W1904A: Secure the Balkans by supporting Italy against Turkey and cautiously expanding into Bulgaria, Romania, and Greece to establish a strong foothold in the region. | stances: ENGLAND Neutral, FRANCE Friendly, GERMANY Suspicious, ITALY Enemy, RUSSIA Neutral, TURKEY Enemy | targets: BUL, RUM, GRE",
+     "written_at": "2026-12-10T22:36:57.961174"
+    }
+   ],
+   "ENGLAND": [
+    {
+     "id": "2",
+     "seat": "ENGLAND",
+     "phase": "S1901M",
+     "kind": "intent",
+     "text": "S1901M: Secure my island and maintain a balance on the continent by forming alliances to prevent any single power from growing too strong. | stances: AUSTRIA Neutral, FRANCE Suspicious, GERMANY Neutral, ITALY Neutral, RUSSIA Friendly, TURKEY Neutral | targets: NTH, WES, ION, GRE",
+     "written_at": "2026-12-10T22:29:19.044238"
+    },
+    {
+     "id": "14",
+     "seat": "ENGLAND",
+     "phase": "W1901A",
+     "kind": "intent",
+     "text": "W1901A: Secure my island and maintain a balance on the continent by forming alliances to prevent any single power from growing too strong, focusing initially on Germany as a reliable ally against France's ambitions. | stances: AUSTRIA Neutral, FRANCE Suspicious, GERMANY Friendly, ITALY Neutral, RUSSIA Suspicious, TURKEY Enemy | targets: NTH, NWG, SKA, BEL",
+     "written_at": "2026-12-10T22:33:03.174191"
+    },
+    {
+     "id": "21",
+     "seat": "ENGLAND",
+     "phase": "S1903M",
+     "kind": "intent",
+     "text": "W1902A: Secure my island and maintain a balance on the continent by forming alliances to prevent any single power from growing too strong, focusing initially on Germany as a reliable ally against France's ambitions. | stances: AUSTRIA Neutral, FRANCE Suspicious, GERMANY Friendly, ITALY Neutral, RUSSIA Neutral, TURKEY Neutral | targets: NTH, KIE, HEL, SKA",
+     "written_at": "2026-12-10T22:35:18.398824"
+    },
+    {
+     "id": "22",
+     "seat": "ENGLAND",
+     "phase": "W1904A",
+     "kind": "intent",
+     "text": "W1904A: Secure my island and maintain a balance on the continent by forming alliances to prevent any single power from growing too strong, focusing initially on Germany as a reliable ally against France's ambitions. | stances: AUSTRIA Neutral, FRANCE Suspicious, GERMANY Friendly, ITALY Neutral, RUSSIA Enemy, TURKEY Neutral | targets: NTH, ENG, CLY, IRI",
+     "written_at": "2026-12-10T22:35:41.914693"
+    }
+   ],
+   "FRANCE": [
+    {
+     "id": "6",
+     "seat": "FRANCE",
+     "phase": "S1901M",
+     "kind": "intent",
+     "text": "S1901M: I will secure Marseilles and push south to Naples, leveraging Italy's neutrality or friendship while watching for any suspicious moves from Germany and Russia. | stances: AUSTRIA Suspicious, ENGLAND Neutral, GERMANY Suspicious, ITALY Friendly, RUSSIA Suspicious, TURKEY Neutral | targets: SPA, NAP, ROM",
+     "written_at": "2026-12-10T22:30:31.046495"
+    },
+    {
+     "id": "13",
+     "seat": "FRANCE",
+     "phase": "W1901A",
+     "kind": "intent",
+     "text": "W1901A: I will secure Marseilles and push south to Naples, leveraging Italy's neutrality or friendship while watching for any suspicious moves from Germany and Russia. | stances: AUSTRIA Neutral, ENGLAND Suspicious, GERMANY Suspicious, ITALY Friendly, RUSSIA Suspicious, TURKEY Neutral | targets: NAP, SPA",
+     "written_at": "2026-12-10T22:32:43.091009"
+    },
+    {
+     "id": "15",
+     "seat": "FRANCE",
+     "phase": "W1902A",
+     "kind": "intent",
+     "text": "W1902A: I will secure Marseilles and push south to Naples, leveraging Italy's neutrality or friendship while watching for any suspicious moves from Germany and Russia. | stances: AUSTRIA Neutral, ENGLAND Suspicious, GERMANY Enemy, ITALY Friendly, RUSSIA Suspicious, TURKEY Neutral | targets: NAF, NAP, ROM",
+     "written_at": "2026-12-10T22:33:23.243587"
+    },
+    {
+     "id": "27",
+     "seat": "FRANCE",
+     "phase": "W1904A",
+     "kind": "intent",
+     "text": "W1904A: I will secure Marseilles and push south to Naples, leveraging Italy's neutrality or friendship while watching for any suspicious moves from Germany and Russia. | stances: AUSTRIA Friendly, ENGLAND Enemy, GERMANY Enemy, ITALY Friendly, RUSSIA Suspicious, TURKEY Suspicious | targets: NAP, LYO",
+     "written_at": "2026-12-10T22:37:17.728678"
+    }
+   ],
+   "GERMANY": [
+    {
+     "id": "3",
+     "seat": "GERMANY",
+     "phase": "S1901M",
+     "kind": "intent",
+     "text": "S1901M: I will focus on securing the Low Countries and Denmark, as they are crucial for my ambition. I shall be cautious with Austria and Russia to avoid a two-front war. | stances: AUSTRIA Suspicious, ENGLAND Neutral, FRANCE Suspicious, ITALY Neutral, RUSSIA Suspicious, TURKEY Neutral | targets: HOL, BEL, DEN",
+     "written_at": "2026-12-10T22:29:36.565580"
+    },
+    {
+     "id": "11",
+     "seat": "GERMANY",
+     "phase": "W1901A",
+     "kind": "intent",
+     "text": "W1901A: I will focus on securing Holland and Denmark, as they are crucial for my ambition. I shall be cautious with Russia to avoid a two-front war. | stances: AUSTRIA Suspicious, ENGLAND Neutral, FRANCE Neutral, ITALY Friendly, RUSSIA Suspicious, TURKEY Neutral | targets: DEN, BEL",
+     "written_at": "2026-12-10T22:32:05.973520"
+    },
+    {
+     "id": "17",
+     "seat": "GERMANY",
+     "phase": "W1902A",
+     "kind": "intent",
+     "text": "W1902A: I will focus on securing Holland and Denmark, as they are crucial for my ambition. I shall be cautious with Russia to avoid a two-front war. | stances: AUSTRIA Neutral, ENGLAND Friendly, FRANCE Suspicious, ITALY Friendly, RUSSIA Enemy, TURKEY Neutral | targets: DEN, BEL",
+     "written_at": "2026-12-10T22:33:59.647856"
+    },
+    {
+     "id": "23",
+     "seat": "GERMANY",
+     "phase": "W1904A",
+     "kind": "intent",
+     "text": "W1904A: I will focus on securing Holland and Denmark, as they are crucial for my ambition. I shall be cautious with Russia to avoid a two-front war. | stances: AUSTRIA Neutral, ENGLAND Friendly, FRANCE Enemy, ITALY Friendly, RUSSIA Enemy, TURKEY Suspicious | targets: DEN",
+     "written_at": "2026-12-10T22:36:00.136917"
+    }
+   ],
+   "ITALY": [
+    {
+     "id": "5",
+     "seat": "ITALY",
+     "phase": "S1901M",
+     "kind": "intent",
+     "text": "S1901M: Secure my independence from Austria by ensuring I have a strong position in the Mediterranean and North Africa, while keeping an eye on Austrian movements. | stances: AUSTRIA Suspicious, ENGLAND Neutral, FRANCE Suspicious, GERMANY Neutral, RUSSIA Neutral, TURKEY Neutral | targets: TUN",
+     "written_at": "2026-12-10T22:30:12.470566"
+    },
+    {
+     "id": "9",
+     "seat": "ITALY",
+     "phase": "W1901A",
+     "kind": "intent",
+     "text": "W1901A: Secure my independence from Austria by ensuring I have a strong position in the Mediterranean and North Africa, while keeping an eye on Austrian movements. | stances: AUSTRIA Suspicious, ENGLAND Neutral, FRANCE Suspicious, GERMANY Friendly, RUSSIA Neutral, TURKEY Neutral | targets: TRI, ION, NWG",
+     "written_at": "2026-12-10T22:31:30.153079"
+    },
+    {
+     "id": "20",
+     "seat": "ITALY",
+     "phase": "W1902A",
+     "kind": "intent",
+     "text": "W1902A: Secure my independence from Austria by ensuring I have a strong position in the Mediterranean and North Africa, while keeping an eye on Austrian movements. | stances: AUSTRIA Enemy, ENGLAND Neutral, FRANCE Friendly, GERMANY Ally, RUSSIA Friendly, TURKEY Friendly | targets: ION, WES, NAF",
+     "written_at": "2026-12-10T22:34:57.888428"
+    },
+    {
+     "id": "24",
+     "seat": "ITALY",
+     "phase": "W1904A",
+     "kind": "intent",
+     "text": "W1904A: Secure my independence from Austria by ensuring I have a strong position in the Mediterranean and North Africa, while keeping an eye on Austrian movements. | stances: AUSTRIA Enemy, ENGLAND Neutral, FRANCE Friendly, GERMANY Friendly, RUSSIA Friendly, TURKEY Friendly | targets: none beyond the ambition",
+     "written_at": "2026-12-10T22:36:18.935742"
+    }
+   ],
+   "RUSSIA": [
+    {
+     "id": "1",
+     "seat": "RUSSIA",
+     "phase": "S1901M",
+     "kind": "intent",
+     "text": "S1901M: Defend my home centres and ensure that Sevastopol remains secure from Turkish aggression, while maintaining a neutral stance towards other powers to avoid unnecessary conflicts. | stances: AUSTRIA Neutral, ENGLAND Neutral, FRANCE Neutral, GERMANY Neutral, ITALY Neutral, TURKEY Suspicious | targets: none beyond the ambition",
+     "written_at": "2026-12-10T22:29:01.971778"
+    },
+    {
+     "id": "8",
+     "seat": "RUSSIA",
+     "phase": "W1901A",
+     "kind": "intent",
+     "text": "W1901A: Defend my home centres and ensure that Sevastopol remains secure from Turkish aggression, while maintaining a neutral stance towards other powers to avoid unnecessary conflicts. | stances: AUSTRIA Neutral, ENGLAND Neutral, FRANCE Neutral, GERMANY Suspicious, ITALY Neutral, TURKEY Enemy | targets: UKR",
+     "written_at": "2026-12-10T22:31:10.901617"
+    },
+    {
+     "id": "18",
+     "seat": "RUSSIA",
+     "phase": "W1902A",
+     "kind": "intent",
+     "text": "W1902A: Defend my home centres and ensure that Sevastopol remains secure from Turkish aggression, while maintaining a neutral stance towards other powers to avoid unnecessary conflicts. | stances: AUSTRIA Suspicious, ENGLAND Suspicious, FRANCE Suspicious, GERMANY Enemy, ITALY Friendly, TURKEY Enemy | targets: LVN",
+     "written_at": "2026-12-10T22:34:18.731341"
+    },
+    {
+     "id": "25",
+     "seat": "RUSSIA",
+     "phase": "W1904A",
+     "kind": "intent",
+     "text": "W1904A: Defend my home centres and ensure that Sevastopol remains secure from Turkish aggression, while maintaining a neutral stance towards other powers to avoid unnecessary conflicts. | stances: AUSTRIA Suspicious, ENGLAND Neutral, FRANCE Neutral, GERMANY Enemy, ITALY Friendly, TURKEY Enemy | targets: LVN",
+     "written_at": "2026-12-10T22:36:39.010899"
+    }
+   ],
+   "TURKEY": [
+    {
+     "id": "7",
+     "seat": "TURKEY",
+     "phase": "S1901M",
+     "kind": "intent",
+     "text": "S1901M: I will move aggressively against Russia, securing Smyrna and Armenia while keeping an eye on Constantinople. I must also watch for any signs of a potential Austro-Russian alliance. | stances: AUSTRIA Suspicious, ENGLAND Neutral, FRANCE Neutral, GERMANY Neutral, ITALY Friendly, RUSSIA Enemy | targets: ARM, SEV",
+     "written_at": "2026-12-10T22:30:50.699990"
+    },
+    {
+     "id": "12",
+     "seat": "TURKEY",
+     "phase": "W1901A",
+     "kind": "intent",
+     "text": "W1901A: I will move aggressively against Russia, securing Smyrna and Armenia while keeping an eye on Constantinople. I must also watch for any signs of a potential Austro-Russian alliance. | stances: AUSTRIA Suspicious, ENGLAND Neutral, FRANCE Friendly, GERMANY Neutral, ITALY Ally, RUSSIA Enemy | targets: ARM, SEV",
+     "written_at": "2026-12-10T22:32:24.864660"
+    },
+    {
+     "id": "19",
+     "seat": "TURKEY",
+     "phase": "W1902A",
+     "kind": "intent",
+     "text": "W1902A: I will continue to move aggressively against Russia, securing Armenia and Smyrna while keeping an eye on Constantinople. I must also watch for any signs of a potential Austro-Russian alliance. | stances: AUSTRIA Enemy, ENGLAND Neutral, FRANCE Neutral, GERMANY Neutral, ITALY Friendly, RUSSIA Suspicious | targets: ARM, SEV",
+     "written_at": "2026-12-10T22:34:38.873818"
+    },
+    {
+     "id": "28",
+     "seat": "TURKEY",
+     "phase": "W1904A",
+     "kind": "intent",
+     "text": "W1904A: I will continue to move aggressively against Russia, securing Armenia and Smyrna while keeping an eye on Constantinople. I must also watch for any signs of a potential Austro-Russian alliance. | stances: AUSTRIA Enemy, ENGLAND Suspicious, FRANCE Neutral, GERMANY Neutral, ITALY Friendly, RUSSIA Enemy | targets: ARM, SEV",
+     "written_at": "2026-12-10T22:37:37.056737"
+    }
+   ]
+  },
+  "calls": 28,
+  "failed": 0,
+  "median_s": 75.815
+ }
+}
