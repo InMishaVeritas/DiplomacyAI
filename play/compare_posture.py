@@ -24,7 +24,7 @@ API_PORT, ENGINE_PORT = 8420, 8421
 HOSTILE_ACTS = {"attacked_unit", "dislodged_unit", "captured_centre"}
 
 
-def play(model: str, posture: str, end_year: int, work: Path) -> dict:
+def play(model: str, posture: str, end_year: int, work: Path, reader=None) -> dict:
     work.mkdir(parents=True, exist_ok=True)
     api = f"http://127.0.0.1:{API_PORT}"
     env = os.environ | {"DIPLOMACYAI_ADMIN_KEY": secrets.token_urlsafe(16)}
@@ -50,7 +50,7 @@ def play(model: str, posture: str, end_year: int, work: Path) -> dict:
         t0 = time.monotonic()
         subprocess.run([py, "-m", "play", "--game", str(keys), "--model", model, "--posture", posture, "--wait", "5"],
                        cwd=ROOT, env=env, stdout=open(work / "court.log", "w"), stderr=subprocess.STDOUT, check=True)
-        return read_game(api, json.loads(keys.read_text()), keys.with_suffix(".llm.jsonl"), time.monotonic() - t0)
+        return (reader or read_game)(api, json.loads(keys.read_text()), keys.with_suffix(".llm.jsonl"), time.monotonic() - t0)
     finally:
         for p in reversed(procs):
             p.terminate()
