@@ -20,7 +20,7 @@ async function api(method, path, body) {
 const G = (path = "") => `/games/${S.gid}${path}`;
 
 function say(text, error = false) {
-  $("status").textContent = text;
+  $("status").textContent = inWords(text);
   $("status").className = error ? "error" : "";
 }
 
@@ -30,7 +30,7 @@ function el(tag, props = {}, ...children) {
   for (const [k, v] of Object.entries(props)) {
     if (k === "class") e.className = v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else e[k] = v;
   }
-  for (const c of children) if (c !== null && c !== undefined) e.append(c instanceof Node ? c : String(c));
+  for (const c of children) if (c !== null && c !== undefined) e.append(c instanceof Node ? c : inWords(String(c)));
   return e;
 }
 const title = (s) => (s ? s.charAt(0) + s.slice(1).toLowerCase() : "");
@@ -82,7 +82,10 @@ function expired(m) {
   return phaseBefore(c.until || c.phase || m.phase, S.view.phase) < 0;
 }
 
-/* S1906M → "Spring 1906", F1906R → "Autumn 1906 retreats", W1906A → "Winter 1906 builds". */
+/* S1906M → "Spring 1906", F1906R → "Autumn 1906 retreats", W1906A → "Winter 1906 builds". The code is the turn's
+   id in the data; people only ever read the words, even inside a letter's own text or an API message. */
+const TURN_CODE = /\b[SFW]\d{4}[MRA]\b/g;
+const inWords = (text) => text.replace(TURN_CODE, (code) => season(code));
 function season(phase) {
   if (!/^[SFW]\d{4}[MRA]$/.test(phase || "")) return phase || "";
   return `${{ S: "Spring", F: "Autumn", W: "Winter" }[phase[0]]} ${phase.slice(1, 5)}${{ M: "", R: " retreats", A: " builds" }[phase[5]]}`;

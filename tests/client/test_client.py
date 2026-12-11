@@ -57,3 +57,31 @@ def test_the_browser_asks_again_for_the_client_files_so_an_old_page_never_linger
     for path in ("/play/", "/play/app.js", "/play/style.css"):
         assert served.get(path).headers.get("cache-control") == "no-cache", path
 
+
+
+# --- turn names in words, everywhere on the page -------------------------------------------------------------------
+
+def _turn_code_pattern() -> re.Pattern:
+    """The one pattern the client uses to find turn codes (S1901M...) in any text it shows."""
+    m = re.search(r"const TURN_CODE = /(.+?)/g;", (CLIENT / "app.js").read_text())
+    assert m, "app.js defines TURN_CODE"
+    return re.compile(m[1])
+
+
+def test_the_turn_code_pattern_finds_codes_and_nothing_else():
+    found = _turn_code_pattern().findall("For S1901M and F1901R, then W1905A; not S1901, FS1901M, S1901MX or SPA.")
+    assert found == ["S1901M", "F1901R", "W1905A"]
+
+
+def test_every_text_the_page_shows_goes_through_in_words():
+    app = (CLIENT / "app.js").read_text()
+    assert "e.append(c instanceof Node ? c : inWords(String(c)))" in app      # letters, notes, results, events
+    assert '$("status").textContent = inWords(text);' in app                    # the API's own messages
+    raw = re.findall(r"\.textContent = (?!inWords\()[^;]*", app)
+    assert all("season(" in line or "title(" in line or "builds" in line for line in raw), raw
+
+
+def test_no_template_prints_a_phase_raw():
+    for js in CLIENT.glob("*.js"):
+        shown = "\n".join(line for line in js.read_text().splitlines() if "api(" not in line)   # URLs keep the code
+        assert not re.findall(r"\$\{(?!season\()[\w.]*(?:phase|until|last_result)\}", shown), js.name
