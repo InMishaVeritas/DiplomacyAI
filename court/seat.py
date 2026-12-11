@@ -8,6 +8,7 @@ Ear reads free-text letters. Without them, or when they fail, the court plays ex
 Posture (milestone 6) sits between memory and decisions: a Counsel may set it at the start, each winter, and on
 alarms (a promise to this court broken, a centre lost, a new offer from a person). Without one, or when it fails,
 the posture is the rules posture: the ledger and the character, as before."""
+from court.domain.calendar import season
 from court.domain.diplomacy import answer, consider_letter, proposals
 from court.domain.geography import Geography
 from court.domain.ledger import Ledger
@@ -171,7 +172,7 @@ class CourtSeat:
         if p.promises:
             parts.append("promises: " + ", ".join(f"#{i} {d}" for i, d in sorted(p.promises.items())))
         try:
-            self.api.write_note("intent", f"{phase}: " + " | ".join(parts))
+            self.api.write_note("intent", f"{season(phase)}: " + " | ".join(parts))
         except ApiError as e:
             self.failures.append(f"note: {e}")
 

@@ -1,5 +1,6 @@
 """Template letters around structured content: the court's voice until the LLM voice exists (ADR-002, milestone 6).
 The content is what binds; the letter only says it."""
+from court.domain.calendar import season
 from court.domain.personality import Personality
 
 
@@ -30,7 +31,7 @@ def letter(content: dict, me: str, to: str, p: Personality) -> str:
     if kind == "proposal":
         body = "; ".join(_term(t, me) for t in content["terms"])
         ask = "Agreed?" if blunt else "Do you accept these terms?"
-        return f"{greet} I propose this, for {content.get('phase', 'this season')}: {body}. {ask}"
+        return f"{greet} I propose this, for {season(content.get('phase', 'this season'))}: {body}. {ask}"
     if kind == "answer":
         if content["answer"] == "accept":
             return f"{greet} {'Agreed.' if blunt else 'We accept, and will hold to our word.'}"
@@ -48,7 +49,7 @@ def reply(say: str, content: dict | None, me: str, to: str, p: Personality) -> s
     greet = f"{to.title()}," if blunt else f"To the court of {to.title()}, greetings."
     if say == "restate":
         body = "; ".join(_term(t, me) for t in content["terms"])
-        return (f"{greet} If I read you rightly, you propose, for {content.get('phase', 'this season')}: {body}. "
+        return (f"{greet} If I read you rightly, you propose, for {season(content.get('phase', 'this season'))}: {body}. "
                 f"{'So be it: seal it.' if blunt else 'We agree: seal these terms and they bind us both.'}")
     if say == "refuse":
         return f"{greet} {'No. We decline.' if blunt else 'We have read your proposal, and must decline it.'}"

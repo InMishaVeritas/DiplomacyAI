@@ -199,7 +199,7 @@ function renderOrders(current) {
     sel.value = chosen[loc] || "";
     return el("div", { class: "order" }, el("label", {}, loc), sel);
   }));
-  if (!Object.keys(legal.orders).length) box.replaceChildren(el("p", { class: "small" }, "Nothing to order this phase."));
+  if (!Object.keys(legal.orders).length) box.replaceChildren(el("p", { class: "small" }, "Nothing to order this season."));
 }
 
 // --- the map ------------------------------------------------------------------------------------------------

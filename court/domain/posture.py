@@ -8,6 +8,7 @@ say, and a promise the court does not hold cannot be broken.
 """
 from dataclasses import dataclass, field, replace
 
+from court.domain.calendar import season
 from court.domain.ledger import Ledger
 from court.domain.letters import _term
 from court.domain.personality import Personality
@@ -81,12 +82,6 @@ def needs_posture(phase: str, last: str | None, alarms: set[str]) -> bool:
     if last == phase:
         return False
     return last is None or phase.startswith("W") or bool(alarms)
-
-
-def season(phase: str) -> str:
-    name = {"S": "Spring", "F": "Autumn", "W": "Winter"}.get(phase[:1], phase)
-    step = {"M": "", "R": " (retreats)", "A": " (builds)"}.get(phase[5:6], "")
-    return f"{name} {phase[1:5]}{step}"
 
 
 def situation_text(me: str, phase: str, board: dict, ledger: Ledger, facts: list[str], commitments: list[dict],

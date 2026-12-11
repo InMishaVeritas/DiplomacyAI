@@ -5,9 +5,10 @@ PEACE = {"kind": "proposal", "phase": "S1901M", "terms": [{"by": "ITALY", "type"
                                                           {"by": "FRANCE", "type": "keep_out", "provinces": ["PIE"]}]}
 
 
-def test_a_proposal_letter_says_every_term_and_the_phase():
+def test_a_proposal_letter_says_every_term_and_the_season_in_words():
     text = letter(PEACE, "ITALY", "FRANCE", Personality())
-    assert "I will not move against you" in text and "France will keep out of PIE" in text and "S1901M" in text
+    assert "I will not move against you" in text and "France will keep out of PIE" in text
+    assert "for Spring 1901:" in text and "S1901M" not in text
 
 
 def test_tone_follows_character():
@@ -62,6 +63,7 @@ def test_the_voice_is_told_the_names_of_the_places_the_terms_use():
 def test_replies_to_free_text_say_what_the_court_decided():
     terms = {"kind": "proposal", "phase": "S1901M", "terms": [{"by": "ITALY", "type": "keep_out", "provinces": ["PIE"]}]}
     restated = reply("restate", terms, "ITALY", "FRANCE", Personality())
-    assert "I will keep out of PIE" in restated and "S1901M" in restated and "seal" in restated.lower()
+    assert "I will keep out of PIE" in restated and "seal" in restated.lower()
+    assert "for Spring 1901:" in restated and "S1901M" not in restated
     assert "decline" in reply("refuse", None, "ITALY", "FRANCE", Personality())
     assert "read your letter" in reply("acknowledge", None, "ITALY", "FRANCE", Personality())

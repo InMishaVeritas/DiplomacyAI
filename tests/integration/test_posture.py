@@ -128,6 +128,7 @@ def test_each_posture_is_sealed_in_the_journal_and_revealed_at_the_end(played):
     notes = human.call("GET", "/notes?seat=TURKEY")["notes"]
     intents = [n for n in notes if n["kind"] == "intent"]
     assert intents and intents[0]["phase"] == "S1901M"
+    assert intents[0]["text"].startswith("Spring 1901: ") and "S1901M" not in intents[0]["text"]
     assert "Strike Austria with Italy." in intents[0]["text"] and "ITALY Ally" in intents[0]["text"] and "BUL" in intents[0]["text"]
 
 
