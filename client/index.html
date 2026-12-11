@@ -10,7 +10,7 @@
 <header>
   <h1 id="title">DiplomacyAI</h1>
   <div id="clock"></div>
-  <button id="ready" disabled>Ready</button>
+  <button id="ready" disabled>End turn</button>
   <span id="status" role="status"></span>
 </header>
 
@@ -27,7 +27,7 @@
       <h2>Europe</h2>
       <label><input type="radio" name="map-show" value="draft" checked> my orders</label>
       <label><input type="radio" name="map-show" value="last"> last season, everyone</label>
-      <span class="small" id="map-hint">Click one of your units, then where it should go (lit up); click it again to hold. Ready saves your orders.
+      <span class="small" id="map-hint">Click one of your units, then where it should go (lit up); click it again to hold. End turn saves your orders.
         A supply centre (dot) changes hands only when a unit is still on it after the autumn moves.</span>
     </div>
     <svg id="map" role="img" aria-label="Map of Europe: provinces, units and orders"></svg>
@@ -85,7 +85,7 @@
     <div class="row">
       <button id="check" type="button">Check</button>
       <button id="whatif" type="button">What if?</button>
-      <button id="submit" type="button" title="Ready also saves them">Save</button>
+      <button id="submit" type="button" title="End turn also saves them">Save</button>
     </div>
     <div id="order-feedback"></div>
     <h3>Last season</h3>

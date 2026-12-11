@@ -122,7 +122,7 @@ function renderHeader() {
   const ready = $("ready");
   ready.disabled = g.status !== "running" || !["negotiation", "orders"].includes(v.stage) || v.me.ready;
   ready.classList.toggle("is-ready", !!v.me.ready);
-  ready.textContent = v.me.ready ? "Waiting for the others" : v.stage === "orders" ? `Ready: end ${season(v.phase)}` : "Ready: next round";
+  ready.textContent = v.me.ready ? "Waiting for the others" : v.stage === "orders" ? `End turn (${season(v.phase)})` : "End round";
 }
 
 /* The briefing's Markdown subset (# headings, - lists, paragraphs, **bold**) as DOM nodes: never as HTML. */
@@ -352,9 +352,9 @@ async function listen() {
 // --- actions --------------------------------------------------------------------------------------------------
 function wire() {
   $("ready").onclick = () => act(async () => {
-    if (S.view.stage === "orders" && !(await saveOrders())) throw new Error("Some orders were refused: fix them, then press Ready again.");
+    if (S.view.stage === "orders" && !(await saveOrders())) throw new Error("Some orders were refused: fix them, then press End turn again.");
     await api("POST", G("/ready"), { stage: S.view.stage, ...(S.view.round ? { round: S.view.round } : {}) });
-  }, "Ready.");
+  }, "Turn ended.");
   $("check").onclick = () => act(async () => showCheck(await api("POST", G("/orders/check"), { orders: chosenOrders() }), "Checked."), "Checked.");
   $("submit").onclick = () => act(saveOrders, "Orders saved.");
   $("whatif").onclick = () => act(async () => {

@@ -50,3 +50,10 @@ def test_the_api_serves_the_client_only_when_asked(tmp_path):
     plain = TestClient(make_api_app(engine, str(tmp_path / "b.db"), "k", tick_seconds=0))
     assert plain.get("/play/").status_code == 404
 
+
+def test_the_browser_asks_again_for_the_client_files_so_an_old_page_never_lingers(tmp_path):
+    served = TestClient(make_api_app(TestClient(lambda *a: None), str(tmp_path / "a.db"), "k", tick_seconds=0,
+                                     client_dir=CLIENT))
+    for path in ("/play/", "/play/app.js", "/play/style.css"):
+        assert served.get(path).headers.get("cache-control") == "no-cache", path
+
